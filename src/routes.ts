@@ -1,6 +1,6 @@
 import { AREAS } from "./data/areas";
 import { BLOG_POSTS } from "./data/blog";
-import { LISTINGS, SHOP_CATEGORIES } from "./data/listings";
+import { SHOP_CATEGORIES } from "./data/listings";
 import { MODELS } from "./data/models";
 import { DEVICE_HUBS, SERVICES } from "./data/services";
 
@@ -28,7 +28,6 @@ export function allPrerenderRoutes(): string[] {
     ...SERVICES.map((s) => `/repairs/${s.slug}/`),
     ...MODELS.map((m) => `/repairs/models/${m.slug}/`),
     ...SHOP_CATEGORIES.map((c) => `/shop/${c.slug}/`),
-    ...LISTINGS.map((l) => `/shop/${l.slug}/`),
     ...AREAS.map((a) => `/areas/${a.slug}/`),
     ...BLOG_POSTS.map((p) => `/blog/${p.slug}/`),
   ];

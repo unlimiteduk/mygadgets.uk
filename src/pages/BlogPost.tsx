@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router';
-import Seo, { breadcrumbSchema } from '@/components/Seo';
+import Seo from '@/components/Seo';
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from '@/components/Layout';
 import Crumbs from '@/components/Crumbs';
 import PhotoSlot from '@/components/PhotoSlot';

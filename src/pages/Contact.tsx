@@ -3,7 +3,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Send } from "lucide-react";
-import Seo, { breadcrumbSchema } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import Reveal from "@/components/Reveal";
 import Map from "@/components/Map";
@@ -79,7 +80,7 @@ export default function Contact() {
   const sendViaEmail = (v: FormValues) => {
     const subject = encodeURIComponent(`${v.subject} — My Gadgets UK website`);
     const body = encodeURIComponent(buildMessage(v));
-    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+    window.location.assign(`mailto:${SITE.email}?subject=${subject}&body=${body}`);
     setSentVia("email");
   };
 

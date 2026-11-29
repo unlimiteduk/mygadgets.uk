@@ -21,7 +21,7 @@ function areaFaqs(place: string) {
     },
     {
       q: `How much is PS5 or Xbox HDMI port repair if I am coming from ${place}?`,
-      a: "£70 when the socket is the fault. A PS5 can be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
+      a: "Prices are confirmed in store after we inspect your device. A PS5 can be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
     },
     {
       q: `What warranty do you give on a repair from ${place}?`,
@@ -62,7 +62,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "How much is PS5 or Xbox HDMI port repair?",
-        a: "£70 when the socket is the fault. A PS5 can be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 stay as shop jobs.",
+        a: "Prices are confirmed in store after we inspect your device. A PS5 can be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 stay as shop jobs.",
       },
       {
         q: "Do you sell refurbished MacBooks?",
@@ -70,7 +70,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "What if I only need the files off a dead laptop?",
-        a: "Tell us that first. Data recovery starts from £129, and if we cannot recover the files you need, you pay nothing.",
+        a: "Prices are confirmed in store after we inspect your device. Tell us that first.",
       },
     ],
   },
@@ -101,11 +101,11 @@ export const AREAS: Area[] = [
       },
       {
         q: "How much is MacBook screen replacement?",
-        a: "From £129, depending on the model. A MacBook Air M1 (A2337) with an OEM-pull assembly is £189, usually fitted in 2–4 hours. We confirm the fault is the screen before quoting.",
+        a: "Prices are confirmed in store after we inspect your device. We confirm the fault is the screen before quoting.",
       },
       {
         q: "Do you repair PlayStation and Xbox consoles for Twickenham customers?",
-        a: "Yes. PS5 and Xbox HDMI port repair is £70 when the socket is the fault. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
+        a: "Prices are confirmed in store after we inspect your device. Yes. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
       },
       {
         q: "Can you recover data from a laptop that will not start?",
@@ -127,7 +127,7 @@ export const AREAS: Area[] = [
     postcode: "TW3",
     headline: "MacBook, laptop and Xbox repair for Hounslow",
     metaDescription:
-      "MacBook, laptop and Xbox repair for Hounslow at our workshop in Whitton. HDMI port repair is £70 when the socket is the fault. Free diagnosis and a written quote before we start.",
+      "MacBook, laptop and Xbox repair for Hounslow at our workshop in Whitton. HDMI port repair is quoted after diagnosis when the socket is the fault. Free diagnosis and a written quote before we start.",
     intro:
       "Customers in Hounslow can bring MacBooks, Windows laptops, PlayStation and Xbox consoles to our workshop at 23 High Street, Whitton. We check the fault and confirm the price before any work starts.",
     adviceHeading: "A useful first message",
@@ -144,7 +144,7 @@ export const AREAS: Area[] = [
     faqs: [
       {
         q: "Do you repair Xbox consoles for customers in Hounslow?",
-        a: "Yes. Bring a Series X, Series S or Xbox One to 23 High Street, Whitton, Twickenham TW2 7LB. HDMI port repair is £70 when the socket is the fault. Overheating, shutdowns and no power are quoted after a free diagnosis. Xbox consoles cannot be posted.",
+        a: "Prices are confirmed in store after we inspect your device. Yes. Bring a Series X, Series S or Xbox One to 23 High Street, Whitton, Twickenham TW2 7LB. Overheating, shutdowns and no power are quoted after a free diagnosis. Xbox consoles cannot be posted.",
       },
       {
         q: "Can I come from Hounslow without an appointment?",
@@ -152,11 +152,11 @@ export const AREAS: Area[] = [
       },
       {
         q: "Do you repair MacBooks as well as laptops?",
-        a: "Yes. MacBook screen replacement starts from £129, batteries from £89, and we also do logic-board repair, liquid damage, data recovery and SSD upgrades on serviceable models.",
+        a: "Prices are confirmed in store after we inspect your device. Yes.",
       },
       {
         q: "Can I post a PS5 from Hounslow?",
-        a: "Yes, or you can walk in. PS5 HDMI port repair is £70 when the socket is the fault. Posted consoles are repaired the same day they arrive, and return postage is free. Send it to 23 High Street, Whitton, Twickenham TW2 7LB. Do not post an Xbox or a PS4.",
+        a: "Prices are confirmed in store after we inspect your device. Yes, or you can walk in. Posted consoles are repaired the same day they arrive, and return postage is free. Send it to 23 High Street, Whitton, Twickenham TW2 7LB. Do not post an Xbox or a PS4.",
       },
       {
         q: "What does a repair cost, and is there a warranty?",
@@ -198,7 +198,7 @@ export const AREAS: Area[] = [
     adviceHeading: "Match the repair to your model",
     advice: [
       "For a MacBook, send the model identifier from the underside. Tell us about liquid exposure, damaged keys or any charging problems as well as the main fault.",
-      "For a console with no picture, say whether it still powers on and whether another HDMI cable has been tried. HDMI port repair is £70 when the socket is the fault.",
+      "For a console with no picture, say whether it still powers on and whether another HDMI cable has been tried. HDMI port repair is quoted after diagnosis when the socket is the fault.",
     ],
     serviceSlugs: [
       "macbook/screen-replacement",
@@ -301,11 +301,11 @@ export const AREAS: Area[] = [
       },
       {
         q: "How much is MacBook screen replacement for a Richmond customer?",
-        a: "From £129, depending on the model. A MacBook Air M1 (A2337) with an OEM-pull assembly is £189, usually fitted in 2–4 hours. We confirm the fault is the screen before quoting.",
+        a: "Prices are confirmed in store after we inspect your device. We confirm the fault is the screen before quoting.",
       },
       {
         q: "Do you repair PlayStation and Xbox consoles for Richmond customers?",
-        a: "Yes. PS5 and Xbox HDMI port repair is £70 when the socket is the fault. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
+        a: "Prices are confirmed in store after we inspect your device. Yes. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
       },
       {
         q: "Can you recover data from a laptop that will not start?",

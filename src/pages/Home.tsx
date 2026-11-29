@@ -12,16 +12,16 @@ import {
   MessageCircle,
   Phone,
   ShieldCheck,
-  Smartphone,
+  Monitor,
   Star,
   Wrench,
 } from "lucide-react";
-import Seo, { aggregateRatingSchema, faqSchema } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { faqSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import { SITE, AREAS_COVERED, canonical } from "@/data/site";
 import { GOOGLE_RATING, GOOGLE_REVIEWS } from "@/data/reviews";
 import { servicesByDevice } from "@/data/services";
-import { LISTINGS } from "@/data/listings";
 
 const DEVICES = [
   {
@@ -31,8 +31,7 @@ const DEVICES = [
     image: "/images/about-technician-bench.webp",
     alt: "A technician working inside a MacBook at a repair bench",
     title: "A fresh start for your Mac.",
-    price: "£89",
-    priceLabel: "Battery replacement from",
+    priceLabel: "Battery replacement",
     link: "/repairs/macbook/",
   },
   {
@@ -42,20 +41,18 @@ const DEVICES = [
     image: "/images/laptop-screen-replacement.webp",
     alt: "Laptop screen repair at the workbench",
     title: "Back to work. And everything else.",
-    price: "£79",
-    priceLabel: "Screen replacement from",
+    priceLabel: "Screen replacement",
     link: "/repairs/laptop/",
   },
   {
-    slug: "iphone",
-    label: "Phone",
-    Icon: Smartphone,
-    image: "/images/phone-screen-repair.webp",
-    alt: "A phone being repaired at the workbench",
-    title: "Keep the phone you love.",
-    price: "£59",
-    priceLabel: "iPhone screen repair from",
-    link: "/repairs/iphone/",
+    slug: "pc",
+    label: "Desktop",
+    Icon: Monitor,
+    image: "/images/macbook-ssd-upgrade.webp",
+    alt: "Computer upgrade at the workbench",
+    title: "Keep your computer working for you.",
+    priceLabel: "Computer repairs",
+    link: "/repairs/pc/",
   },
   {
     slug: "playstation",
@@ -64,8 +61,7 @@ const DEVICES = [
     image: "/images/about-logic-board-macro.webp",
     alt: "Close view of an electronic circuit board",
     title: "Less downtime. More game time.",
-    price: "£70",
-    priceLabel: "HDMI port repair from",
+    priceLabel: "HDMI port repair",
     link: "/repairs/console/",
   },
 ] as const;
@@ -76,11 +72,11 @@ const FAQS = [
   },
   {
     q: "How long will my repair take?",
-    a: "Many phone screens and batteries take 30–60 minutes. MacBook screens are usually 2–4 hours. Board repairs and liquid damage take longer. We confirm the timing after checking your device and parts availability.",
+    a: "Many phone repairs depend on the model and fault. MacBook screens are usually 2–4 hours. Board repairs and liquid damage take longer. We confirm the timing after checking your device and parts availability.",
   },
   {
     q: "Will I know the price before you start?",
-    a: "Yes. Diagnosis is free and we give you a quote before starting work. Prices shown are starting prices; the final quote depends on your exact model and fault.",
+    a: "Yes. Diagnosis is free. We inspect your device and provide the price in store before starting work.",
   },
   {
     q: "Does my repair come with a warranty?",
@@ -92,7 +88,7 @@ const FAQS = [
   },
   {
     q: "Can I post a PS5 for HDMI port repair?",
-    a: "Yes. PS5 HDMI port repair is £70 when the socket is the fault, in the shop or by post from anywhere in the UK. We repair it the same day it arrives and return postage is free. Pack the console so it cannot move about, include your name, a phone number or email, and a short note of the fault, and send it to 23 High Street, Whitton, Twickenham TW2 7LB. Xbox and PS4 are not a postal repair.",
+    a: "Yes. Contact us to arrange PS5 HDMI port repair by post from anywhere in the UK. We diagnose the fault and confirm a quote before work starts. Return postage is free. Pack the console securely and include your name, contact details and a note of the fault. Send it to 23 High Street, Whitton, Twickenham TW2 7LB after contacting the shop. Xbox and PS4 repairs are handled in the shop.",
   },
   {
     q: "Will I lose my files or game saves during a repair?",
@@ -125,9 +121,8 @@ export default function Home() {
     else return;
     event.preventDefault();
     setSelected(next);
-    event.currentTarget.parentElement
-      ?.querySelectorAll("button")
-      [next]?.focus();
+    const buttons = event.currentTarget.parentElement?.querySelectorAll("button");
+    buttons?.[next]?.focus();
   }
   return (
     <Layout>
@@ -138,7 +133,6 @@ export default function Home() {
         schema={[
           { "@type": "WebSite", name: SITE.name, url: canonical("/") },
           faqSchema(FAQS),
-          aggregateRatingSchema(),
         ]}
       />
       <div className="lg-home">
@@ -154,7 +148,7 @@ export default function Home() {
                 <br />
                 <span>Back to you.</span>
                 <span className="lg-hero-service-line">
-                  MacBook, laptop, phone &amp; console repair in Whitton,
+                  MacBook, laptop &amp; console repair in Whitton,
                   Twickenham
                 </span>
               </h1>
@@ -164,7 +158,7 @@ export default function Home() {
               </p>
               <div className="lg-hero-actions">
                 <Link to="/book/" className="lg-button lg-button-lime">
-                  Get a repair quote <ArrowUpRight size={19} />
+                  Arrange a repair <ArrowUpRight size={19} />
                 </Link>
                 <a href="#visit" className="lg-button lg-button-glass">
                   <MapPin size={17} /> Find our shop
@@ -237,7 +231,7 @@ export default function Home() {
                 </div>
                 <div className="lg-device-caption">
                   <p>
-                    {device.priceLabel} <strong>{device.price}</strong>
+                    {device.priceLabel} <strong>Visit us</strong>
                   </p>
                   <h2>{device.title}</h2>
                   <Link
@@ -299,23 +293,23 @@ export default function Home() {
                 image: "/images/macbook-screen-replacement.webp",
                 title: "MacBook & laptop",
                 text: "Cracked screens, tired batteries or a machine that won’t start. Let’s take a look.",
-                meta: "MacBook screens from £129",
+                meta: "Free diagnosis and a quote before work",
                 href: "/repairs/macbook/",
                 tag: "WORK. CREATE. CONNECT.",
               },
               {
-                image: "/images/phone-screen-repair.webp",
-                title: "Phone & tablet",
-                text: "Screens, batteries and charging problems. Get your everyday essential back.",
-                meta: "iPhone screens from £59",
-                href: "/repairs/iphone/",
+                image: "/images/macbook-ssd-upgrade.webp",
+                title: "iMac & desktop PC",
+                text: "Slow computers, upgrades and startup problems. Let’s find the cause.",
+                meta: "Quotes for your exact computer",
+                href: "/repairs/pc/",
                 tag: "YOUR WORLD. RECONNECTED.",
               },
               {
                 image: "/images/about-logic-board-macro.webp",
                 title: "PlayStation & Xbox",
                 text: "No picture, no power or running too hot? We’ll get to the heart of the problem.",
-                meta: "HDMI port repairs from £70",
+                meta: "HDMI, power and cooling repairs",
                 href: "/repairs/console/",
                 tag: "READY FOR THE NEXT LEVEL.",
               },
@@ -368,17 +362,17 @@ export default function Home() {
               <h2>
                 Great repairs.
                 <br />
-                Clear prices.
+                Clear quotes.
               </h2>
               <p className="lg-body">
-                No guesswork. No work without your go-ahead. We check your
-                device and confirm the quote first.
+                Bring your device to the shop. We inspect the fault and
+                provide the price in store before work starts.
               </p>
-              <Link to="/repairs/prices/" className="lg-text-link">
-                See every repair price <ArrowUpRight size={18} />
+              <Link to="/book/" className="lg-text-link">
+                Visit for a repair assessment <ArrowUpRight size={18} />
               </Link>
               <p className="lg-price-note">
-                Starting prices depend on model and fault. Turnaround depends on
+                Prices are confirmed in store after inspection. Turnaround depends on
                 parts and diagnosis.
               </p>
             </div>
@@ -405,7 +399,7 @@ export default function Home() {
                       <small>{service.turnaround}</small>
                     </span>
                     <span>
-                      {service.fromPrice}
+                      Quote in store
                       <ArrowUpRight size={16} />
                     </span>
                   </Link>
@@ -415,7 +409,7 @@ export default function Home() {
                 className="lg-button lg-button-dark"
                 to={`/book/?device=${device.slug}`}
               >
-                Get my repair quote <ArrowRight size={18} />
+                Arrange my repair <ArrowRight size={18} />
               </Link>
             </div>
           </div>
@@ -557,7 +551,7 @@ export default function Home() {
             </div>
             <div className="lg-refurb-product">
               <img
-                src={LISTINGS[0].photoHero}
+                src="/images/macbook-air-m1-silver-hero.webp"
                 alt="Refurbished silver MacBook Air"
                 width="1200"
                 height="896"

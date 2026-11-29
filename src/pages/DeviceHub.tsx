@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router';
-import Seo, { breadcrumbSchema, faqSchema } from '@/components/Seo';
+import Seo from '@/components/Seo';
+import { breadcrumbSchema, faqSchema } from "@/lib/seo-schema";
 import Layout from '@/components/Layout';
 import Reveal from '@/components/Reveal';
 import Docket from '@/components/Docket';
@@ -30,7 +31,7 @@ export default function DeviceHub() {
         areaServed: AREAS_COVERED.map((area) => area.name),
       }
     : null;
-  const description = hub.metaDescription ?? `${hub.label} repairs on Whitton High Street: ${services.map((s) => s.name.toLowerCase()).join(', ')}. Prices in writing where we publish them, ${SITE.repairsWarranty} warranty.`;
+  const description = hub.metaDescription ?? `${hub.label} repairs on Whitton High Street: ${services.map((s) => s.name.toLowerCase()).join(', ')}. Prices provided in store, ${SITE.repairsWarranty} warranty.`;
 
   return (
     <Layout>
@@ -59,7 +60,7 @@ export default function DeviceHub() {
               <p className="body-copy text-muted" style={{ fontSize: '1.125rem', marginTop: 20 }}>{hub.blurb}</p>
             )}
             <div style={{ marginTop: 28 }}>
-              <ActionRow bookLabel="Book a repair" whatsappLabel="WhatsApp us" />
+              <ActionRow bookLabel="Get a repair quote" bookTo={"/book/?device=" + hub.slug} whatsappLabel="WhatsApp us" />
             </div>
           </div>
         </div>
@@ -73,7 +74,7 @@ export default function DeviceHub() {
                   title={s.name}
                   href={`/repairs/${s.slug}/`}
                   rows={s.quoteOnly ? [
-                    { k: 'QUOTE', v: 'At the bench' },
+                    { k: 'QUOTE', v: 'Provided in store' },
                     { k: 'DIAGNOSIS', v: 'Free' },
                     { k: 'WARRANTY', v: SITE.repairsWarranty },
                   ] : [
@@ -119,7 +120,7 @@ export default function DeviceHub() {
             <div className="grid-12">
               <div className="col-span-12 lg:col-span-4">
                 <h2 className="h2" style={{ marginTop: 0, color: 'var(--bench-ink)' }}>By model</h2>
-                <p className="text-muted">Your exact model, with every fault priced.</p>
+                <p className="text-muted">Repair options for your exact model. Prices are provided in store after inspection.</p>
               </div>
               <div className="col-span-12 lg:col-span-7 lg:col-start-6">
                 <div className="link-list">

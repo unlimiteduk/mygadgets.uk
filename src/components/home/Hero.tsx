@@ -14,7 +14,7 @@ export default function Hero() {
           </p>
           <h1 className="display-ll hero-title">MacBook, Laptop & Console Repair in Whitton, Twickenham</h1>
           <p className="hero-lede">
-            MacBook and Windows laptop repairs — screens, batteries, logic boards, SSD upgrades and data recovery — plus PlayStation and Xbox HDMI port repair. Most repairs are back the same day. Where a price is published on this site, that is the price, and every repair carries a written warranty.
+            MacBook and Windows laptop repairs — screens, batteries, logic boards, SSD upgrades and data recovery — plus PlayStation and Xbox HDMI port repair. Most repairs are back the same day. Prices are provided in store after inspection, and every repair carries a written warranty.
           </p>
 
           <div className="action-row">

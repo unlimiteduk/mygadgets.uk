@@ -29,7 +29,7 @@ export default function Footer() {
               ["/repairs/laptop/", "Laptop repairs"],
               ["/repairs/iphone/", "Phone repairs"],
               ["/repairs/console/", "Console repairs"],
-              ["/repairs/prices/", "Repair prices"],
+              ["/book/", "Arrange a repair visit"],
             ].map(([href, text]) => (
               <Link key={href} to={href}>
                 {text}

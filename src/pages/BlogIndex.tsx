@@ -1,4 +1,5 @@
-import Seo, { breadcrumbSchema } from '@/components/Seo';
+import Seo from '@/components/Seo';
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from '@/components/Layout';
 import Crumbs from '@/components/Crumbs';
 import BlogPostCard from '@/components/BlogPostCard';

@@ -3,20 +3,75 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "mygadgets.uk" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "mygadgets.uk"
+        }
+      ],
       "destination": "https://www.mygadgets.uk/:path*",
       "statusCode": 301
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "mygadgetsuk.co.uk" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "mygadgetsuk.co.uk"
+        }
+      ],
       "destination": "https://www.mygadgets.uk/:path*",
       "statusCode": 301
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.mygadgetsuk.co.uk" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.mygadgetsuk.co.uk"
+        }
+      ],
       "destination": "https://www.mygadgets.uk/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/macbook-air-m1-a2337-silver-8-256/",
+      "destination": "/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/macbook-air-m2-a2681-midnight-8-256/",
+      "destination": "/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/macbook-pro-14-m1-pro-a2442-16-512/",
+      "destination": "/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/macbook-air-m1-a2337-grey-16-512/",
+      "destination": "/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/macbook-pro-13-m1-a2338-grey-8-256/",
+      "destination": "/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/macbook-air-m3-a3113-starlight-16-512/",
+      "destination": "/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/imac-24-m1-a2438-blue-8-256/",
+      "destination": "/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/macbook-pro-16-a2141-grey-i7-16-512/",
+      "destination": "/shop/",
       "statusCode": 301
     }
   ]

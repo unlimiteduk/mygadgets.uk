@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router';
-import Seo, { breadcrumbSchema, faqSchema } from '@/components/Seo';
+import Seo from '@/components/Seo';
+import { breadcrumbSchema, faqSchema } from "@/lib/seo-schema";
 import Layout from '@/components/Layout';
 import Reveal from '@/components/Reveal';
 import Docket from '@/components/Docket';
@@ -11,7 +12,7 @@ import RepairCta from '@/components/RepairCta';
 import ActionRow from '@/components/ActionRow';
 import NotFound from './NotFound';
 
-function serviceOffer(svc: Service, path: string) {
+function serviceSchema(svc: Service, path: string) {
   const localAreas = AREAS_COVERED.map((a) => a.name);
   const base = {
     '@type': 'Service',
@@ -48,31 +49,11 @@ function serviceOffer(svc: Service, path: string) {
         }
       : {}),
   };
-  if (svc.quoteOnly) return base;
-  const specification: {
-    '@type': 'PriceSpecification';
-    priceCurrency: 'GBP';
-    description: string;
-    price?: string;
-  } = {
-    '@type': 'PriceSpecification',
-    priceCurrency: 'GBP',
-    description: svc.offerDescription ?? `From ${svc.fromPrice}`,
-  };
-  if (svc.offerPrice) specification.price = svc.offerPrice;
-  return {
-    ...base,
-    offers: {
-      '@type': 'Offer',
-      ...(svc.offerName ? { name: svc.offerName } : {}),
-      ...(svc.offerPrice ? { price: svc.offerPrice, priceCurrency: 'GBP' as const } : {}),
-      priceSpecification: specification,
-    },
-  };
+  return base;
 }
 
 // Repair service page template (brief §6). Docket header → fault →
-// what we do → parts → price table on bench → warranty → before/after
+// what we do → parts → in-store assessment → warranty → before/after
 // → FAQ → cross-links.
 export default function ServicePage() {
   const { device, service } = useParams();
@@ -97,7 +78,7 @@ export default function ServicePage() {
             { name: svc.deviceLabel, path: deviceHub },
             { name: svc.name, path },
           ]),
-          serviceOffer(svc, path),
+          serviceSchema(svc, path),
           faqSchema(svc.faqs),
         ]}
       />
@@ -119,7 +100,7 @@ export default function ServicePage() {
               {svc.metaDescription}
             </p>
             <div style={{ marginTop: 28 }}>
-              <ActionRow bookLabel="Book this repair" whatsappLabel="WhatsApp a photo of the damage" />
+              <ActionRow bookLabel="Get a quote for this repair" bookTo={"/book/?device=" + svc.device} whatsappLabel="WhatsApp a photo of the damage" />
             </div>
           </div>
           <div className="col-span-12 lg:col-span-4 lg:col-start-9" style={{ marginTop: 24 }}>
@@ -127,7 +108,7 @@ export default function ServicePage() {
               id={svc.slug.split('/').pop()!.slice(0, 6).toUpperCase()}
               title={`${svc.deviceLabel} · ${svc.name}`}
               rows={svc.quoteOnly ? [
-                { k: 'QUOTE', v: 'At the bench' },
+                { k: 'QUOTE', v: 'Provided in store' },
                 { k: 'DIAGNOSIS', v: 'Free' },
                 { k: 'WARRANTY', v: SITE.repairsWarranty },
               ] : [
@@ -216,71 +197,15 @@ export default function ServicePage() {
         </div>
       </section>
 
-      {/* Price table on bench, or a quote panel when no figure is published */}
       <section className="bench">
         <div className="container-12 section-pad">
-          {svc.quoteOnly || svc.priceTable.length === 0 ? (
-            <Reveal>
-              <div className="grid-12">
-                <div className="col-span-12 lg:col-span-7">
-                  <h2 className="h2" style={{ margin: 0 }}>Quote at the bench</h2>
-                  <p style={{ color: '#4B5563', marginTop: 12, maxWidth: '62ch' }}>
-                    This repair is not on the published price list. The fault and the part depend on the exact machine, so we look at it first. Diagnosis is free, and the figure we give you is the one we stick to. Call {SITE.landlineDisplay} or {SITE.mobileDisplay}, or bring it to {SITE.street}.
-                  </p>
-                  <div style={{ marginTop: 28 }}>
-                    <ActionRow visitLabel="Visit the shop" />
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          ) : (
-          <>
-          <Reveal>
-            <div className="grid-12" style={{ marginBottom: 40 }}>
-              <div className="col-span-12 lg:col-span-7">
-                <h2 className="h2" style={{ margin: 0 }}>Prices by model</h2>
-                <p style={{ color: '#4B5563', marginTop: 12, maxWidth: '56ch' }}>
-                  The number on the quote is the number on the docket. If your model is not listed, call or WhatsApp — we quote by exact part number, never by guesswork.
-                </p>
-              </div>
+          <div className="grid-12">
+            <div className="col-span-12 lg:col-span-7">
+              <h2 className="h2" style={{ margin: 0 }}>A quote for your repair</h2>
+              <p style={{ color: "#4B5563", marginTop: 12, maxWidth: "62ch" }}>The fault and parts depend on your exact device. We diagnose the problem and provide the price in store before starting work. Contact the shop or bring your device to 23 High Street, Whitton.</p>
+              <div style={{ marginTop: 28 }}><ActionRow bookLabel="Request a repair quote" bookTo={"/book/?device=" + svc.device} whatsappLabel="WhatsApp the shop" /></div>
             </div>
-          </Reveal>
-          <Reveal>
-            <div className="bench-panel" style={{ overflowX: 'auto' }}>
-              <table className="price-table">
-                <thead>
-                  <tr>
-                    <th>Model</th>
-                    <th>Part</th>
-                    <th>Price</th>
-                    <th>Turnaround</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {svc.priceTable.map((r) => (
-                    <tr key={r.model}>
-                      <td style={{ color: 'var(--bench-ink)', fontWeight: 500 }}>
-                        {r.modelSlug ? (
-                          <Link to={`/repairs/models/${r.modelSlug}/`} style={{ color: 'inherit' }}>{r.model}</Link>
-                        ) : r.model}
-                      </td>
-                      <td style={{ color: '#4B5563' }}>{r.part}</td>
-                      <td className="num" style={{ color: 'var(--bench-ink)', fontWeight: 500 }}>{r.price}</td>
-                      <td className="num" style={{ color: '#4B5563' }}>{r.turnaround}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Reveal>
-          <Reveal>
-            <div style={{ display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
-              <Link to="/book/" className="btn btn-signal">Book this repair</Link>
-              <Link to="/repairs/prices/" className="btn btn-ghost-bench">Full price list →</Link>
-            </div>
-          </Reveal>
-          </>
-          )}
+          </div>
         </div>
       </section>
 
@@ -313,7 +238,7 @@ export default function ServicePage() {
                 {sameDevice.map((s) => (
                   <Link key={s.slug} to={`/repairs/${s.slug}/`}>
                     <span>{s.name}</span>
-                    <span className="arrow">{s.quoteOnly ? 'Quote →' : `FROM ${s.fromPrice} →`}</span>
+                    <span className="arrow">{'Get a quote →'}</span>
                   </Link>
                 ))}
               </div>
@@ -324,7 +249,7 @@ export default function ServicePage() {
                 {sameFault.length > 0 ? sameFault.map((s) => (
                   <Link key={s.slug} to={`/repairs/${s.slug}/`}>
                     <span>{s.deviceLabel} {s.name.toLowerCase()}</span>
-                    <span className="arrow">{s.quoteOnly ? 'Quote →' : `FROM ${s.fromPrice} →`}</span>
+                    <span className="arrow">{'Get a quote →'}</span>
                   </Link>
                 )) : (
                   <p className="small text-muted">This one is {svc.deviceLabel}-specific — board-level work lives on the Mac side of the bench.</p>

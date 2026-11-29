@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Store, Truck } from "lucide-react";
@@ -29,7 +29,7 @@ export default function StepDetails({
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setValue,
     formState: { errors },
   } = useForm<FormValues>({
@@ -42,7 +42,7 @@ export default function StepDetails({
     },
   });
 
-  const fulfilment = watch("fulfilment");
+  const fulfilment = useWatch({ control, name: "fulfilment" });
 
   const submit = (values: FormValues) => {
     update(values);

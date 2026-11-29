@@ -101,10 +101,13 @@ for (const route of routes) {
   fs.writeFileSync(file, html);
 }
 
-const bookingBase = await render('/book/');
-for (const device of ['laptop', 'macbook', 'invalid-device']) {
+const bookingBase = await render("/book/");
+for (const device of ["laptop", "macbook", "invalid-device"]) {
   const prefilled = await render(`/book/?device=${device}`);
-  if (prefilled.html !== bookingBase.html) throw new Error(`Booking query ${device} changes the static hydration markup`);
+  if (prefilled.html !== bookingBase.html)
+    throw new Error(
+      `Booking query ${device} changes the static hydration markup`,
+    );
 }
 
 const missing = await render("/this-page-does-not-exist/");
@@ -132,9 +135,8 @@ fs.writeFileSync(
 );
 
 const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-const expectedTitle =
-  "MacBook, laptop and console repair in Whitton, Twickenham | My Gadgets";
-if (!home.includes(`<title>${expectedTitle}</title>`)) {
+const expectedTitle = "MacBook, laptop and console repair in Whitton, Twickenham | My Gadgets";
+if (!home.includes(`<title>${esc(expectedTitle)}</title>`)) {
   const found = home.match(/<title>[\s\S]*?<\/title>/)?.[0];
   throw new Error(`Homepage title mismatch: ${found}`);
 }

@@ -1,17 +1,31 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useHydrated } from '@/hooks/use-hydrated';
+
+function readConsent(): 'unset' | 'accepted' | 'rejected' {
+  try {
+    const value = localStorage.getItem('mg-consent');
+    return value === 'accepted' || value === 'rejected' ? value : 'unset';
+  } catch {
+    return 'unset';
+  }
+}
 
 // GDPR consent with a genuine reject option (brief §7). Analytics
 // (GA4/Clarity) only load after explicit accept — wired at launch.
 export default function Consent() {
-  const [state, setState] = useState<'unset' | 'accepted' | 'rejected'>('accepted');
+  const hydrated = useHydrated();
+  return hydrated ? <ConsentPrompt /> : null;
+}
 
-  useEffect(() => {
-    const v = localStorage.getItem('mg-consent');
-    setState(v === 'accepted' || v === 'rejected' ? v : 'unset');
-  }, []);
+function ConsentPrompt() {
+  const [state, setState] = useState(readConsent);
 
   const choose = (v: 'accepted' | 'rejected') => {
-    localStorage.setItem('mg-consent', v);
+    try {
+      localStorage.setItem('mg-consent', v);
+    } catch {
+      // Consent still applies for this visit when browser storage is blocked.
+    }
     setState(v);
     if (v === 'accepted') {
       // GA4 + Clarity load here, after consent — never before.

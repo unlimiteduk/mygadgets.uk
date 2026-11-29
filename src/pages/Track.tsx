@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MessageCircle, Phone } from "lucide-react";
-import Seo, { breadcrumbSchema } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import { SITE } from "@/data/site";
 

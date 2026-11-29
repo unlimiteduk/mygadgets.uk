@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import Seo, { breadcrumbSchema } from '@/components/Seo';
+import Seo from '@/components/Seo';
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from '@/components/Layout';
 import Reveal from '@/components/Reveal';
 import Docket from '@/components/Docket';
@@ -12,7 +13,7 @@ export default function RepairsHub() {
     <Layout>
       <Seo
         title={`Computer, MacBook, laptop and console repairs | ${SITE.name}`}
-        description="MacBook, laptop, PlayStation, Xbox, iMac and PC repairs on Whitton High Street. PS5 and Xbox HDMI port repair is £70. Free diagnosis before any work."
+        description="MacBook, laptop, PlayStation, Xbox, iMac and PC repairs on Whitton High Street. Prices are provided in store after inspection. Free diagnosis before any work."
         path="/repairs/"
         schema={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Repairs', path: '/repairs/' }])}
       />
@@ -22,7 +23,7 @@ export default function RepairsHub() {
           <div className="col-span-12 lg:col-span-8">
             <h1 className="display-l" style={{ margin: 0, color: 'var(--bench-ink)' }}>Repairs, priced before we start</h1>
             <p className="body-copy text-muted" style={{ fontSize: '1.125rem', marginTop: 20 }}>
-              Where a price is printed, that is the fitted price. PS5 and Xbox HDMI port repair is £70. A PS5 HDMI port can also be posted, repaired the same day it arrives, with free return postage. Overheating, random restarts, shutting down and no power are quoted after a free diagnosis, as are iMac, PC and some laptop jobs. If we cannot fix it, you pay nothing.
+              We inspect the device and provide the price in store before work starts. A PS5 HDMI port can also be posted, repaired the same day it arrives, with free return postage. Overheating, random restarts, shutting down and no power are quoted after a free diagnosis, as are iMac, PC and some laptop jobs. If we cannot fix it, you pay nothing.
             </p>
           </div>
         </div>
@@ -49,7 +50,7 @@ export default function RepairsHub() {
                         title={`${d.label} ${s.name.toLowerCase()}`}
                         href={`/repairs/${s.slug}/`}
                         rows={s.quoteOnly ? [
-                          { k: 'QUOTE', v: 'At the bench' },
+                          { k: 'QUOTE', v: 'Provided in store' },
                           { k: 'DIAGNOSIS', v: 'Free' },
                           { k: 'WARRANTY', v: SITE.repairsWarranty },
                         ] : [
@@ -79,10 +80,10 @@ export default function RepairsHub() {
         <Reveal>
           <div className="panel" style={{ padding: 32, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 20 }}>
             <div>
-              <h3 className="h3" style={{ margin: '0 0 6px', color: 'var(--bench-ink)' }}>Just want the numbers?</h3>
-              <p className="text-muted" style={{ margin: 0 }}>The full price list, filterable by device, on one page.</p>
+              <h3 className="h3" style={{ margin: '0 0 6px', color: 'var(--bench-ink)' }}>Bring your device in</h3>
+              <p className="text-muted" style={{ margin: 0 }}>We inspect the fault and provide the price in store before work starts.</p>
             </div>
-            <Link to="/repairs/prices/" className="btn btn-signal">Full price list →</Link>
+            <Link to="/repairs/prices/" className="btn btn-signal">Plan your repair visit →</Link>
           </div>
         </Reveal>
       </section>

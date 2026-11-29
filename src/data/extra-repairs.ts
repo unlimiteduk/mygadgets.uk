@@ -1,5 +1,5 @@
 // Console, iMac, PC, Windows SSD and Windows data-recovery pages.
-// PS5 and Xbox HDMI port repair is £70. PS4 HDMI port repair stays a quote.
+// Console repairs are quoted in store after inspection.
 // Other jobs in this file have no published price. Warranty wording follows
 // the existing sitewide repair warranty.
 
@@ -9,18 +9,18 @@ import { SITE } from './site';
 const REPAIR_WARRANTY = `${SITE.repairsWarranty} on the work we carry out, the same written repair warranty as every other job on this site. It covers the part we fitted and the work we did. New physical damage after the repair is not covered. Full terms are on the warranty page.`;
 
 export const PRIORITY_REPAIR_LINKS: RepairLink[] = [
-  { href: '/repairs/macbook/screen-replacement/', label: 'MacBook screen repair', note: 'Prices published' },
-  { href: '/repairs/macbook/ssd-upgrade/', label: 'MacBook SSD upgrade', note: 'Prices published' },
-  { href: '/repairs/macbook/data-recovery/', label: 'MacBook data recovery', note: 'Prices published' },
-  { href: '/repairs/laptop/', label: 'Windows laptop repair', note: 'Prices published' },
-  { href: '/repairs/laptop/screen-replacement/', label: 'Laptop screen repair', note: 'Prices published' },
+  { href: '/repairs/macbook/screen-replacement/', label: 'MacBook screen repair', note: 'Quote in store' },
+  { href: '/repairs/macbook/ssd-upgrade/', label: 'MacBook SSD upgrade', note: 'Quote in store' },
+  { href: '/repairs/macbook/data-recovery/', label: 'MacBook data recovery', note: 'Quote in store' },
+  { href: '/repairs/laptop/', label: 'Windows laptop repair', note: 'Quote in store' },
+  { href: '/repairs/laptop/screen-replacement/', label: 'Laptop screen repair', note: 'Quote in store' },
   { href: '/repairs/laptop/ssd-upgrade/', label: 'Laptop SSD upgrade' },
   { href: '/repairs/laptop/data-recovery/', label: 'Laptop data recovery' },
   { href: '/repairs/console/', label: 'Games console repair' },
   { href: '/repairs/playstation/', label: 'PlayStation repair' },
-  { href: '/repairs/playstation/hdmi-port-repair/', label: 'PS4 and PS5 HDMI port repair', note: 'PS5 £70, free return postage' },
+  { href: '/repairs/playstation/hdmi-port-repair/', label: 'PS4 and PS5 HDMI port repair', note: "Quote after diagnosis, free return postage" },
   { href: '/repairs/xbox/', label: 'Xbox repair' },
-  { href: '/repairs/xbox/hdmi-port-repair/', label: 'Xbox HDMI port repair', note: '£70' },
+  { href: '/repairs/xbox/hdmi-port-repair/', label: 'Xbox HDMI port repair', note: "Quote after diagnosis" },
   { href: '/repairs/playstation/overheating-repair/', label: 'PS5 overheating repair', note: 'Quoted after a look' },
   { href: '/repairs/playstation/keeps-turning-off/', label: 'PS5 keeps turning off', note: 'Quoted after a look' },
   { href: '/repairs/playstation/random-restart/', label: 'PS5 random restart', note: 'Quoted after a look' },
@@ -31,7 +31,7 @@ export const PRIORITY_REPAIR_LINKS: RepairLink[] = [
   { href: '/repairs/xbox/no-power/', label: 'Xbox will not turn on', note: 'Quoted after a look' },
   { href: '/repairs/imac/', label: 'iMac repair' },
   { href: '/repairs/pc/', label: 'PC repair' },
-  { href: '/repairs/ipad/', label: 'iPad repair', note: 'Prices published' },
+  { href: '/repairs/ipad/', label: 'iPad repair', note: 'Quote in store' },
 ];
 
 const AREAS_LINE =
@@ -44,15 +44,14 @@ export const EXTRA_SERVICES: Service[] = [
     deviceLabel: 'PlayStation',
     name: 'HDMI port repair',
     h1: 'PS5 HDMI port repair by post, or in Whitton',
-    title: 'PS5 HDMI port repair by post or in Whitton, Twickenham — £70',
+    title: "PS5 HDMI port repair by post or in Whitton, Twickenham",
     metaDescription:
-      'PS5 HDMI port repair by post is £70, with free return postage, the same day it arrives. 23 High Street, Whitton, Twickenham TW2 7LB. PS4 is shop only.',
-    fromPrice: '£70',
+      "PS5 HDMI port repair by post is quoted after diagnosis, with free return postage, the same day it arrives. 23 High Street, Whitton, Twickenham TW2 7LB. PS4 is shop only.",
+    fromPrice: "Quote",
     turnaround: 'After diagnosis',
-    offerPrice: '70.00',
     offerName: 'PS5 HDMI port repair',
     offerDescription:
-      'PS5 HDMI port repair is £70 in the shop or by post anywhere in the UK. A posted console is repaired the same day it arrives, and return postage is free. PS4, PS4 Slim and PS4 Pro are quoted in the shop and are not a postal service. An HDMI chip fault is quoted separately.',
+      "PS5 HDMI port repair is quoted after diagnosis in the shop or by post anywhere in the UK. A posted console is repaired the same day it arrives, and return postage is free. PS4, PS4 Slim and PS4 Pro are quoted in the shop and are not a postal service. An HDMI chip fault is quoted separately.",
     mailIn: true,
     faultLooksLike: [
       'The TV stays on "no signal" with a cable and input you have already proved on another device',
@@ -62,16 +61,16 @@ export const EXTRA_SERVICES: Service[] = [
     ],
     whatWeDo: [
       'The first check is boring and it saves people money. We try a known-good HDMI cable and a known-good screen in the shop before anyone talks about a new port. A surprising number of "broken consoles" from Twickenham and Hounslow are a crushed cable or the TV left on the wrong input.',
-      'If the socket is loose or the pins are damaged, that is a port job. PS5 HDMI port repair is £70. We still open the console and check whether the fault stops at the connector or continues into the HDMI chip. A chip fault is a different repair, and that one is quoted after the free look. PS4, PS4 Slim and PS4 Pro port repairs are quoted too — there is no published figure for those models.',
+      "If the socket is loose or the pins are damaged, that is a port job. PS5 HDMI port repair is quoted after diagnosis. We still open the console and check whether the fault stops at the connector or continues into the HDMI chip. A chip fault is a different repair, and that one is quoted after the free look. PS4, PS4 Slim and PS4 Pro port repairs are quoted too — there is no published figure for those models.",
       'Saves stay on the console. An HDMI repair does not format the drive and does not touch your PSN account. You do not need to bring a controller for the diagnosis, though the power lead and the cable you were using are useful. A PS5 can also be posted; the section below is how that works. Xbox and PS4 are not a postal repair.',
     ],
     parts:
-      'A replacement HDMI connector on a PS5 is £70 when the socket is the fault. If the inspection shows the fault is past the connector, the quote names that board repair before any soldering starts. PS4, PS4 Slim and PS4 Pro stay on a quote.',
+      "A replacement HDMI connector on a PS5 is quoted after diagnosis when the socket is the fault. If the inspection shows the fault is past the connector, the quote names that board repair before any soldering starts. PS4, PS4 Slim and PS4 Pro stay on a quote.",
     warranty: REPAIR_WARRANTY,
     photoShot: 'PlayStation HDMI socket under magnification, beside the cable the customer brought in',
     priceTable: [
-      { model: 'PS5 by post (disc and digital)', part: 'HDMI port, free return', price: '£70', turnaround: 'Same day it arrives' },
-      { model: 'PS5 in the shop (disc and digital)', part: 'HDMI port', price: '£70', turnaround: 'After diagnosis' },
+      { model: 'PS5 by post (disc and digital)', part: 'HDMI port, free return', price: "Quote", turnaround: 'Same day it arrives' },
+      { model: 'PS5 in the shop (disc and digital)', part: 'HDMI port', price: "Quote", turnaround: 'After diagnosis' },
       { model: 'PS4', part: 'HDMI port', price: 'Quote', turnaround: 'After diagnosis' },
       { model: 'PS4 Slim', part: 'HDMI port', price: 'Quote', turnaround: 'After diagnosis' },
       { model: 'PS4 Pro', part: 'HDMI port', price: 'Quote', turnaround: 'After diagnosis' },
@@ -83,7 +82,7 @@ export const EXTRA_SERVICES: Service[] = [
       },
       {
         q: 'How much does PS5 HDMI port repair cost in Twickenham?',
-        a: '£70. That is the PS5 HDMI port, disc or digital, in the shop or by post, when the socket is the fault. A posted PS5 is repaired the same day it arrives, and return postage is free. If the HDMI chip has failed, we quote that after a free diagnosis, before any work. PS4, PS4 Slim and PS4 Pro are not on this figure, and they are not a postal repair.',
+        a: "Prices are confirmed in store after we inspect your device. A posted PS5 is repaired the same day it arrives, and return postage is free. If the HDMI chip has failed, we quote that after a free diagnosis, before any work. PS4, PS4 Slim and PS4 Pro are not on this figure, and they are not a postal repair.",
       },
       {
         q: 'Do you offer PS5 HDMI port repair by post?',
@@ -91,7 +90,7 @@ export const EXTRA_SERVICES: Service[] = [
       },
       {
         q: 'Is mail-in PS5 HDMI repair available across the UK?',
-        a: 'Yes. Post it from anywhere in the UK to 23 High Street, Whitton, Twickenham TW2 7LB. The repair is £70 when the socket is the fault, the same as walking into the Whitton shop, and return postage is free. Xbox, PS4 and any other fault are not a postal service.',
+        a: "Prices are confirmed in store after we inspect your device. Yes. Post it from anywhere in the UK to 23 High Street, Whitton, Twickenham TW2 7LB. Xbox, PS4 and any other fault are not a postal service.",
       },
       {
         q: 'Is a posted PS5 a same-day HDMI repair?',
@@ -99,7 +98,7 @@ export const EXTRA_SERVICES: Service[] = [
       },
       {
         q: 'PS4 or PS5 — do you do both?',
-        a: 'Yes, in the shop. Original PS4, Slim, Pro and PS5. PS5 HDMI port repair is £70, including by post. The PS4 boards are not the same, so those stay a quote, and we do not take a PS4 by post.',
+        a: "Prices are confirmed in store after we inspect your device. Yes, in the shop. Original PS4, Slim, Pro and PS5. The PS4 boards are not the same, so those stay a quote, and we do not take a PS4 by post.",
       },
       {
         q: 'Do I need an appointment, and what should I send if I post it?',
@@ -110,7 +109,7 @@ export const EXTRA_SERVICES: Service[] = [
       {
         heading: 'PS5 HDMI port repair by post',
         paragraphs: [
-          'Mail-in PS5 HDMI repair is the same £70 port repair as in the shop, for a disc or digital PS5, from anywhere in the UK. Pack the console so it cannot slide about. Include your name, a phone number or email, and a short note of the fault: no signal, a loose socket, or a picture that cuts out. Send it to 23 High Street, Whitton, Twickenham TW2 7LB.',
+          "Mail-in PS5 HDMI repair is the same port repair as in the shop, for a disc or digital PS5, from anywhere in the UK. Pack the console so it cannot slide about. Include your name, a phone number or email, and a short note of the fault: no signal, a loose socket, or a picture that cuts out. Send it to 23 High Street, Whitton, Twickenham TW2 7LB.",
           'We repair it the same day it arrives, then return it. Return postage is free. Post the power lead if you still have it. A controller is not needed, and the repair does not wipe your saves or your PSN account.',
           'This postal service is PS5 HDMI port repair only. If the inspection shows the fault is the HDMI chip rather than the socket, that is a different job and we quote it before any further work. PS4, Xbox and every other repair on this site are shop jobs. Do not post those.',
         ],
@@ -118,7 +117,7 @@ export const EXTRA_SERVICES: Service[] = [
       {
         heading: 'What the bench is actually deciding',
         paragraphs: [
-          'PlayStation HDMI faults split into two piles. In the first, the metal socket has taken a knock: a lead caught in Isleworth, or a plug forced in upside down. The shell looks fine and the pins do not. On a PS5 that repair is £70.',
+          "PlayStation HDMI faults split into two piles. In the first, the metal socket has taken a knock: a lead caught in Isleworth, or a plug forced in upside down. The shell looks fine and the pins do not. On a PS5 that repair is quoted after diagnosis.",
           'In the second pile the socket looks perfect and there is still no picture. A chip on the board makes the HDMI signal, and a new socket will not fix a failed chip. We only know which pile you are in after the console is open. The chip repair is quoted then. PS4, PS4 Slim and PS4 Pro port repairs are quoted as well.',
         ],
       },
@@ -137,15 +136,14 @@ export const EXTRA_SERVICES: Service[] = [
     deviceLabel: 'Xbox',
     name: 'HDMI port repair',
     h1: 'Xbox HDMI port repair in Whitton',
-    title: 'Xbox HDMI port repair in Whitton, Twickenham — £70',
+    title: "Xbox HDMI port repair in Whitton, Twickenham",
     metaDescription:
-      'Xbox HDMI port repair in Whitton, Twickenham is £70 for Series X, Series S and Xbox One. No signal or a loose port. Call 020 8847 4747 or 07918 440326.',
-    fromPrice: '£70',
+      "Xbox HDMI port repair in Whitton, Twickenham is quoted after diagnosis for Series X, Series S and Xbox One. No signal or a loose port. Call 020 8847 4747 or 07918 440326.",
+    fromPrice: "Quote",
     turnaround: 'After diagnosis',
-    offerPrice: '70.00',
     offerName: 'Xbox HDMI port repair',
     offerDescription:
-      'Xbox HDMI port repair is £70 for Series X, Series S, Xbox One, Xbox One S and Xbox One X. An HDMI chip fault is quoted separately.',
+      "Xbox HDMI port repair is quoted after diagnosis for Series X, Series S, Xbox One, Xbox One S and Xbox One X. An HDMI chip fault is quoted separately.",
     faultLooksLike: [
       'No signal on a Series X, Series S, Xbox One, One S or One X, with the TV and cable already ruled out',
       'The picture cuts out when the cable moves, or only works if the plug is pressed upward',
@@ -154,19 +152,19 @@ export const EXTRA_SERVICES: Service[] = [
     ],
     whatWeDo: [
       'We try another cable, another screen, and a look at whether the console is actually booting. If it is, and there is still no picture, the fault is in the console.',
-      'Xbox One, One S, One X, Series S and Series X do not share a board. HDMI port repair is £70 on each of them when the socket is the fault. A Series X "no signal" is sometimes the port and sometimes the chip that builds the HDMI signal. If it is the chip, we quote that repair after we open the machine.',
+      "Xbox One, One S, One X, Series S and Series X do not share a board. HDMI port repair is quoted after diagnosis on each of them when the socket is the fault. A Series X \"no signal\" is sometimes the port and sometimes the chip that builds the HDMI signal. If it is the chip, we quote that repair after we open the machine.",
       'Games and profiles stay on the console. Bring the power brick as well if your Xbox One has one, so we test the supply you actually use.',
     ],
     parts:
-      'A replacement HDMI connector is £70 when the socket is damaged, on Series X, Series S, Xbox One, One S and One X. Board-level repair, when the fault is past the connector, is quoted before any soldering. We do not fit a port onto a board that has already failed further in, and we do not tell you it is "just the port" until we have looked.',
+      "A replacement HDMI connector is quoted after diagnosis when the socket is damaged, on Series X, Series S, Xbox One, One S and One X. Board-level repair, when the fault is past the connector, is quoted before any soldering. We do not fit a port onto a board that has already failed further in, and we do not tell you it is \"just the port\" until we have looked.",
     warranty: REPAIR_WARRANTY,
     photoShot: 'Xbox HDMI port on the bench, socket lit so bent pins are visible',
     priceTable: [
-      { model: 'Xbox Series X', part: 'HDMI port', price: '£70', turnaround: 'After diagnosis' },
-      { model: 'Xbox Series S', part: 'HDMI port', price: '£70', turnaround: 'After diagnosis' },
-      { model: 'Xbox One', part: 'HDMI port', price: '£70', turnaround: 'After diagnosis' },
-      { model: 'Xbox One S', part: 'HDMI port', price: '£70', turnaround: 'After diagnosis' },
-      { model: 'Xbox One X', part: 'HDMI port', price: '£70', turnaround: 'After diagnosis' },
+      { model: 'Xbox Series X', part: 'HDMI port', price: "Quote", turnaround: 'After diagnosis' },
+      { model: 'Xbox Series S', part: 'HDMI port', price: "Quote", turnaround: 'After diagnosis' },
+      { model: 'Xbox One', part: 'HDMI port', price: "Quote", turnaround: 'After diagnosis' },
+      { model: 'Xbox One S', part: 'HDMI port', price: "Quote", turnaround: 'After diagnosis' },
+      { model: 'Xbox One X', part: 'HDMI port', price: "Quote", turnaround: 'After diagnosis' },
     ],
     faqs: [
       {
@@ -179,7 +177,7 @@ export const EXTRA_SERVICES: Service[] = [
       },
       {
         q: 'How much does Xbox HDMI port repair cost in Twickenham?',
-        a: '£70 for Series X, Series S, Xbox One, Xbox One S and Xbox One X, when the socket is the fault. A failed HDMI chip is a different job, so that is quoted after a free look. You approve the quote or take the console home.',
+        a: "Prices are confirmed in store after we inspect your device. A failed HDMI chip is a different job, so that is quoted after a free look. You approve the quote or take the console home.",
       },
       {
         q: 'Will my account and installs be wiped?',
@@ -346,23 +344,23 @@ export const EXTRA_HUBS: DeviceHub[] = [
   {
     slug: 'console',
     label: 'Games consoles',
-    blurb: 'PlayStation and Xbox. HDMI port repair is £70. Overheating, shutdowns and no power are quoted after a look.',
+    blurb: "PlayStation and Xbox. HDMI port repair is quoted after diagnosis. Overheating, shutdowns and no power are quoted after a look.",
     bookable: false,
     selectorTo: '/repairs/console/',
-    title: 'Games console repair in Whitton, Twickenham — HDMI from £70',
+    title: "Games console repair in Whitton, Twickenham",
     h1: 'Games console repair in Whitton, Twickenham',
     metaDescription:
-      'PlayStation and Xbox repair in Whitton. HDMI ports are £70. PS5 can be posted, with free return postage. Overheating, shutdowns and no power are quoted after a look.',
+      "PlayStation and Xbox repair in Whitton. HDMI ports are quoted after diagnosis. PS5 can be posted, with free return postage. Overheating, shutdowns and no power are quoted after a look.",
     intro: [
       'My Gadgets Whitton repairs PlayStation and Xbox consoles on the same bench as the laptops. The job we see most is HDMI: no signal, a picture that only works if the cable is held just so, or a socket that took a knock when the lead was caught. Disc faults, consoles that will not power on, and machines that overheat and shut down come in as well.',
-      'This page is the hub. PS5 HDMI port repair is £70, and Xbox HDMI port repair is £70. A PS5 can be posted for that port repair, repaired the same day it arrives, with free return postage. Xbox cannot be posted. Overheating, a console that keeps turning off, a random restart, and no power each have their own page, because they are not the HDMI job and they are not one quote. Diagnosis is free.',
+      "PS5 and Xbox repairs are quoted after diagnosis. A PS5 can be posted for HDMI port repair, with free return postage. Xbox and PS4 repairs are handled in the shop. Overheating, shutdowns, random restarts and no power have their own repair pages.",
       'The shop is 23 High Street, Whitton, Twickenham TW2 7LB. Call 020 8847 4747 or 07918 440326, or walk in during opening hours.',
     ],
     sections: [
       {
         heading: 'What we will and will not pretend to know',
         paragraphs: [
-          'A console that boots and has no picture is often the HDMI port or the chip that drives it. PS5 HDMI port repair is £70, and Xbox HDMI port repair is £70 for Series X, Series S, Xbox One, One S and One X. That figure is the socket. If the fault is the HDMI chip, or the console will not boot at all, those are different repairs and we quote them after a free look. PS4, PS4 Slim and PS4 Pro HDMI port repair is still quoted.',
+          "A console that starts but has no picture may have a damaged HDMI socket or a fault in the HDMI circuitry. We diagnose the cause and confirm a quote before work starts. PS5, PS4 and Xbox HDMI repairs each have a dedicated page.",
           'Saves and installed games stay on the console for an HDMI repair. We are not formatting it. If the hard drive or SSD itself has failed, that is a different conversation, and we will tell you before anything is wiped. You should still keep anything precious in the console account cloud, because a repair shop is not a backup.',
           AREAS_LINE,
         ],
@@ -382,11 +380,11 @@ export const EXTRA_HUBS: DeviceHub[] = [
       },
       {
         q: 'How much does PS5 HDMI port repair cost in Twickenham?',
-        a: '£70. Xbox HDMI port repair is £70 as well, for Series X, Series S, Xbox One, One S and One X. PS4, PS4 Slim and PS4 Pro HDMI port repair is quoted after a free look. If the fault is the HDMI chip rather than the socket, we quote that separately before any work. You can say no and take the console away.',
+        a: "Prices are confirmed in store after we inspect your device. PS4, PS4 Slim and PS4 Pro HDMI port repair is quoted after a free look. If the fault is the HDMI chip rather than the socket, we quote that separately before any work. You can say no and take the console away.",
       },
       {
         q: 'My PS5 keeps turning off, or the Xbox will not power on. Is that HDMI?',
-        a: 'No. HDMI leaves the console running and the television black. Overheating, a random restart, a console that shuts down and stays off, and a console that will not turn on each have their own page. Those are quoted after a free look. PS5 and Xbox HDMI port repair stays £70 when the socket is the fault. A PS5 can also be posted for that port repair, and return postage is free. Xbox cannot.',
+        a: "Prices are confirmed in store after we inspect your device. No. HDMI leaves the console running and the television black. Overheating, a random restart, a console that shuts down and stays off, and a console that will not turn on each have their own page. Those are quoted after a free look. A PS5 can also be posted for that port repair, and return postage is free. Xbox cannot.",
       },
       {
         q: 'Will I lose my games?',
@@ -399,13 +397,13 @@ export const EXTRA_HUBS: DeviceHub[] = [
     ],
     links: [
       { href: '/repairs/playstation/', label: 'PlayStation repair', note: 'PS4 and PS5' },
-      { href: '/repairs/playstation/hdmi-port-repair/', label: 'PlayStation HDMI port', note: 'PS5 £70, free return postage' },
+      { href: '/repairs/playstation/hdmi-port-repair/', label: 'PlayStation HDMI port', note: "Quote after diagnosis, free return postage" },
       { href: '/repairs/playstation/overheating-repair/', label: 'PS5 overheating', note: 'Quoted after a look' },
       { href: '/repairs/playstation/keeps-turning-off/', label: 'PS5 keeps turning off', note: 'Quoted after a look' },
       { href: '/repairs/playstation/random-restart/', label: 'PS5 random restart', note: 'Quoted after a look' },
       { href: '/repairs/playstation/no-power/', label: 'PS5 will not turn on', note: 'Quoted after a look' },
       { href: '/repairs/xbox/', label: 'Xbox repair', note: 'Series and Xbox One' },
-      { href: '/repairs/xbox/hdmi-port-repair/', label: 'Xbox HDMI port', note: '£70' },
+      { href: '/repairs/xbox/hdmi-port-repair/', label: 'Xbox HDMI port', note: "Quote after diagnosis" },
       { href: '/repairs/xbox/overheating-repair/', label: 'Xbox overheating', note: 'Quoted after a look' },
       { href: '/repairs/xbox/keeps-turning-off/', label: 'Xbox keeps turning off', note: 'Quoted after a look' },
       { href: '/repairs/xbox/random-restart/', label: 'Xbox Series X restarting', note: 'Quoted after a look' },
@@ -416,23 +414,23 @@ export const EXTRA_HUBS: DeviceHub[] = [
   {
     slug: 'playstation',
     label: 'PlayStation',
-    blurb: 'PS4 and PS5. HDMI port repair is £70. Overheating, shutdowns and no power are quoted after a look.',
+    blurb: "PS4 and PS5. HDMI port repair is quoted after diagnosis. Overheating, shutdowns and no power are quoted after a look.",
     bookable: true,
     selectorTo: '/repairs/playstation/',
     modelPlaceholder: 'e.g. PS5, PS4 Pro, PS4 Slim…',
     title: 'PlayStation repair in Whitton — PS4 and PS5',
     h1: 'PlayStation repair in Whitton — PS4 and PS5',
     metaDescription:
-      'PS5 repair in Whitton and Twickenham. HDMI port repair is £70, by post with free return postage. Overheating, shutting down and no power are quoted in the shop. Call 020 8847 4747 or 07918 440326.',
+      "PS5 repair in Whitton and Twickenham. HDMI port repair is quoted after diagnosis, by post with free return postage. Overheating, shutting down and no power are quoted in the shop. Call 020 8847 4747 or 07918 440326.",
     intro: [
       'We repair PS4, PS4 Slim, PS4 Pro and PS5 at the shop on Whitton High Street. HDMI is the fault people travel in for: the console sounds awake and the television stays black. Disc drives that spit games back out, consoles that overheat and shut down mid-game, and machines that will not power on at all are the rest of the queue.',
-      'PS5 HDMI port repair is £70 in the shop, or by post to 23 High Street, Whitton, Twickenham TW2 7LB. A posted PS5 is repaired the same day it arrives, and return postage is free. Overheating, a PS5 that keeps turning off, a random restart, and a PS5 that will not turn on each have their own page and are not a postal service. The HDMI page explains the PS4 split. If we cannot justify a repair, we say so.',
+      "PS5 HDMI port repair is quoted after diagnosis in the shop, or by post to 23 High Street, Whitton, Twickenham TW2 7LB. A posted PS5 is repaired the same day it arrives, and return postage is free. Overheating, a PS5 that keeps turning off, a random restart, and a PS5 that will not turn on each have their own page and are not a postal service. The HDMI page explains the PS4 split. If we cannot justify a repair, we say so.",
     ],
     sections: [
       {
         heading: 'Faults we actually see',
         paragraphs: [
-          'No picture is not automatically a dead console. We test a known-good cable and screen first, then the socket, then the HDMI circuitry. A port that has been yanked in a living room in Twickenham looks different under the microscope from a console that lost picture with the cable never touched. PS5 HDMI port repair is £70 when the socket is the fault. A failed HDMI chip is quoted after that look, and so is a PS4, PS4 Slim or PS4 Pro port.',
+          "No picture is not automatically a dead console. We test a known-good cable and screen first, then the socket, then the HDMI circuitry. A port that has been yanked in a living room in Twickenham looks different under the microscope from a console that lost picture with the cable never touched. PS5 HDMI port repair is quoted after diagnosis when the socket is the fault. A failed HDMI chip is quoted after that look, and so is a PS4, PS4 Slim or PS4 Pro port.",
           'Disc-drive complaints need the same honesty. A PS5 Digital and a disc PS5 are different machines; a Digital has no drive to blame. On a disc model, a drive that ejects every game can be the drive, the rails, or the board telling the drive to give up. We identify which before we talk about parts.',
           'Overheating that triggers a shutdown is usually dust, a fan that no longer spins properly, or liquid metal on a PS5 that no longer covers the APU. We do not sell that as a mystical "deep clean package". The overheating, shutdown, restart and no-power pages describe each fault. If the console is shutting down for another reason, we will not clean it and call that the repair.',
         ],
@@ -452,7 +450,7 @@ export const EXTRA_HUBS: DeviceHub[] = [
       },
       {
         q: 'Can you fit a new HDMI port?',
-        a: 'When the socket is the fault, yes. PS5 HDMI port repair is £70. When the fault is further into the board, a new socket would not fix it, and we will not fit one for show. PS4, PS4 Slim and PS4 Pro port repairs are still quoted after we see the console.',
+        a: "Prices are confirmed in store after we inspect your device. When the socket is the fault, yes. When the fault is further into the board, a new socket would not fix it, and we will not fit one for show. PS4, PS4 Slim and PS4 Pro port repairs are still quoted after we see the console.",
       },
       {
         q: 'Do you wipe the console?',
@@ -464,11 +462,11 @@ export const EXTRA_HUBS: DeviceHub[] = [
       },
       {
         q: 'How much is PS5 HDMI port repair, and can I post it?',
-        a: '£70 when the socket is the fault, for a disc or digital PS5, in the shop or by post from anywhere in the UK. We repair a posted PS5 the same day it arrives and return postage is free. If the fault is the HDMI chip, we quote that after a free look. PS4 HDMI repair is quoted in the shop and cannot be posted.',
+        a: "Prices are confirmed in store after we inspect your device. We repair a posted PS5 the same day it arrives and return postage is free. If the fault is the HDMI chip, we quote that after a free look. PS4 HDMI repair is quoted in the shop and cannot be posted.",
       },
     ],
     links: [
-      { href: '/repairs/playstation/hdmi-port-repair/', label: 'PS4 and PS5 HDMI port repair', note: 'PS5 £70, free return postage' },
+      { href: '/repairs/playstation/hdmi-port-repair/', label: 'PS4 and PS5 HDMI port repair', note: "Quote after diagnosis, free return postage" },
       { href: '/repairs/playstation/overheating-repair/', label: 'PS5 overheating repair', note: 'Quoted after a look' },
       { href: '/repairs/playstation/keeps-turning-off/', label: 'PS5 keeps turning off', note: 'Quoted after a look' },
       { href: '/repairs/playstation/random-restart/', label: 'PS5 random restart', note: 'Quoted after a look' },
@@ -481,17 +479,17 @@ export const EXTRA_HUBS: DeviceHub[] = [
   {
     slug: 'xbox',
     label: 'Xbox',
-    blurb: 'Series and Xbox One. HDMI port is £70. Overheating, restarting and no power are quoted after we open it.',
+    blurb: "Series and Xbox One. HDMI port is quoted after diagnosis. Overheating, restarting and no power are quoted after we open it.",
     bookable: true,
     selectorTo: '/repairs/xbox/',
     modelPlaceholder: 'e.g. Series X, Series S, Xbox One S…',
     title: 'Xbox repair in Whitton — Series X, Series S and Xbox One',
     h1: 'Xbox repair in Whitton — Series X, Series S and Xbox One',
     metaDescription:
-      'Xbox repair in Whitton, Twickenham. HDMI port repair is £70. Series X restarting, overheating and a console that will not turn on are quoted after a free diagnosis. Call 020 8847 4747 or 07918 440326.',
+      "Xbox repair in Whitton, Twickenham. HDMI port repair is quoted after diagnosis. Series X restarting, overheating and a console that will not turn on are quoted after a free diagnosis. Call 020 8847 4747 or 07918 440326.",
     intro: [
       'Xbox repairs at the Whitton shop cover the original Xbox One, Xbox One S, Xbox One X, Series S and Series X. The familiar complaint is HDMI: the console powers up, the controller connects, and the screen never leaves "no signal". No-power faults and consoles that shut themselves down after a few minutes are the other regulars.',
-      'Xbox HDMI port repair is £70 for Series X, Series S, Xbox One, One S and One X. Other Xbox faults are not on a price list. Series S and Series X are different boards, and an original Xbox One still has an external power brick that has to be tested on its own. The HDMI page is the detailed version of the picture fault.',
+      "Xbox HDMI port repair is quoted after diagnosis for Series X, Series S, Xbox One, One S and One X. Other Xbox faults are not on a price list. Series S and Series X are different boards, and an original Xbox One still has an external power brick that has to be tested on its own. The HDMI page is the detailed version of the picture fault.",
     ],
     sections: [
       {
@@ -517,7 +515,7 @@ export const EXTRA_HUBS: DeviceHub[] = [
       },
       {
         q: 'Is a Series S with no picture worth repairing?',
-        a: 'Often, yes. It only has HDMI for video, so a port fault looks terminal. The HDMI port repair is £70. The socket and the HDMI chip are different repairs, so a chip fault is quoted after we look.',
+        a: "Prices are confirmed in store after we inspect your device. Often, yes. It only has HDMI for video, so a port fault looks terminal. The socket and the HDMI chip are different repairs, so a chip fault is quoted after we look.",
       },
       {
         q: 'Can you recover my game saves?',
@@ -529,11 +527,11 @@ export const EXTRA_HUBS: DeviceHub[] = [
       },
       {
         q: 'How much is Xbox HDMI port repair, and can I post an Xbox?',
-        a: '£70 for Series X, Series S, Xbox One, One S and One X when the socket is the fault. That is a shop repair in Whitton. We do not take Xbox consoles by post. The postal service is PS5 HDMI port repair only.',
+        a: "Prices are confirmed in store after we inspect your device. That is a shop repair in Whitton. We do not take Xbox consoles by post. The postal service is PS5 HDMI port repair only.",
       },
     ],
     links: [
-      { href: '/repairs/xbox/hdmi-port-repair/', label: 'Xbox HDMI port repair', note: '£70' },
+      { href: '/repairs/xbox/hdmi-port-repair/', label: 'Xbox HDMI port repair', note: "Quote after diagnosis" },
       { href: '/repairs/xbox/overheating-repair/', label: 'Xbox overheating repair', note: 'Quoted after a look' },
       { href: '/repairs/xbox/keeps-turning-off/', label: 'Xbox keeps turning off', note: 'Quoted after a look' },
       { href: '/repairs/xbox/random-restart/', label: 'Xbox Series X restarting', note: 'Quoted after a look' },
@@ -555,7 +553,7 @@ export const EXTRA_HUBS: DeviceHub[] = [
     metaDescription:
       'iMac repair in Whitton and Twickenham: screens, drives and data on Intel and 24-inch M1 models. Free diagnosis, no guessed prices. Call 020 8847 4747 or 07918 440326.',
     intro: [
-      'An iMac is not a laptop with a bigger screen. The glass, the display and the computer are one unit, and a 27-inch Intel machine is a different repair from a 24-inch M1. We work on both at 23 High Street, Whitton. There is no iMac price list on this site, because we do not have a signed-off figure for these jobs. The quote is made after a free look.',
+      'An iMac is not a laptop with a bigger screen. The glass, the display and the computer are one unit, and a 27-inch Intel machine is a different repair from a 24-inch M1. We work on both at 23 High Street, Whitton. Prices are provided in store after a free inspection.',
       'If you want a machine to take away today rather than a repair, the refurbished iMacs are on the shop page, graded and described the same way as the MacBooks. A repair and a replacement are both options. We will say which one makes sense once we have seen yours.',
     ],
     sections: [
@@ -609,7 +607,7 @@ export const EXTRA_HUBS: DeviceHub[] = [
     metaDescription:
       'Desktop PC repair in Whitton and Twickenham. No power, no display, failing drives and SSD upgrades where the PC allows it. Free diagnosis. Call 020 8847 4747 or 07918 440326.',
     intro: [
-      'This page is for desktop PCs: towers, small-form machines and all-in-ones that are not iMacs. Laptops have their own pages, because a Dell tower and a Dell laptop do not fail the same way and should not be booked as the same job. We repair PCs at 23 High Street, Whitton. There is no PC price list in this site. We quote after a free diagnosis.',
+      'This page is for desktop PCs: towers, small-form machines and all-in-ones that are not iMacs. Laptops have their own pages, because a Dell tower and a Dell laptop do not fail the same way and should not be booked as the same job. We repair PCs at 23 High Street, Whitton. Prices are provided in store after a free diagnosis.',
       'The usual arrivals are a PC that does not switch on, a PC that switches on and never shows a picture, and a PC that has become too slow to use because the drive is failing or full. People also ask for an SSD. We will fit one when the machine has a bay or a slot for it, and we will say so when it does not.',
     ],
     sections: [

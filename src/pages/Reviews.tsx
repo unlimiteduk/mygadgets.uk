@@ -1,10 +1,7 @@
 import { ArrowUpRight, Star } from "lucide-react";
 import { Link } from "react-router";
-import Seo, {
-  aggregateRatingSchema,
-  breadcrumbSchema,
-  visibleReviewSchema,
-} from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import GoogleReviewCard from "@/components/GoogleReviewCard";
 import GoogleIcon from "@/components/icons/GoogleIcon";
@@ -23,14 +20,11 @@ export default function Reviews() {
             { name: "Home", path: "/" },
             { name: "Reviews", path: "/reviews/" },
           ]),
-          aggregateRatingSchema(),
-          ...visibleReviewSchema(GOOGLE_REVIEWS),
         ]}
       />
       <section className="container-12 section-pad lg-reviews-page">
         <div className="lg-reviews-intro">
           <div>
-            <p className="lg-eyebrow">LOCAL PEOPLE. HAPPY DEVICES.</p>
             <h1 className="display-l">
               Kind words.
               <br />
