@@ -74,7 +74,7 @@ export default function Header() {
             <Brand />
           </SheetTitle>
           <SheetDescription className="sr-only">
-            Repair services, prices and contact details for the Whitton shop.
+            Repair services and contact details for the Whitton shop.
           </SheetDescription>
           <nav aria-label="Mobile">
             {NAV.map((n) => (

@@ -27,7 +27,7 @@ function MacShowroom({ category }: { category?: string }) {
     <Layout>
       <Seo
         title={"Refurbished " + name + " in Whitton | " + SITE.name}
-        description={"Looking for a refurbished " + name + "? Visit My Gadgets at 23 High Street, Whitton, to compare models and get advice. Prices are provided in store."}
+        description={"Refurbished " + name + " to view at My Gadgets, 23 High Street, Whitton. Compare models and get advice in the shop. Prices are provided in store."}
         path={path}
         schema={[breadcrumbSchema(crumbs), faqSchema(SHOP_FAQS)]}
       />
@@ -40,7 +40,7 @@ function MacShowroom({ category }: { category?: string }) {
             <p className="body-copy text-muted">Prices are provided in store. Refurbished Macs include a written {SITE.refurbWarranty} warranty. Call or WhatsApp to ask about current availability.</p>
             <div className="action-row" style={{ marginTop: 24 }}>
               <Link to="/contact/" className="btn btn-signal">Visit the shop</Link>
-              <a href={SITE.whatsappHref + "?text=" + encodeURIComponent("Hi, I am looking for a " + name + ". What models are available to view in the Whitton shop?")} className="btn btn-ghost" target="_blank" rel="noopener">Ask about available Macs</a>
+              <a href={SITE.whatsappHref + "?text=" + encodeURIComponent("Hi, I am interested in refurbished " + name + ". What models are available to view in the Whitton shop?")} className="btn btn-ghost" target="_blank" rel="noopener">Ask about available Macs</a>
             </div>
           </div>
         </div>
