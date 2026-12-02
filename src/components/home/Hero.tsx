@@ -67,7 +67,7 @@ export default function Hero() {
           <figure className="hero-figure">
             <img
               src="/images/storefront.webp"
-              alt="My Gadgets UK shop front on Whitton High Street"
+              alt={`${SITE.name} shop front on Whitton High Street`}
               width={1086}
               height={1448}
               fetchPriority="high"

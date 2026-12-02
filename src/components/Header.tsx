@@ -15,17 +15,11 @@ const NAV = [
   { to: "/track/", label: "Track repair" },
   { to: "/contact/", label: "Find us" },
 ];
-export function Brand({ lazy = false }: { lazy?: boolean }) {
+export function Brand() {
   return (
     <span className="lg-brand">
-      <img
-        src="/logo-174.webp"
-        srcSet="/logo-174.webp 1x, /logo-348.webp 2x"
-        loading={lazy ? "lazy" : "eager"}
-        alt="My Gadgets UK"
-        width="260"
-        height="44"
-      />
+      <span>My Gadgets</span>{" "}
+      <span className="lg-brand-locality">{SITE.locality}</span>
     </span>
   );
 }
@@ -38,7 +32,7 @@ export default function Header() {
           Skip to content
         </a>
         <div className="container-12 lg-header-inner">
-          <Link to="/" aria-label={`${SITE.brandName} — home`}>
+          <Link to="/" aria-label={`${SITE.name} — home`}>
             <Brand />
           </Link>
           <div className="lg-header-actions">
@@ -71,7 +65,7 @@ export default function Header() {
             className="lg-mobile-menu z-[80] w-full sm:max-w-sm"
           >
             <SheetTitle>
-              <Brand lazy />
+              <Brand />
             </SheetTitle>
             <SheetDescription className="sr-only">
               Repair services and contact details for the Whitton shop.

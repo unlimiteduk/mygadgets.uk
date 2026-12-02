@@ -15,8 +15,7 @@ export const MAPS_EMBED =
   "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sMy+Gadgets+Whitton,+23+High+Street,+Whitton,+Twickenham+TW2+7LB";
 
 export const SITE = {
-  // Visual logo wordmark. Schema, titles and NAP use `name` (the Google Business Profile).
-  brandName: "My Gadgets UK",
+  // Trading name as listed on the Google Business Profile.
   name: "My Gadgets Whitton",
   legalName: "MY GADGETS LTD",
   domain: "https://www.mygadgets.uk",

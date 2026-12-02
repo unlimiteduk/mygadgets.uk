@@ -38,12 +38,26 @@
   height: 78px;
 }
 .lg-brand {
-  font-size: 1.4rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 1.375rem;
   font-weight: 800;
-  letter-spacing: -0.06em;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.lg-brand-locality {
+  color: #376148;
+  font-size: 0.78em;
+  font-weight: 750;
+  letter-spacing: 0.015em;
 }
 .lg-header .lg-brand {
   color: var(--ink);
+}
+.lg-footer .lg-brand-locality,
+.lg-mobile-menu .lg-brand-locality {
+  color: #c0d7c5;
 }
 .lg-primary-nav a {
   color: var(--ink);
@@ -296,8 +310,7 @@ h1.display-l {
     gap: 6px;
   }
   .lg-header .lg-brand {
-    font-size: 1.12rem;
-    gap: 7px;
+    font-size: 1.125rem;
   }
   .repair-finder {
     margin-top: 18px;
@@ -415,17 +428,6 @@ h1.display-l {
   justify-content: flex-start;
   height: 80px;
   gap: 25px;
-}
-.lg-brand img {
-  width: 174px;
-  height: auto;
-  display: block;
-}
-.lg-footer .lg-brand,
-.lg-mobile-menu .lg-brand {
-  background: #fff;
-  padding: 10px 14px;
-  border-radius: 8px;
 }
 .lg-primary-nav {
   margin-left: auto;
@@ -705,9 +707,6 @@ h1.display-l {
     height: 61px;
     gap: 10px;
   }
-  .lg-brand img {
-    width: 138px;
-  }
   .lg-header .lg-header-actions .lg-button {
     display: inline-flex;
     border-radius: 100px;
@@ -776,9 +775,6 @@ h1.display-l {
   }
 }
 @media (max-width: 350px) {
-  .lg-brand img {
-    width: 116px;
-  }
   .lg-header-inner {
     gap: 6px;
   }

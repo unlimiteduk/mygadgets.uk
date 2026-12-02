@@ -78,7 +78,7 @@ export default function Contact() {
   };
 
   const sendViaEmail = (v: FormValues) => {
-    const subject = encodeURIComponent(`${v.subject} — My Gadgets UK website`);
+    const subject = encodeURIComponent(`${v.subject} — ${SITE.name} website`);
     const body = encodeURIComponent(buildMessage(v));
     window.location.assign(`mailto:${SITE.email}?subject=${subject}&body=${body}`);
     setSentVia("email");
@@ -412,7 +412,7 @@ export default function Contact() {
                   src="/images/storefront.webp"
                   srcSet="/images/storefront-640.webp 640w, /images/storefront.webp 1086w"
                   sizes="(max-width: 767px) 90vw, 540px"
-                  alt="My Gadgets UK shop front on Whitton High Street"
+                  alt={`${SITE.name} shop front on Whitton High Street`}
                   width={1086}
                   height={1448}
                   loading="lazy"

@@ -135,7 +135,7 @@ fs.writeFileSync(
 );
 
 const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-const expectedTitle = "MacBook, laptop and console repair in Whitton, Twickenham | My Gadgets";
+const expectedTitle = `MacBook, laptop and console repair in Whitton, Twickenham | ${SITE.name}`;
 if (!home.includes(`<title>${esc(expectedTitle)}</title>`)) {
   const found = home.match(/<title>[\s\S]*?<\/title>/)?.[0];
   throw new Error(`Homepage title mismatch: ${found}`);

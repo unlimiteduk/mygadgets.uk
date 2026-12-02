@@ -75,7 +75,7 @@ export default function Home() {
   return (
     <Layout>
       <Seo
-        title="MacBook, laptop and console repair in Whitton, Twickenham | My Gadgets"
+        title={`MacBook, laptop and console repair in Whitton, Twickenham | ${SITE.name}`}
         description="MacBook, laptop and console repairs in Whitton, Twickenham. Free diagnosis, upfront quotes and a written warranty. Visit 23 High Street, or post a PS5."
         path="/"
         schema={[
@@ -161,7 +161,7 @@ export default function Home() {
               src="/images/storefront.webp"
               srcSet="/images/storefront-640.webp 640w, /images/storefront.webp 1086w"
               sizes="(max-width: 767px) 90vw, 540px"
-              alt="My Gadgets shop at 23 High Street, Whitton"
+              alt={`${SITE.name} shop at 23 High Street`}
               width="1086"
               height="1448"
               loading="lazy"
