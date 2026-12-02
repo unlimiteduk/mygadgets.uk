@@ -11,6 +11,7 @@ import {
 const NAV = [
   { to: "/repairs/", label: "Repairs" },
   { to: "/shop/", label: "Refurbished" },
+  { to: "/blog/", label: "Advice" },
   { to: "/track/", label: "Track repair" },
   { to: "/contact/", label: "Find us" },
 ];

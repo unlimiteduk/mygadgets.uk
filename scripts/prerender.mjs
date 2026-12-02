@@ -24,19 +24,24 @@ function headHtml(head) {
     `<title>${esc(head.title)}</title>`,
     `<meta name="description" content="${esc(head.description)}" />`,
     `<link rel="canonical" href="${esc(head.canonical)}" />`,
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${esc(head.ogType || "website")}" />`,
     `<meta property="og:locale" content="en_GB" />`,
     `<meta property="og:site_name" content="${esc(SITE.name)}" />`,
     `<meta property="og:title" content="${esc(head.title)}" />`,
     `<meta property="og:description" content="${esc(head.description)}" />`,
     `<meta property="og:url" content="${esc(head.canonical)}" />`,
-    `<meta property="og:image" content="${SITE.domain}/images/storefront.webp" />`,
-    `<meta property="og:image:alt" content="My Gadgets Whitton on Whitton High Street" />`,
+    `<meta property="og:image" content="${esc(head.image || `${SITE.domain}/images/storefront.webp`)}" />`,
+    `<meta property="og:image:alt" content="${esc(head.imageAlt || "My Gadgets Whitton on Whitton High Street")}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(head.title)}" />`,
     `<meta name="twitter:description" content="${esc(head.description)}" />`,
-    `<meta name="twitter:image" content="${SITE.domain}/images/storefront.webp" />`,
+    `<meta name="twitter:image" content="${esc(head.image || `${SITE.domain}/images/storefront.webp`)}" />`,
   ];
+  if (head.publishedTime) {
+    tags.push(
+      `<meta property="article:published_time" content="${esc(head.publishedTime)}" />`,
+    );
+  }
   if (head.robots)
     tags.push(`<meta name="robots" content="${esc(head.robots)}" />`);
   tags.push(
