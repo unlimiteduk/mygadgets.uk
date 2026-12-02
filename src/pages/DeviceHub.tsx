@@ -70,6 +70,7 @@ export default function DeviceHub() {
             {services.map((s) => (
               <Reveal key={s.slug} className="col-span-12 md:col-span-6 lg:col-span-4">
                 <Docket
+                  image={s.photoImage}
                   id={s.slug.split('/').pop()!.slice(0, 6).toUpperCase()}
                   title={s.name}
                   href={`/repairs/${s.slug}/`}

@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="lg-footer-grid">
           <div>
             <Link to="/" aria-label="My Gadgets home">
-              <Brand />
+              <Brand lazy />
             </Link>
             <p>
               Expert repairs. Honest advice.

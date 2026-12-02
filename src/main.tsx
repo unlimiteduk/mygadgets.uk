@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import './index.css'
 import './liquid-glass.css'
+import './workshop.css'
 import App from './App.tsx'
 
 const rootEl = document.getElementById('root')!

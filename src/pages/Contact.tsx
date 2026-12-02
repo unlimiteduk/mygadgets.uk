@@ -402,7 +402,7 @@ export default function Contact() {
               <figure
                 style={{
                   margin: "24px 0 0",
-                  aspectRatio: "16 / 10",
+                  aspectRatio: "4 / 5",
                   borderRadius: "var(--radius-card)",
                   overflow: "hidden",
                   border: "1px solid var(--bench-rule)",
@@ -410,9 +410,12 @@ export default function Contact() {
               >
                 <img
                   src="/images/storefront.webp"
+                  srcSet="/images/storefront-640.webp 640w, /images/storefront.webp 1086w"
+                  sizes="(max-width: 767px) 90vw, 540px"
                   alt="My Gadgets UK shop front on Whitton High Street"
-                  width={1376}
-                  height={774}
+                  width={1086}
+                  height={1448}
+                  loading="lazy"
                   style={{
                     width: "100%",
                     height: "100%",

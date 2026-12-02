@@ -795,8 +795,7 @@ body {
 }
 .lg-shop-photo {
   position: relative;
-  align-self: stretch;
-  min-height: 620px;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 28px;
 }
@@ -805,7 +804,7 @@ body {
   height: 100%;
   position: absolute;
   object-fit: cover;
-  object-position: 51% center;
+  object-position: center;
 }
 .lg-shop-photo-label {
   position: absolute;
@@ -1415,9 +1414,6 @@ body {
   .lg-local-copy h2 {
     font-size: 2rem;
   }
-  .lg-shop-photo {
-    min-height: 600px;
-  }
   .lg-review-grid {
     gap: 15px;
   }
@@ -1695,9 +1691,6 @@ body {
   }
   .lg-price-rows a > span:last-child {
     font-size: 0.9375rem;
-  }
-  .lg-shop-photo {
-    min-height: 420px;
   }
   .lg-shop-photo-label {
     padding: 16px;

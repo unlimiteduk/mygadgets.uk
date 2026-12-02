@@ -33,7 +33,7 @@ function MacShowroom({ category }: { category?: string }) {
       />
       <section className="container-12 section-pad">
         <Crumbs items={crumbs} />
-        <div className="grid-12" style={{ marginBottom: 48 }}>
+        <div className="showroom-intro">
           <div className="col-span-12 lg:col-span-8">
             <h1 className="display-l" style={{ margin: 0 }}>Refurbished {name} in Whitton</h1>
             <p className="body-copy text-muted" style={{ fontSize: "1.125rem", marginTop: 24 }}>Visit the shop to compare Macs, discuss memory and storage, and inspect a machine before you buy. We’ll help you choose the right model for your work, study or everyday use.</p>
@@ -43,6 +43,7 @@ function MacShowroom({ category }: { category?: string }) {
               <a href={SITE.whatsappHref + "?text=" + encodeURIComponent("Hi, I am interested in refurbished " + name + ". What models are available to view in the Whitton shop?")} className="btn btn-ghost" target="_blank" rel="noopener">Ask about available Macs</a>
             </div>
           </div>
+          <img src="/images/macbook-air-m1-silver-hero.webp" alt="Silver MacBook Air" width="1200" height="896" />
         </div>
         <div className="grid-12">
           {SHOP_CATEGORIES.map((item) => <div className="col-span-12 md:col-span-4" key={item.slug}><Docket id={item.slug.toUpperCase()} title={item.label} href={"/shop/" + item.slug + "/"} rows={[{ k: "VIEWING", v: "In the Whitton shop" }, { k: "ADVICE", v: "Choose your specifications" }, { k: "WARRANTY", v: SITE.refurbWarranty }]} /></div>)}

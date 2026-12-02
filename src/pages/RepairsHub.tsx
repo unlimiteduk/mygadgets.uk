@@ -1,4 +1,6 @@
 import { Link } from 'react-router';
+import DeviceDirectory from "@/components/DeviceDirectory";
+import RepairFinder from "@/components/RepairFinder";
 import Seo from '@/components/Seo';
 import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from '@/components/Layout';
@@ -19,15 +21,17 @@ export default function RepairsHub() {
       />
       <section className="container-12 section-pad">
         <Crumbs items={[{ name: 'Home', path: '/' }, { name: 'Repairs' }]} />
-        <div className="grid-12" style={{ marginBottom: 64 }}>
-          <div className="col-span-12 lg:col-span-8">
-            <h1 className="display-l" style={{ margin: 0, color: 'var(--bench-ink)' }}>Repairs, priced before we start</h1>
+        <div className="repair-directory-head">
+          <h1 className="display-l">Find your repair</h1>
+          <RepairFinder />
+        </div>
+        <DeviceDirectory />
+        <section className="repair-directory-details">
+          <h2 className="h2">Repair services in Whitton</h2>
             <p className="body-copy text-muted" style={{ fontSize: '1.125rem', marginTop: 20 }}>
               We inspect the device and provide the price in store before work starts. A PS5 HDMI port can also be posted, repaired the same day it arrives, with free return postage. Overheating, random restarts, shutting down and no power are quoted after a free diagnosis, as are iMac, PC and some laptop jobs. If we cannot fix it, you pay nothing.
             </p>
-          </div>
-        </div>
-
+        </section>
         {DEVICE_HUBS.map((d) => {
           const services = servicesByDevice(d.slug);
           return (
@@ -46,6 +50,7 @@ export default function RepairsHub() {
                   {services.map((s) => (
                     <div key={s.slug} className="col-span-12 md:col-span-6 lg:col-span-4">
                       <Docket
+                        image={s.photoImage}
                         id={s.slug.split('/').pop()!.slice(0, 6).toUpperCase()}
                         title={`${d.label} ${s.name.toLowerCase()}`}
                         href={`/repairs/${s.slug}/`}

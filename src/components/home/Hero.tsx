@@ -68,8 +68,8 @@ export default function Hero() {
             <img
               src="/images/storefront.webp"
               alt="My Gadgets UK shop front on Whitton High Street"
-              width={1376}
-              height={774}
+              width={1086}
+              height={1448}
               fetchPriority="high"
               decoding="async"
             />
