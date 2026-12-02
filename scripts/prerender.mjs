@@ -140,17 +140,15 @@ fs.writeFileSync(
 );
 
 const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-const expectedTitle = "MacBook, laptop and console repair in Whitton, Twickenham | My Gadgets";
+const expectedTitle = `MacBook, laptop and console repair in Whitton, Twickenham | ${SITE.name}`;
 if (!home.includes(`<title>${esc(expectedTitle)}</title>`)) {
   const found = home.match(/<title>[\s\S]*?<\/title>/)?.[0];
   throw new Error(`Homepage title mismatch: ${found}`);
 }
-if (
-  !home.includes('id="home-title"') ||
-  !home.includes("Back to life.") ||
-  !home.includes("Back to you.")
-) {
-  throw new Error("Homepage H1 text is missing from the raw HTML");
+const homeHeading = home.match(/<h1 id="home-title">([\s\S]*?)<\/h1>/)?.[1]
+  .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+if (homeHeading !== "Your tech, repaired. Here in Whitton.") {
+  throw new Error(`Unexpected prerendered homepage heading: ${homeHeading}`);
 }
 const description =
   home.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";

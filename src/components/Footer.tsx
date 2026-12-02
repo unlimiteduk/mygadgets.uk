@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container-12">
         <div className="lg-footer-grid">
           <div>
-            <Link to="/" aria-label="My Gadgets home">
+            <Link to="/" aria-label={`${SITE.name} — home`}>
               <Brand />
             </Link>
             <p>

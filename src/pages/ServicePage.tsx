@@ -105,6 +105,8 @@ export default function ServicePage() {
           </div>
           <div className="col-span-12 lg:col-span-4 lg:col-start-9" style={{ marginTop: 24 }}>
             <Docket
+              image={svc.photoImage}
+              imageAlt={svc.name}
               id={svc.slug.split('/').pop()!.slice(0, 6).toUpperCase()}
               title={`${svc.deviceLabel} · ${svc.name}`}
               rows={svc.quoteOnly ? [
@@ -146,7 +148,7 @@ export default function ServicePage() {
       <section style={{ background: '#FFFFFF', borderBlock: '1px solid var(--bench-rule)' }}>
         <div className="container-12 section-pad">
           <div className="grid-12">
-            <div className={svc.photoImage ? 'col-span-12 lg:col-span-7' : 'col-span-12'}>
+            <div className="col-span-12 lg:col-span-8">
               <Reveal><h2 className="h2" style={{ marginTop: 0, color: 'var(--bench-ink)' }}>What we actually do</h2></Reveal>
               {svc.whatWeDo.map((p) => (
                 <Reveal key={p.slice(0, 24)}>
@@ -170,29 +172,7 @@ export default function ServicePage() {
                 </Reveal>
               ))}
             </div>
-            {svc.photoImage && (
-            <div className="col-span-12 lg:col-span-4 lg:col-start-9">
-              <Reveal>
-                <figure
-                  style={{
-                    margin: 0,
-                    aspectRatio: '4 / 5',
-                    borderRadius: 'var(--radius-card)',
-                    overflow: 'hidden',
-                    border: '1px solid var(--bench-rule)',
-                  }}
-                >
-                  <img
-                    src={svc.photoImage}
-                    alt={svc.photoShot ?? `Before and after — ${svc.name.toLowerCase()} on a ${svc.deviceLabel}`}
-                    width={1200}
-                    height={1500}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                  />
-                </figure>
-              </Reveal>
-            </div>
-            )}
+
           </div>
         </div>
       </section>
