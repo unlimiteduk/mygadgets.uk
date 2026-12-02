@@ -160,6 +160,32 @@
 .body-copy {
   max-width: 68ch;
 }
+.blog-prose h2 {
+  margin: 36px 0 12px;
+  color: var(--bench-ink);
+}
+.blog-prose p,
+.blog-prose li {
+  color: #374151;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.blog-prose p {
+  margin: 0 0 22px;
+}
+.blog-prose ul {
+  margin: 0 0 22px;
+  padding-left: 1.35rem;
+  list-style: disc;
+}
+.blog-prose li + li {
+  margin-top: 8px;
+}
+.blog-prose a {
+  color: hsl(var(--primary));
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
 .small {
   font-size: 0.875rem;
 }

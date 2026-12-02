@@ -7,6 +7,10 @@ export interface PrerenderHead {
   canonical: string;
   jsonLd: string;
   robots?: string;
+  ogType?: string;
+  image?: string;
+  imageAlt?: string;
+  publishedTime?: string;
 }
 
 let status = 200;
