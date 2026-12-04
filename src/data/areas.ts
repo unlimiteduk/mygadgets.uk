@@ -39,7 +39,7 @@ export const AREAS: Area[] = [
     metaDescription:
       "The repair shop at 23 High Street, Whitton, Twickenham. MacBook and laptop screens, SSD upgrades, data recovery, and PS5 or Xbox HDMI port repair. Walk in, no appointment needed.",
     intro:
-      "Our workshop at 23 High Street repairs MacBooks, Windows laptops and games consoles in one place. Walk in during shop hours, or send your model and fault before visiting.",
+      "Our workshop at 23 High Street repairs MacBooks, Windows laptops and games consoles in one place. Windows laptop work covers HP, Dell, Lenovo, ASUS, Acer and MSI. Walk in during shop hours, or send your model and fault before visiting.",
     adviceHeading: "Preparing for your visit",
     advice: [
       "Bring the device and describe when the fault started. For a laptop power problem, bring its charger too so we can check the full setup.",
@@ -48,6 +48,7 @@ export const AREAS: Area[] = [
     serviceSlugs: [
       "macbook/screen-replacement",
       "laptop/screen-replacement",
+      "laptop/battery-replacement",
       "playstation/hdmi-port-repair",
       "macbook/ssd-upgrade",
     ],
@@ -82,7 +83,7 @@ export const AREAS: Area[] = [
     metaDescription:
       "MacBook, laptop and console repair for Twickenham at our shop in Whitton. Screens, SSD upgrades, data recovery and PS5 HDMI repair. Free diagnosis and a written quote.",
     intro:
-      "For a MacBook, Windows laptop or games console problem in Twickenham, our workshop is at 23 High Street, Whitton. We repair damaged displays, worn batteries, startup problems, SSD upgrades, data recovery and HDMI ports, after we have checked the machine.",
+      "For a MacBook, Windows laptop or games console problem in Twickenham, our workshop is at 23 High Street, Whitton. Windows laptops include HP, Dell, Lenovo, ASUS, Acer and MSI. We repair damaged displays, worn batteries, keyboards, charging ports, startup problems, SSD upgrades, data recovery and HDMI ports, after we have checked the machine.",
     adviceHeading: "Keep your work moving",
     advice: [
       "Send the model identifier from the underside of your MacBook, or the make and model of your Windows laptop. A photo of the fault can help us identify the part before your visit.",
@@ -91,6 +92,7 @@ export const AREAS: Area[] = [
     serviceSlugs: [
       "macbook/screen-replacement",
       "laptop/screen-replacement",
+      "laptop/keyboard-replacement",
       "playstation/hdmi-port-repair",
       "macbook/data-recovery",
     ],
@@ -129,7 +131,7 @@ export const AREAS: Area[] = [
     metaDescription:
       "MacBook, laptop and Xbox repair for Hounslow at our workshop in Whitton. HDMI port repair is quoted after diagnosis when the socket is the fault. Free diagnosis and a written quote before we start.",
     intro:
-      "Customers in Hounslow can bring MacBooks, Windows laptops, PlayStation and Xbox consoles to our workshop at 23 High Street, Whitton. We check the fault and confirm the price before any work starts.",
+      "Customers in Hounslow can bring MacBooks, Windows laptops, PlayStation and Xbox consoles to our workshop at 23 High Street, Whitton. HP, Dell, Lenovo, ASUS, Acer and MSI laptops are all diagnosed here. We check the fault and confirm the price before any work starts.",
     adviceHeading: "A useful first message",
     advice: [
       "Send the exact model and tell us whether the machine still starts, shows a picture, or only needs the files recovered. Different models need different parts.",
@@ -138,6 +140,7 @@ export const AREAS: Area[] = [
     serviceSlugs: [
       "macbook/screen-replacement",
       "laptop/screen-replacement",
+      "laptop/charging-port-repair",
       "xbox/hdmi-port-repair",
       "playstation/hdmi-port-repair",
     ],
@@ -180,6 +183,7 @@ export const AREAS: Area[] = [
     ],
     serviceSlugs: [
       "laptop/screen-replacement",
+      "laptop/overheating-fan-cleaning",
       "macbook/battery-replacement",
       "playstation/hdmi-port-repair",
       "macbook/screen-replacement",
@@ -203,6 +207,7 @@ export const AREAS: Area[] = [
     serviceSlugs: [
       "macbook/screen-replacement",
       "laptop/screen-replacement",
+      "laptop/ram-upgrade",
       "playstation/hdmi-port-repair",
       "macbook/battery-replacement",
     ],
@@ -226,6 +231,7 @@ export const AREAS: Area[] = [
       "playstation/hdmi-port-repair",
       "xbox/hdmi-port-repair",
       "playstation/overheating-repair",
+      "laptop/battery-replacement",
       "xbox/no-power",
     ],
     faqs: areaFaqs("Hanworth"),
@@ -238,7 +244,7 @@ export const AREAS: Area[] = [
     metaDescription:
       "MacBook and laptop repair for Teddington. Visit My Gadgets at 23 High Street, Whitton, Twickenham. Free diagnosis, upfront quotes and a written repair warranty.",
     intro:
-      "We offer MacBook and Windows laptop repairs for customers coming from Teddington to our Whitton High Street shop. Ask about display, battery, keyboard, storage, data recovery and HDMI port repair.",
+      "We offer MacBook and Windows laptop repairs for customers coming from Teddington to our Whitton High Street shop. Ask about display, battery, keyboard, charging, fans, RAM, storage, data recovery and HDMI port repair on HP, Dell, Lenovo, ASUS, Acer and MSI.",
     adviceHeading: "Check repair and upgrade options",
     advice: [
       "Tell us the exact model, the work you use it for and what has become difficult. Some machines support storage upgrades; others need a different solution. We check compatibility first.",
@@ -246,6 +252,8 @@ export const AREAS: Area[] = [
     ],
     serviceSlugs: [
       "macbook/battery-replacement",
+      "laptop/battery-replacement",
+      "laptop/keyboard-replacement",
       "macbook/ssd-upgrade",
       "playstation/hdmi-port-repair",
       "macbook/data-recovery",
@@ -269,6 +277,7 @@ export const AREAS: Area[] = [
     serviceSlugs: [
       "macbook/screen-replacement",
       "laptop/screen-replacement",
+      "laptop/keyboard-replacement",
       "macbook/battery-replacement",
       "macbook/data-recovery",
     ],
@@ -292,6 +301,7 @@ export const AREAS: Area[] = [
       "macbook/logic-board-repair",
       "macbook/screen-replacement",
       "laptop/data-recovery",
+      "laptop/liquid-damage",
       "playstation/hdmi-port-repair",
     ],
     faqs: [
@@ -329,6 +339,7 @@ export const AREAS: Area[] = [
     ],
     serviceSlugs: [
       "laptop/screen-replacement",
+      "laptop/battery-replacement",
       "xbox/hdmi-port-repair",
       "macbook/screen-replacement",
       "playstation/hdmi-port-repair",
@@ -351,6 +362,7 @@ export const AREAS: Area[] = [
     ],
     serviceSlugs: [
       "laptop/screen-replacement",
+      "laptop/charging-port-repair",
       "macbook/screen-replacement",
       "playstation/hdmi-port-repair",
       "macbook/battery-replacement",

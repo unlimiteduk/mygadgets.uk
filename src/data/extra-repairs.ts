@@ -270,9 +270,10 @@ export const EXTRA_SERVICES: Service[] = [
     ],
     related: [
       { href: '/repairs/macbook/ssd-upgrade/', label: 'MacBook SSD and RAM upgrades' },
+      { href: '/repairs/laptop/ram-upgrade/', label: 'Laptop RAM upgrade' },
       { href: '/repairs/laptop/data-recovery/', label: 'Laptop data recovery' },
+      { href: '/repairs/laptop/windows-reinstall/', label: 'Windows reinstall' },
       { href: '/repairs/laptop/', label: 'All Windows laptop repairs' },
-      { href: '/repairs/laptop/screen-replacement/', label: 'Laptop screen replacement' },
     ],
   },
   {
@@ -334,8 +335,9 @@ export const EXTRA_SERVICES: Service[] = [
     related: [
       { href: '/repairs/macbook/data-recovery/', label: 'MacBook data recovery' },
       { href: '/repairs/laptop/ssd-upgrade/', label: 'Laptop SSD upgrade' },
+      { href: '/repairs/laptop/liquid-damage/', label: 'Laptop liquid damage repair' },
+      { href: '/repairs/laptop/windows-reinstall/', label: 'Windows reinstall' },
       { href: '/repairs/laptop/', label: 'All Windows laptop repairs' },
-      { href: '/shop/', label: 'Refurbished MacBooks' },
     ],
   },
 ];
