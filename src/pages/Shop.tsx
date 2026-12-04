@@ -9,7 +9,7 @@ import { SITE } from "@/data/site";
 
 const SHOP_FAQS = [
   { q: "Can I view a Mac before buying?", a: "Yes. Visit 23 High Street, Whitton, to inspect available Macs and discuss the specifications. Prices are provided in store." },
-  { q: "What warranty comes with a refurbished Mac?", a: "Refurbished Macs include a written 6-month warranty. Ask the team about the coverage when you visit." },
+  { q: "What warranty comes with a refurbished Mac?", a: "Refurbished Macs include a written 3-month warranty. Ask the team about the coverage when you visit." },
   { q: "How do I check availability?", a: "Call or message the shop, or visit during opening hours. We can discuss available models and help you find a Mac for your needs." },
 ];
 export default function Shop() {

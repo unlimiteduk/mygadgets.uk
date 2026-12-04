@@ -45,7 +45,7 @@ export const SITE = {
   ],
   hoursNote: "Bank holiday hours posted on the door and on Google.",
   repairsWarranty: "3 months",
-  refurbWarranty: "6 months",
+  refurbWarranty: "3 months",
   parking: "Free 30-minute bays on the High Street outside the shop.",
   socials: {
     facebook: "https://www.facebook.com/mygadgetsuk",

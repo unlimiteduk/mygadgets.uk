@@ -39,8 +39,8 @@
   --lg-dark: #242421;
   --lg-lime: #e7efe4;
   --lg-muted: #5c584f;
-  --swipe-ink: #1b2057;
-  --swipe-btxt: #ffffff;
+  --swipe-ink: #242421;
+  --swipe-btxt: #f6f1e7;
 }
 
 body {
@@ -69,6 +69,11 @@ body {
   background: #f6f1e7;
   box-shadow: 0 6px 22px rgba(36, 36, 33, 0.12);
   line-height: 1;
+  color: #242421;
+}
+
+.mg-wordmark .lg-brand-name {
+  color: #242421;
 }
 
 .lg-brand-name::after {
@@ -195,7 +200,7 @@ body {
 .lg-header.is-hero .lg-primary-nav a,
 .lg-header.is-hero .header-location {
   color: var(--swipe-ink);
-  opacity: 0.82;
+  opacity: 0.92;
 }
 
 .lg-header.is-hero .lg-primary-nav a.is-on,
@@ -260,6 +265,11 @@ body {
 .lg-mobile-menu nav a {
   color: #242421;
   border-bottom-color: #e4d9c8;
+}
+
+.lg-mobile-menu [data-slot="sheet-close"] {
+  color: #242421;
+  opacity: 1;
 }
 
 .lg-mobile-menu p {
@@ -389,6 +399,12 @@ html[data-hero="open"] .lg-mobile-dock {
 @media (max-width: 1120px) {
   .header-call {
     display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 112px;
   }
 }
 

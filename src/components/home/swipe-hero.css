@@ -1,19 +1,21 @@
+:root {
+  --swipe-ink: #242421;
+  --swipe-btxt: #f6f1e7;
+}
+
 .swipe-hero {
-  --swipe-ink: #1b2057;
-  --swipe-btxt: #ffffff;
   position: relative;
   isolation: isolate;
   height: 100svh;
   min-height: 640px;
   overflow: hidden;
-  background: #c3cbff;
+  background: #e2ecde;
   color: var(--swipe-ink);
   user-select: none;
 }
 
 .swipe-bgs,
 .swipe-bg,
-.swipe-grain,
 .swipe-stage,
 .swipe-scene {
   position: absolute;
@@ -31,26 +33,9 @@
   clip-path: none;
 }
 
-.swipe-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(60% 60% at 62% 48%, rgba(255, 255, 255, 0.34), transparent 70%),
-    radial-gradient(90% 70% at 0% 100%, rgba(0, 0, 0, 0.1), transparent 60%);
-  pointer-events: none;
-}
-
-.swipe-grain {
-  z-index: 2;
-  opacity: 0.07;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 .swipe-stage {
   z-index: 5;
+  pointer-events: none;
 }
 
 .swipe-scene {
@@ -61,25 +46,7 @@
   visibility: visible;
 }
 
-.swipe-word {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-52%);
-  text-align: center;
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.8;
-  color: inherit;
-  opacity: 0.07;
-  font-size: clamp(120px, 19vw, 340px);
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.swipe-device,
-.swipe-part {
+.swipe-device {
   position: absolute;
   left: 0;
   top: 0;
@@ -88,52 +55,25 @@
 
 /* Sensible first paint before the layout script measures the stage. */
 .swipe-scene.is-on .swipe-device {
-  width: min(46vw, 640px);
-  left: 64%;
-  top: 46%;
-  transform: translate(-50%, -46%);
+  width: min(48vw, 760px);
+  left: 70%;
+  top: 44%;
+  transform: translate(-50%, -50%);
 }
-.swipe-part {
-  width: 12vw;
-}
-.swipe-scene.is-on .swipe-part:nth-child(3) { left: 18%; top: 14%; }
-.swipe-scene.is-on .swipe-part:nth-child(4) { left: 78%; top: 16%; width: 7vw; }
-.swipe-scene.is-on .swipe-part:nth-child(5) { left: 22%; top: 68%; }
-.swipe-scene.is-on .swipe-part:nth-child(6) { left: 76%; top: 64%; width: 8vw; }
-.swipe-scene.is-on .swipe-part:nth-child(7) { left: 10%; top: 18%; }
-.swipe-scene.is-on .swipe-part:nth-child(8) { left: 40%; top: 34%; width: 6vw; }
 
-.swipe-device img,
-.swipe-part img {
+.swipe-device img {
   display: block;
   width: 100%;
   height: auto;
   pointer-events: none;
 }
 
-.swipe-device img {
-  filter: drop-shadow(0 38px 38px rgba(0, 0, 0, 0.28));
-}
-
-.swipe-part img {
-  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.3));
-}
-
-.swipe-part.near img {
-  filter: blur(2.5px) drop-shadow(0 22px 22px rgba(0, 0, 0, 0.28));
-}
-
-.swipe-part.far img {
-  filter: blur(1.2px) drop-shadow(0 10px 12px rgba(0, 0, 0, 0.2));
-  opacity: 0.92;
-}
-
 .swipe-copies {
   position: absolute;
   z-index: 20;
-  left: clamp(18px, 5vw, 84px);
-  bottom: clamp(86px, 14vh, 140px);
-  width: min(560px, 42vw);
+  left: clamp(20px, 5vw, 84px);
+  bottom: clamp(92px, 13vh, 132px);
+  width: min(520px, 40vw);
   pointer-events: none;
 }
 
@@ -156,33 +96,36 @@
   align-items: center;
   gap: 10px;
   font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.14em;
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.8;
-  margin-bottom: 16px;
+  color: #376148;
+  margin-bottom: 14px;
 }
 
 .swipe-kicker::before {
   content: "";
-  width: 30px;
+  width: 22px;
   height: 2px;
-  background: currentColor;
+  border-radius: 2px;
+  background: #ed1c24;
 }
 
 .swipe-title {
   margin: 0;
-  font-weight: 800;
+  padding-bottom: 18px;
+  font-weight: 760;
   letter-spacing: -0.045em;
-  line-height: 0.98;
-  font-size: clamp(40px, 4.7vw, 78px);
+  line-height: 0.96;
+  font-size: clamp(40px, 4.4vw, 72px);
+  color: #242421;
 }
 
 .swipe-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
 .swipe-line > span {
@@ -190,37 +133,38 @@
 }
 
 .swipe-lede {
-  margin: 20px 0 0;
-  font-size: clamp(15px, 1.25vw, 19px);
-  line-height: 1.55;
+  margin: 0;
+  font-size: clamp(15.5px, 1.15vw, 18px);
+  line-height: 1.5;
   font-weight: 500;
   color: var(--copy-soft);
-  max-width: 34em;
+  max-width: 36em;
 }
 
 .swipe-cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
+  gap: 10px;
+  margin-top: 22px;
 }
 
 .swipe-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 16px;
   font-weight: 700;
-  font-size: 13.5px;
-  padding: 8px 14px;
+  font-size: 13px;
+  padding: 7px 12px 7px 10px;
   border-radius: 999px;
   background: #f6f1e7;
   color: #242421;
+  box-shadow: inset 0 0 0 1px rgba(36, 36, 33, 0.12);
 }
 
 .swipe-chip i {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #ed1c24;
 }
@@ -228,61 +172,60 @@
 .swipe-controls {
   position: absolute;
   z-index: 25;
-  right: clamp(16px, 3.6vw, 56px);
+  right: clamp(16px, 2.4vw, 36px);
   top: 50%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .swipe-arrow {
-  width: 54px;
-  height: 54px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: 0;
   cursor: pointer;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.62);
-  box-shadow: inset 0 0 0 1.5px rgba(36, 36, 33, 0.25);
-  backdrop-filter: blur(8px);
+  background: rgba(246, 241, 231, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(36, 36, 33, 0.18);
 }
 
 .swipe-arrow:hover {
-  background: #fff;
+  background: #f6f1e7;
 }
 
 .swipe-arrow svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   stroke: #242421;
 }
 
 .swipe-dots {
   position: absolute;
   z-index: 25;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: clamp(64px, 9.5vh, 92px);
+  left: clamp(20px, 5vw, 84px);
+  bottom: clamp(68px, 8.6vh, 86px);
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
 }
 
 .swipe-dot {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 99px;
   border: 0;
   padding: 0;
-  background: var(--swipe-ink, #1b2057);
+  background: #242421;
   opacity: 0.28;
   cursor: pointer;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
 }
 
 .swipe-dot.is-on {
-  width: 34px;
+  width: 28px;
   opacity: 1;
 }
 
@@ -297,18 +240,18 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 14px clamp(16px, 3.6vw, 56px);
+  padding: 12px clamp(18px, 3.6vw, 56px);
   background: #f6f1e7;
   color: #242421;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08);
+  border-top: 1px solid rgba(36, 36, 33, 0.08);
 }
 
 .swipe-foot div {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 22px;
+  gap: 6px 20px;
   align-items: center;
 }
 
@@ -369,45 +312,45 @@
     min-height: 100svh;
   }
   .swipe-scene.is-on .swipe-device {
-    width: min(72vw, 420px);
+    width: min(92vw, 460px);
     left: 50%;
-    top: 30%;
+    top: 27%;
   }
   .swipe-copies {
     width: auto;
     right: 18px;
     left: 18px;
-    bottom: calc(108px + env(safe-area-inset-bottom));
+    bottom: calc(148px + env(safe-area-inset-bottom));
   }
   .swipe-title {
-    font-size: clamp(34px, 10.4vw, 52px);
+    font-size: clamp(32px, 9.2vw, 46px);
+    padding-bottom: 12px;
   }
   .swipe-lede {
-    margin-top: 12px;
     font-size: 14.5px;
     line-height: 1.45;
     max-width: none;
   }
   .swipe-cta {
-    margin-top: 16px;
+    margin-top: 14px;
   }
   .swipe-kicker {
-    margin-bottom: 10px;
-    font-size: 11.5px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
   }
   .swipe-chip {
-    margin-top: 12px;
+    margin-top: 10px;
     font-size: 12.5px;
   }
   .swipe-controls {
     display: none;
   }
   .swipe-dots {
-    bottom: calc(72px + env(safe-area-inset-bottom));
-  }
-  .swipe-word {
-    top: 30%;
-    font-size: 34vw;
+    left: 0;
+    right: 0;
+    justify-content: center;
+    bottom: calc(112px + env(safe-area-inset-bottom));
   }
   .swipe-foot {
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));

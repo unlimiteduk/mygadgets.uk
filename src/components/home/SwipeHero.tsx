@@ -1,39 +1,22 @@
 import { memo, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router";
 import { SITE } from "@/data/site";
-import { SLIDES, type SwipePart } from "./swipe-data";
+import { SLIDES } from "./swipe-data";
 import { bindSwipeGo, publishSlide } from "./swipe-bus";
 import "./swipe-hero.css";
 
-const MOBILE_SLOTS = [
-  [0.15, 0.13],
-  [0.85, 0.14],
-  [0.88, 0.38],
-  [0.12, 0.41],
-  [0.5, 0.465],
-  [0.08, 0.27],
-];
+const WIDTHS = [640, 960, 1254] as const;
+const SIZES = "(max-width: 860px) 88vw, 52vw";
 
 interface Origin {
   x: number;
   y: number;
 }
 
-interface PlacedPart {
-  el: HTMLElement;
-  spec: SwipePart;
-  phase: number;
-  baseX: number;
-  baseY: number;
-  rot: number;
-}
-
 interface PlacedScene {
   scene: HTMLElement;
   bg: HTMLElement;
   device: HTMLElement;
-  word: HTMLElement;
-  parts: PlacedPart[];
   deviceX: number;
   deviceY: number;
 }
@@ -42,30 +25,24 @@ function transform(x: number, y: number, rot = 0, scale = 1) {
   return `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg) scale(${scale})`;
 }
 
-function Cutout({
-  name,
-  width,
-  height,
-  eager,
-  priority,
-}: {
-  name: string;
-  width: number;
-  height: number;
-  eager?: boolean;
-  priority?: boolean;
-}) {
+function srcSet(name: string, type: "avif" | "webp") {
+  return WIDTHS.map((width) => `/images/swipe/${name}-${width}.${type} ${width}w`).join(", ");
+}
+
+function StudioShot({ name, eager }: { name: string; eager?: boolean }) {
   return (
     <picture>
-      <source srcSet={`/images/swipe/${name}.avif`} type="image/avif" />
+      <source type="image/avif" srcSet={srcSet(name, "avif")} sizes={SIZES} />
       <img
-        src={`/images/swipe/${name}.webp`}
+        src={`/images/swipe/${name}-960.webp`}
+        srcSet={srcSet(name, "webp")}
+        sizes={SIZES}
         alt=""
-        width={width}
-        height={height}
+        width={1254}
+        height={1254}
         decoding="async"
         loading={eager ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
+        fetchPriority={eager ? "high" : "auto"}
       />
     </picture>
   );
@@ -81,22 +58,13 @@ function SwipeHero() {
     if (!rootEl) return;
     const root: HTMLElement = rootEl;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const scenes: PlacedScene[] = SLIDES.map((slide, index) => {
+    const scenes: PlacedScene[] = SLIDES.map((_, index) => {
       const scene = root.querySelector<HTMLElement>(`[data-scene="${index}"]`)!;
       const bg = root.querySelector<HTMLElement>(`[data-bg="${index}"]`)!;
       return {
         scene,
         bg,
         device: scene.querySelector<HTMLElement>("[data-device]")!,
-        word: scene.querySelector<HTMLElement>("[data-word]")!,
-        parts: [...scene.querySelectorAll<HTMLElement>("[data-part]")].map((el, partIndex) => ({
-          el,
-          spec: slide.parts[partIndex],
-          phase: partIndex * 0.9,
-          baseX: 0,
-          baseY: 0,
-          rot: slide.parts[partIndex].rot,
-        })),
         deviceX: 0,
         deviceY: 0,
       };
@@ -111,9 +79,7 @@ function SwipeHero() {
     let frame = 0;
     let running = true;
     let mx = 0;
-    let my = 0;
     let tx = 0;
-    let ty = 0;
     let seen = false;
 
     const reduced = () => motion.matches;
@@ -161,7 +127,7 @@ function SwipeHero() {
         const hero = SLIDES[index].hero;
         let boxH = ((narrow ? hero.mh : hero.dh) / 100) * height;
         let boxW = boxH * (hero.w / hero.h);
-        const maxW = width * (narrow ? 0.9 : 0.5);
+        const maxW = width * (narrow ? 0.88 : 0.48);
         if (boxW > maxW) {
           boxW = maxW;
           boxH = boxW / (hero.w / hero.h);
@@ -169,43 +135,19 @@ function SwipeHero() {
         const hx = (narrow ? hero.mx : hero.x) * width;
         const hy = (narrow ? hero.my : hero.y) * height;
         scene.deviceX = hx - boxW / 2;
-        scene.deviceY = hy - boxH / 2 + (narrow ? 0 : 6);
+        scene.deviceY = hy - boxH / 2;
         scene.device.style.left = "0px";
         scene.device.style.top = "0px";
         scene.device.style.width = `${boxW}px`;
-        scene.parts.forEach((part, partIndex) => {
-          const slot = MOBILE_SLOTS[partIndex] ?? [0.5, 0.4];
-          const partW = ((part.spec.w * width) / 100) * (narrow ? 1.9 : 1);
-          const px = (narrow ? slot[0] : part.spec.x) * width;
-          const py = (narrow ? slot[1] : part.spec.y) * height;
-          part.el.style.left = "0px";
-          part.el.style.top = "0px";
-          part.el.style.width = `${partW}px`;
-          part.baseX = px - partW / 2;
-          part.baseY = py - partW / 3;
-          part.rot = part.spec.rot;
-        });
       });
-      if (!busy) place(scenes[current], 0);
+      if (!busy) place(scenes[current]);
     }
 
-    function place(scene: PlacedScene, now: number) {
-      const narrow = mobile();
-      const bob = reduced() ? 0 : Math.sin(now / 3200) * 6;
+    function place(scene: PlacedScene) {
+      const bob = reduced() ? 0 : Math.sin(performance.now() / 3400) * 5;
       if (!scene.device.getAnimations().length) {
-        scene.device.style.transform = transform(scene.deviceX + mx * -22, scene.deviceY + bob);
+        scene.device.style.transform = transform(scene.deviceX + mx * -14, scene.deviceY + bob);
       }
-      scene.parts.forEach((part, partIndex) => {
-        if (part.el.getAnimations().length) return;
-        const depth = part.spec.depth * (narrow ? 0.45 : 1);
-        const floatY = reduced() ? 0 : Math.sin(now / (2400 + partIndex * 400) + part.phase) * (8 + partIndex * 3) * part.spec.depth;
-        const floatR = reduced() ? 0 : Math.sin(now / (2600 + partIndex * 300) + part.phase) * 4 * (partIndex % 2 ? 1 : -1);
-        part.el.style.transform = transform(
-          part.baseX + mx * -60 * depth,
-          part.baseY + floatY,
-          part.rot + floatR,
-        );
-      });
     }
 
     function commit(el: HTMLElement, value: string) {
@@ -248,7 +190,7 @@ function SwipeHero() {
           { clipPath: `circle(0px at ${ox}px ${oy}px)` },
           { clipPath: `circle(${radius}px at ${ox}px ${oy}px)` },
         ],
-        { duration: 1050, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" },
+        { duration: 980, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" },
       );
       paintTheme(next);
       publishSlide(next);
@@ -258,66 +200,19 @@ function SwipeHero() {
       outgoing.device.animate(
         [
           { transform: transform(outgoing.deviceX, outgoing.deviceY), opacity: 1 },
-          { transform: transform(outgoing.deviceX - direction * width * 0.5, outgoing.deviceY, -direction * 10), opacity: 0 },
+          { transform: transform(outgoing.deviceX - direction * width * 0.28, outgoing.deviceY), opacity: 0 },
         ],
-        { duration: 700, easing: easeOut, fill: "forwards" },
+        { duration: 640, easing: easeOut, fill: "forwards" },
       );
-      outgoing.word.animate(
-        [
-          { transform: "translate3d(0, -52%, 0)", opacity: 0.07 },
-          { transform: `translate3d(${-direction * width * 0.25}px, -52%, 0)`, opacity: 0 },
-        ],
-        { duration: 600, easing: easeOut, fill: "forwards" },
-      );
-      outgoing.parts.forEach((part) => {
-        part.el.animate(
-          [
-            { transform: transform(part.baseX, part.baseY, part.rot), opacity: 1 },
-            {
-              transform: transform(
-                part.baseX - direction * width * 0.7 * part.spec.depth,
-                part.baseY + (Math.random() * 80 - 40),
-                part.rot - direction * 40 * part.spec.depth,
-              ),
-              opacity: 0,
-            },
-          ],
-          { duration: 700, easing: easeOut, fill: "forwards" },
-        );
-      });
       incoming.device.style.opacity = "0";
       incoming.device.animate(
         [
-          { transform: transform(incoming.deviceX + direction * width * 0.55, incoming.deviceY, direction * 12, 0.92), opacity: 0 },
+          { transform: transform(incoming.deviceX + direction * width * 0.22, incoming.deviceY, 0, 0.98), opacity: 0 },
           { transform: transform(incoming.deviceX, incoming.deviceY), opacity: 1 },
         ],
-        { duration: 1000, delay: 350, easing: easeIn, fill: "forwards" },
+        { duration: 900, delay: 280, easing: easeIn, fill: "forwards" },
       );
-      incoming.word.animate(
-        [
-          { transform: `translate3d(${direction * width * 0.18}px, -52%, 0)`, opacity: 0 },
-          { transform: "translate3d(0, -52%, 0)", opacity: 0.07 },
-        ],
-        { duration: 1100, delay: 350, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
-      );
-      incoming.parts.forEach((part, partIndex) => {
-        part.el.animate(
-          [
-            {
-              transform: transform(
-                part.baseX + direction * width * 0.85 * part.spec.depth,
-                part.baseY + (Math.random() * 120 - 60),
-                part.rot + direction * 70,
-                0.7,
-              ),
-              opacity: 0,
-            },
-            { transform: transform(part.baseX, part.baseY, part.rot), opacity: 1 },
-          ],
-          { duration: 1150 + partIndex * 60, delay: 390 + partIndex * 50, easing: easeIn, fill: "forwards" },
-        );
-      });
-      later(() => showCopy(next), 300);
+      later(() => showCopy(next), 260);
       later(() => {
         outgoing.scene.classList.remove("is-on");
         outgoing.bg.classList.remove("is-on");
@@ -326,20 +221,11 @@ function SwipeHero() {
         incoming.bg.style.clipPath = "none";
         incoming.bg.getAnimations().forEach((animation) => animation.cancel());
         commit(incoming.device, transform(incoming.deviceX, incoming.deviceY));
-        commit(incoming.word, "translate3d(0, -52%, 0)");
-        incoming.word.style.opacity = "0.07";
-        incoming.parts.forEach((part) => commit(part.el, transform(part.baseX, part.baseY, part.rot)));
         outgoing.device.style.opacity = "1";
-        outgoing.word.style.opacity = "0.07";
-        outgoing.word.style.transform = "translateY(-52%)";
-        outgoing.parts.forEach((part) => {
-          part.el.style.opacity = "1";
-          part.el.style.transform = transform(part.baseX, part.baseY, part.rot);
-        });
         current = next;
         show(current);
         busy = false;
-      }, 1500);
+      }, 1280);
     }
 
     function copyLines(index: number) {
@@ -368,17 +254,17 @@ function SwipeHero() {
         line.getAnimations().forEach((animation) => animation.cancel());
         line.animate(
           [{ transform: "translateY(110%)" }, { transform: "translateY(0%)" }],
-          { duration: 800, delay: 40 + lineIndex * 90, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
+          { duration: 760, delay: 30 + lineIndex * 80, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
         );
       });
       fades.forEach((fade, fadeIndex) => {
         fade.getAnimations().forEach((animation) => animation.cancel());
         fade.animate(
           [
-            { transform: "translateY(26px)", opacity: 0 },
+            { transform: "translateY(18px)", opacity: 0 },
             { transform: "translateY(0px)", opacity: 1 },
           ],
-          { duration: 700, delay: 180 + fadeIndex * 70, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+          { duration: 640, delay: 160 + fadeIndex * 60, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
         );
       });
     }
@@ -388,8 +274,8 @@ function SwipeHero() {
       lines.forEach((line, lineIndex) => {
         line.getAnimations().forEach((animation) => animation.cancel());
         line.animate([{ transform: "translateY(0%)" }, { transform: "translateY(-110%)" }], {
-          duration: 450,
-          delay: lineIndex * 40,
+          duration: 420,
+          delay: lineIndex * 30,
           easing: "cubic-bezier(0.5, 0, 0.75, 0.2)",
           fill: "forwards",
         });
@@ -398,18 +284,17 @@ function SwipeHero() {
         fade.animate(
           [
             { transform: "translateY(0px)", opacity: 1 },
-            { transform: "translateY(-16px)", opacity: 0 },
+            { transform: "translateY(-12px)", opacity: 0 },
           ],
-          { duration: 350, delay: fadeIndex * 30, fill: "forwards" },
+          { duration: 320, delay: fadeIndex * 24, fill: "forwards" },
         );
       });
     }
 
-    function loop(now: number) {
+    function loop() {
       if (!running) return;
       mx += (tx - mx) * 0.06;
-      my += (ty - my) * 0.06;
-      if (!busy && !reduced() && seen) place(scenes[current], now);
+      if (!busy && !reduced() && seen) place(scenes[current]);
       frame = window.requestAnimationFrame(loop);
     }
 
@@ -421,22 +306,12 @@ function SwipeHero() {
       const first = scenes[0];
       const deviceAnim = first.device.animate(
         [
-          { transform: transform(first.deviceX, first.deviceY + 80, 0, 0.9), opacity: 0 },
+          { transform: transform(first.deviceX, first.deviceY + 28, 0, 0.985), opacity: 0 },
           { transform: transform(first.deviceX, first.deviceY), opacity: 1 },
         ],
-        { duration: 1200, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
+        { duration: 1000, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
       );
       deviceAnim.finished.then(() => commit(first.device, transform(first.deviceX, first.deviceY))).catch(() => {});
-      first.parts.forEach((part, partIndex) => {
-        const partAnim = part.el.animate(
-          [
-            { transform: transform(part.baseX, part.baseY + 120, part.rot + 40, 0.85), opacity: 0 },
-            { transform: transform(part.baseX, part.baseY, part.rot), opacity: 1 },
-          ],
-          { duration: 1300, delay: 150 + partIndex * 70, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
-        );
-        partAnim.finished.then(() => commit(part.el, transform(part.baseX, part.baseY, part.rot))).catch(() => {});
-      });
       showCopy(0);
     }
 
@@ -450,7 +325,6 @@ function SwipeHero() {
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === "touch" || reduced()) return;
       tx = event.clientX / window.innerWidth - 0.5;
-      ty = event.clientY / window.innerHeight - 0.5;
     };
     let start: { x: number; y: number; t: number } | null = null;
     const onPointerDown = (event: PointerEvent) => {
@@ -532,8 +406,10 @@ function SwipeHero() {
       <link
         rel="preload"
         as="image"
-        href="/images/swipe/hero-macbook.avif"
         type="image/avif"
+        href="/images/swipe/hero-macbook-960.avif"
+        imageSrcSet={srcSet("hero-macbook", "avif")}
+        imageSizes={SIZES}
         fetchPriority="high"
       />
       <div className="swipe-bgs">
@@ -546,42 +422,17 @@ function SwipeHero() {
           />
         ))}
       </div>
-      <div className="swipe-grain" aria-hidden="true" />
       <div className="swipe-stage">
         {SLIDES.map((slide, index) => (
           <div
             key={slide.id}
             className={index === 0 ? "swipe-scene is-on" : "swipe-scene"}
             data-scene={index}
-            style={{ color: slide.ink }}
             aria-hidden={index === 0 ? undefined : true}
           >
-            <div className="swipe-word" data-word aria-hidden="true">
-              {slide.word}
-            </div>
             <div className="swipe-device" data-device>
-              <Cutout
-                name={slide.hero.src}
-                width={slide.hero.w}
-                height={slide.hero.h}
-                eager={index === 0}
-                priority={index === 0}
-              />
+              <StudioShot name={slide.hero.src} eager={index === 0} />
             </div>
-            {slide.parts.map((item) => (
-              <div
-                key={`${slide.id}-${item.src}-${item.rot}`}
-                className={item.cls ? `swipe-part ${item.cls}` : "swipe-part"}
-                data-part
-              >
-                <Cutout
-                  name={item.src}
-                  width={item.width}
-                  height={item.height}
-                  eager={index === 0}
-                />
-              </div>
-            ))}
           </div>
         ))}
       </div>
@@ -611,10 +462,10 @@ function SwipeHero() {
               </div>
             ) : null}
             <div className="swipe-cta swipe-fade">
-              <Link to={slide.primary.href} className="mg-pill mg-pill-solid" style={{ background: slide.ink, color: slide.btxt }}>
+              <Link to={slide.primary.href} className="mg-pill mg-pill-solid">
                 {slide.primary.label}
               </Link>
-              <a href={SITE.landlineHref} className="mg-pill mg-pill-ghost" style={{ color: slide.ink }}>
+              <a href={SITE.landlineHref} className="mg-pill mg-pill-ghost">
                 Call {SITE.landlineDisplay}
               </a>
             </div>
@@ -632,7 +483,7 @@ function SwipeHero() {
             goRef.current(indexRef.current - 1, -1, box ? { x: rect.left + rect.width / 2 - box.left, y: rect.top + rect.height / 2 - box.top } : undefined);
           }}
         >
-          <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" />
           </svg>
         </button>
@@ -646,7 +497,7 @@ function SwipeHero() {
             goRef.current(indexRef.current + 1, 1, box ? { x: rect.left + rect.width / 2 - box.left, y: rect.top + rect.height / 2 - box.top } : undefined);
           }}
         >
-          <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M9 5l7 7-7 7" />
           </svg>
         </button>
