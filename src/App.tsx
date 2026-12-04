@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router";
 import Home from "./pages/Home";
 import PageErrorBoundary from "./components/PageErrorBoundary";
+import { GoogleRatingProvider } from "./components/GoogleRating";
 const RepairsHub = lazy(() => import("./pages/RepairsHub"));
 const DeviceHub = lazy(() => import("./pages/DeviceHub"));
 const ServicePage = lazy(() => import("./pages/ServicePage"));
@@ -28,6 +29,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 export default function App() {
   return (
+    <GoogleRatingProvider>
     <PageErrorBoundary>
       <Suspense
         fallback={
@@ -71,5 +73,6 @@ export default function App() {
         </Routes>
       </Suspense>
     </PageErrorBoundary>
+    </GoogleRatingProvider>
   );
 }

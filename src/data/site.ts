@@ -19,6 +19,8 @@ export const SITE = {
   name: "My Gadgets Whitton",
   legalName: "MY GADGETS LTD",
   domain: "https://www.mygadgets.uk",
+  brandLogo: "/logo.png",
+  brandImage: "/og-image.png",
   street: "23 High Street",
   locality: "Whitton",
   region: "Twickenham",

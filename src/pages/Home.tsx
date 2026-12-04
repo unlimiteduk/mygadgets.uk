@@ -21,7 +21,8 @@ import Seo from "@/components/Seo";
 import { faqSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import { SITE, AREAS_COVERED, canonical } from "@/data/site";
-import { GOOGLE_RATING, GOOGLE_REVIEWS } from "@/data/reviews";
+import { GOOGLE_REVIEWS } from "@/data/reviews";
+import { useGoogleRating } from "@/components/useGoogleRating";
 import { servicesByDevice } from "@/data/services";
 
 const DEVICES = [
@@ -71,6 +72,7 @@ function Stars() {
   );
 }
 export default function Home() {
+  const rating = useGoogleRating();
   const [selected, setSelected] = useState(0);
   const device = DEVICES[selected];
   const rows = servicesByDevice(device.slug).slice(0, 4);
@@ -231,14 +233,14 @@ export default function Home() {
             <div className="lg-section-heading">
               <div>
                 <h2>
-                  Rated {GOOGLE_RATING.average.toFixed(1)} out of 5 by our
+                  Rated {rating.average.toFixed(1)} out of 5 by our
                   customers
                 </h2>
               </div>
               <Link to="/reviews/" className="lg-rating-link">
                 <Stars />
                 <span>
-                  <strong>{GOOGLE_RATING.count} reviews</strong> on Google{" "}
+                  <strong>{rating.count} reviews</strong> on Google{" "}
                   <ArrowUpRight size={15} />
                 </span>
               </Link>
@@ -262,7 +264,7 @@ export default function Home() {
               )}
             </div>
             <p className="lg-price-note">
-              Google rating checked {GOOGLE_RATING.checkedOn}. Read the latest
+              Google rating checked {rating.checkedOn}. Read the latest
               reviews on Google.
             </p>
           </div>

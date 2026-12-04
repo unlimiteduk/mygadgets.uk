@@ -34,7 +34,8 @@ const shot = (src: string, w: number, h: number, sw: number) => ({ src, w, h, sw
  * Facts the site already publishes. Not repeated inside the same slide's lede.
  * Warranty: SITE.repairsWarranty / SITE.refurbWarranty, Home and Warranty.
  * Free diagnosis and the written quote: Home.tsx visit steps.
- * Google rating: GOOGLE_RATING, shown on Home and Reviews.
+ * Google rating: the star fact is filled at render from readGoogleRating().
+ * The text here is the last-known summary, used only if that render falls back.
  */
 const warranty: SwipeFact = { text: "3-month warranty", icon: "shield" };
 const diagnosis: SwipeFact = { text: "Free diagnosis", icon: "note" };

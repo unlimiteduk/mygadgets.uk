@@ -2,6 +2,7 @@ import { memo, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router";
 import { ClipboardCheck, Shield, Star } from "lucide-react";
 import { SITE } from "@/data/site";
+import { useGoogleRating } from "@/components/useGoogleRating";
 import { HERO_HOURS, SLIDES, type SwipeFact, type SwipeIcon } from "./swipe-data";
 import { bindSwipeGo, publishSlide } from "./swipe-bus";
 import "./swipe-hero.css";
@@ -81,10 +82,15 @@ function FactIcon({ name }: { name: SwipeIcon }) {
 }
 
 function FactPill({ fact, className, slot }: { fact: SwipeFact; className?: string; slot?: "bl" | "tr" }) {
+  const rating = useGoogleRating();
+  const text =
+    fact.icon === "star"
+      ? `${rating.average.toFixed(1)} · ${rating.count} Google reviews`
+      : fact.text;
   return (
     <p className={className ?? "swipe-pill"} data-pill={slot}>
       <FactIcon name={fact.icon} />
-      <span>{fact.text}</span>
+      <span>{text}</span>
     </p>
   );
 }
@@ -435,13 +441,6 @@ function SwipeHero() {
       tiltY = 0;
       targetX = 0;
       targetY = 0;
-      if (reduced()) {
-        current = next;
-        show(current);
-        scenes.forEach((scene) => stopClip(scene));
-        layout();
-        return;
-      }
       busy = true;
       const outgoing = scenes[current];
       const incoming = scenes[next];
@@ -564,7 +563,8 @@ function SwipeHero() {
           place();
         }
       }
-      const paused = pausedHover || pausedFocus || pausedTouch || !seen || reduced() || busy || returning || pointing;
+      // Reduced motion skips the clip in playClip. The slides still advance and crossfade.
+      const paused = pausedHover || pausedFocus || pausedTouch || !seen || busy || returning || pointing;
       if (!paused) {
         remain -= dt;
         if (remain <= 0) {
@@ -574,7 +574,7 @@ function SwipeHero() {
       }
       const bar = dots[current]?.querySelector("i");
       if (bar) {
-        const progress = reduced() ? 1 : clamp((6500 - remain) / 6500, 0, 1);
+        const progress = clamp((6500 - remain) / 6500, 0, 1);
         bar.style.transform = `scaleX(${progress.toFixed(4)})`;
       }
       frame = window.requestAnimationFrame(loop);
@@ -593,6 +593,11 @@ function SwipeHero() {
     document.fonts?.ready.then(() => {
       if (running) layout();
     }).catch(() => {});
+    const box = root.getBoundingClientRect();
+    const viewport = window.innerHeight || document.documentElement.clientHeight;
+    const visible = Math.min(box.bottom, viewport) - Math.max(box.top, 0);
+    seen = box.height > 0 && visible >= box.height * 0.15;
+    document.documentElement.dataset.hero = seen ? "open" : "closed";
     lastTick = performance.now();
     frame = window.requestAnimationFrame(loop);
 

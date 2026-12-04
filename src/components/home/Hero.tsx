@@ -1,10 +1,11 @@
 import { Link } from 'react-router';
 import { ShieldCheck, Star } from 'lucide-react';
 import { SITE } from '@/data/site';
-import { GOOGLE_RATING } from '@/data/reviews';
+import { useGoogleRating } from '@/components/useGoogleRating';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 
 export default function Hero() {
+  const rating = useGoogleRating();
   return (
     <section className="container-12 hero">
       <div className="hero-grid">
@@ -40,15 +41,15 @@ export default function Hero() {
             <Link
               to="/reviews/"
               className="rating-inline"
-              aria-label={`${GOOGLE_RATING.average.toFixed(1)} out of 5 from ${GOOGLE_RATING.count} Google reviews`}
+              aria-label={`${rating.average.toFixed(1)} out of 5 from ${rating.count} Google reviews`}
             >
               <span className="stars" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} size={16} fill="currentColor" />
                 ))}
               </span>
-              {GOOGLE_RATING.average.toFixed(1)}
-              <span>· {GOOGLE_RATING.count} Google reviews</span>
+              {rating.average.toFixed(1)}
+              <span>· {rating.count} Google reviews</span>
             </Link>
             <address className="hero-address">
               {SITE.street}, {SITE.locality}, {SITE.region} {SITE.postcode}

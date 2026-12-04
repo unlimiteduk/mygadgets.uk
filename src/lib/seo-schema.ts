@@ -7,8 +7,8 @@ export function localBusinessSchema() {
     name: SITE.name,
     legalName: SITE.legalName,
     url: canonical("/"),
-    image: `${SITE.domain}/images/storefront.webp`,
-    logo: `${SITE.domain}/logo.png`,
+    image: `${SITE.domain}${SITE.brandImage}`,
+    logo: `${SITE.domain}${SITE.brandLogo}`,
     telephone: "+44 20 8847 4747",
     contactPoint: [
       {
