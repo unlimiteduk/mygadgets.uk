@@ -1,0 +1,441 @@
+.swipe-hero {
+  --swipe-ink: #1b2057;
+  --swipe-btxt: #ffffff;
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: #c3cbff;
+  color: var(--swipe-ink);
+  user-select: none;
+}
+
+.swipe-bgs,
+.swipe-bg,
+.swipe-grain,
+.swipe-stage,
+.swipe-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.swipe-bg {
+  background: var(--c);
+  z-index: 0;
+  clip-path: circle(0px at 50% 50%);
+}
+
+.swipe-bg.is-on {
+  z-index: 1;
+  clip-path: none;
+}
+
+.swipe-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 60% at 62% 48%, rgba(255, 255, 255, 0.34), transparent 70%),
+    radial-gradient(90% 70% at 0% 100%, rgba(0, 0, 0, 0.1), transparent 60%);
+  pointer-events: none;
+}
+
+.swipe-grain {
+  z-index: 2;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.swipe-stage {
+  z-index: 5;
+}
+
+.swipe-scene {
+  visibility: hidden;
+}
+
+.swipe-scene.is-on {
+  visibility: visible;
+}
+
+.swipe-word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-52%);
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  color: inherit;
+  opacity: 0.07;
+  font-size: clamp(120px, 19vw, 340px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.swipe-device,
+.swipe-part {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+/* Sensible first paint before the layout script measures the stage. */
+.swipe-scene.is-on .swipe-device {
+  width: min(46vw, 640px);
+  left: 64%;
+  top: 46%;
+  transform: translate(-50%, -46%);
+}
+.swipe-part {
+  width: 12vw;
+}
+.swipe-scene.is-on .swipe-part:nth-child(3) { left: 18%; top: 14%; }
+.swipe-scene.is-on .swipe-part:nth-child(4) { left: 78%; top: 16%; width: 7vw; }
+.swipe-scene.is-on .swipe-part:nth-child(5) { left: 22%; top: 68%; }
+.swipe-scene.is-on .swipe-part:nth-child(6) { left: 76%; top: 64%; width: 8vw; }
+.swipe-scene.is-on .swipe-part:nth-child(7) { left: 10%; top: 18%; }
+.swipe-scene.is-on .swipe-part:nth-child(8) { left: 40%; top: 34%; width: 6vw; }
+
+.swipe-device img,
+.swipe-part img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.swipe-device img {
+  filter: drop-shadow(0 38px 38px rgba(0, 0, 0, 0.28));
+}
+
+.swipe-part img {
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.3));
+}
+
+.swipe-part.near img {
+  filter: blur(2.5px) drop-shadow(0 22px 22px rgba(0, 0, 0, 0.28));
+}
+
+.swipe-part.far img {
+  filter: blur(1.2px) drop-shadow(0 10px 12px rgba(0, 0, 0, 0.2));
+  opacity: 0.92;
+}
+
+.swipe-copies {
+  position: absolute;
+  z-index: 20;
+  left: clamp(18px, 5vw, 84px);
+  bottom: clamp(86px, 14vh, 140px);
+  width: min(560px, 42vw);
+  pointer-events: none;
+}
+
+.swipe-copy {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  visibility: hidden;
+  color: var(--copy-ink);
+}
+
+.swipe-copy.is-on {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.swipe-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 16px;
+}
+
+.swipe-kicker::before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: currentColor;
+}
+
+.swipe-title {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  font-size: clamp(40px, 4.7vw, 78px);
+}
+
+.swipe-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.swipe-line > span {
+  display: block;
+}
+
+.swipe-lede {
+  margin: 20px 0 0;
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--copy-soft);
+  max-width: 34em;
+}
+
+.swipe-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.swipe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #f6f1e7;
+  color: #242421;
+}
+
+.swipe-chip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ed1c24;
+}
+
+.swipe-controls {
+  position: absolute;
+  z-index: 25;
+  right: clamp(16px, 3.6vw, 56px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.swipe-arrow {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 0 0 1.5px rgba(36, 36, 33, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.swipe-arrow:hover {
+  background: #fff;
+}
+
+.swipe-arrow svg {
+  width: 22px;
+  height: 22px;
+  stroke: #242421;
+}
+
+.swipe-dots {
+  position: absolute;
+  z-index: 25;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: clamp(64px, 9.5vh, 92px);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.swipe-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 99px;
+  border: 0;
+  padding: 0;
+  background: var(--swipe-ink, #1b2057);
+  opacity: 0.28;
+  cursor: pointer;
+}
+
+.swipe-dot.is-on {
+  width: 34px;
+  opacity: 1;
+}
+
+.swipe-foot {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 10px 28px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px clamp(16px, 3.6vw, 56px);
+  background: #f6f1e7;
+  color: #242421;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.swipe-foot div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  align-items: center;
+}
+
+.swipe-foot a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+}
+
+.swipe-foot a:hover {
+  border-bottom-color: #ed1c24;
+}
+
+.swipe-foot-tag {
+  color: #376148;
+  font-weight: 750;
+}
+
+.swipe-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.home-continue {
+  position: relative;
+  padding: 72px 0 36px;
+  text-align: center;
+}
+
+.home-continue h1 {
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-weight: 760;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  color: #242421;
+}
+
+.home-continue .repair-finder {
+  margin-inline: auto;
+}
+
+.home-continue .stage-families {
+  position: static;
+  transform: none;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.home-continue .stage-assurances svg {
+  color: #376148;
+}
+
+@media (max-width: 860px) {
+  .swipe-hero {
+    min-height: 100svh;
+  }
+  .swipe-scene.is-on .swipe-device {
+    width: min(72vw, 420px);
+    left: 50%;
+    top: 30%;
+  }
+  .swipe-copies {
+    width: auto;
+    right: 18px;
+    left: 18px;
+    bottom: calc(108px + env(safe-area-inset-bottom));
+  }
+  .swipe-title {
+    font-size: clamp(34px, 10.4vw, 52px);
+  }
+  .swipe-lede {
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    max-width: none;
+  }
+  .swipe-cta {
+    margin-top: 16px;
+  }
+  .swipe-kicker {
+    margin-bottom: 10px;
+    font-size: 11.5px;
+  }
+  .swipe-chip {
+    margin-top: 12px;
+    font-size: 12.5px;
+  }
+  .swipe-controls {
+    display: none;
+  }
+  .swipe-dots {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  .swipe-word {
+    top: 30%;
+    font-size: 34vw;
+  }
+  .swipe-foot {
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    font-size: 12px;
+    justify-content: center;
+    text-align: center;
+  }
+  .swipe-foot div {
+    justify-content: center;
+    gap: 2px 14px;
+  }
+  .home-continue {
+    padding-top: 48px;
+  }
+  .home-continue .stage-families {
+    bottom: auto;
+    background: transparent;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-hero,
+  .swipe-hero * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  .swipe-dot {
+    transition: none;
+  }
+}

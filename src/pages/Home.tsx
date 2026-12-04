@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import DeviceDirectory from "@/components/DeviceDirectory";
 import RepairFinder from "@/components/RepairFinder";
+import SwipeHero from "@/components/home/SwipeHero";
 import Seo from "@/components/Seo";
 import { faqSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
@@ -84,49 +85,32 @@ export default function Home() {
         ]}
       />
       <div className="lg-home">
-        <section className="device-stage" aria-labelledby="home-title">
-          <picture className="device-still" aria-hidden="true">
-            <source
-              media="(max-width: 690px)"
-              srcSet="/images/workshop-portrait.webp"
-            />
-            <img
-              src="/images/workshop-flatlay.webp"
-              fetchPriority="high"
-              alt=""
-              width="1536"
-              height="1024"
-            />
-          </picture>
-          <div className="stage-center">
-            <h1 id="home-title">
-              Your tech, repaired.
-              <br />
-              Here in Whitton.
-            </h1>
-            <div className="stage-assurances">
-              <span>
-                <CircleCheck />
-                Free diagnosis
-              </span>
-              <span>
-                <CircleCheck />
-                Walk-ins welcome
-              </span>
-              <Link to="/warranty/">
-                <CircleCheck />
-                3-month repair warranty
-              </Link>
-            </div>
-            <RepairFinder />
-            <a className="stage-browse" href="#repairs">
-              Browse all devices <ChevronDown size={15} />
-            </a>
+        <SwipeHero />
+        <section className="container-12 home-continue" aria-labelledby="home-title">
+          <h1 id="home-title">
+            Your tech, repaired.
+            <br />
+            Here in Whitton.
+          </h1>
+          <div className="stage-assurances">
+            <span>
+              <CircleCheck />
+              Free diagnosis
+            </span>
+            <span>
+              <CircleCheck />
+              Walk-ins welcome
+            </span>
+            <Link to="/warranty/">
+              <CircleCheck />
+              3-month repair warranty
+            </Link>
           </div>
-          <nav
-            className="stage-families"
-            aria-label="Popular repair categories"
-          >
+          <RepairFinder />
+          <a className="stage-browse" href="#repairs">
+            Browse all devices <ChevronDown size={15} />
+          </a>
+          <nav className="stage-families" aria-label="Popular repair categories">
             <Link to="/repairs/macbook/">
               <Laptop /> MacBook
             </Link>

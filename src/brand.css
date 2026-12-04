@@ -1,0 +1,406 @@
+/* My Gadgets Whitton. Warm paper, ink, Whitton green, and the red dot. */
+:root {
+  --off: #f6f1e7;
+  --ink: #242421;
+  --green: #376148;
+  --red: #ed1c24;
+  --bench: #f6f1e7;
+  --bench-ink: #242421;
+  --bench-rule: #e4d9c8;
+  --navy: #242421;
+  --workshop: #376148;
+  --line: #e4d9c8;
+  --bone: #f3ecdf;
+  --shim: #242421;
+  --aluminium: #c4b8aa;
+  --primary: 152 36% 31%;
+  --primary-hover: 152 36% 24%;
+  --primary-ink: #f6f1e7;
+  --signal: #376148;
+  --signal-ink: #f6f1e7;
+  --ok: #376148;
+  --success: #376148;
+  --background: 40 46% 94%;
+  --foreground: 60 2% 14%;
+  --card: 40 55% 99%;
+  --card-foreground: 60 2% 14%;
+  --popover: 40 55% 99%;
+  --popover-foreground: 60 2% 14%;
+  --secondary: 38 32% 92%;
+  --secondary-foreground: 60 2% 14%;
+  --muted: 38 32% 92%;
+  --muted-foreground: 40 6% 32%;
+  --accent: 152 24% 92%;
+  --accent-foreground: 152 36% 24%;
+  --border: 36 28% 82%;
+  --input: 36 28% 82%;
+  --ring: 152 36% 31%;
+  --destructive: 356 85% 52%;
+  --lg-dark: #242421;
+  --lg-lime: #e7efe4;
+  --lg-muted: #5c584f;
+  --swipe-ink: #1b2057;
+  --swipe-btxt: #ffffff;
+}
+
+body {
+  background: var(--off);
+  color: var(--ink);
+}
+
+::selection {
+  background: #376148;
+  color: #f6f1e7;
+}
+
+:focus-visible {
+  outline: 2px solid #376148;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.mg-wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 8px 12px 9px;
+  border-radius: 14px;
+  background: #f6f1e7;
+  box-shadow: 0 6px 22px rgba(36, 36, 33, 0.12);
+  line-height: 1;
+}
+
+.lg-brand-name::after {
+  content: none;
+}
+
+.mg-dot {
+  color: #ed1c24;
+}
+
+.lg-brand-locality,
+.lg-footer .lg-brand-locality,
+.lg-mobile-menu .lg-brand-locality,
+.lg-header .lg-brand-locality {
+  color: #376148;
+}
+
+.mg-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 22px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mg-pill:hover {
+  transform: translateY(-2px);
+}
+
+.mg-pill-solid {
+  background: #242421;
+  color: #f6f1e7;
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+}
+
+.mg-pill-ghost {
+  color: inherit;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.lg-header {
+  background: #f6f1e7;
+  color: #242421;
+  border-bottom: 1px solid #e4d9c8;
+}
+
+.lg-header-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  justify-content: stretch;
+  gap: 18px;
+}
+
+.lg-primary-nav {
+  margin-left: 0;
+  justify-self: center;
+}
+
+.lg-header-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.lg-header.is-hero .header-location {
+  display: none;
+}
+
+.lg-header.is-home {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 70;
+}
+
+.lg-header.is-home.is-hero {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+.lg-header.is-home:not(.is-hero) {
+  background: rgba(246, 241, 231, 0.94);
+  backdrop-filter: blur(16px);
+}
+
+.lg-header .mg-pill {
+  min-height: 42px;
+  padding: 11px 18px;
+  font-size: 14px;
+}
+
+.lg-header.is-hero .mg-pill-solid {
+  background: var(--swipe-ink);
+  color: var(--swipe-btxt);
+}
+
+.lg-header.is-hero .mg-pill-ghost {
+  color: var(--swipe-ink);
+}
+
+.lg-primary-nav a,
+.header-location {
+  color: #242421;
+  font-weight: 650;
+}
+
+.lg-primary-nav a:hover,
+.lg-primary-nav a[aria-current="page"] {
+  color: #376148;
+}
+
+.lg-header.is-hero .lg-primary-nav a,
+.lg-header.is-hero .header-location {
+  color: var(--swipe-ink);
+  opacity: 0.82;
+}
+
+.lg-header.is-hero .lg-primary-nav a.is-on,
+.lg-header.is-hero .lg-primary-nav a:hover {
+  opacity: 1;
+  color: var(--swipe-ink);
+}
+
+.lg-header-actions .lg-button,
+.btn-signal,
+.lg-button-dark {
+  background: #242421;
+  color: #f6f1e7;
+  border-color: #242421;
+  border-radius: 999px;
+}
+
+.lg-header-actions .lg-button:hover,
+.btn-signal:hover,
+.lg-button-dark:hover {
+  background: #376148;
+  border-color: #376148;
+  color: #f6f1e7;
+}
+
+.lg-menu-button {
+  color: #242421;
+  background: rgba(255, 255, 255, 0.55);
+  border-color: #e4d9c8;
+}
+
+.lg-text-link,
+.blog-prose a,
+.map-caption a,
+.accent-underline {
+  color: #376148;
+}
+
+.lg-footer,
+.lg-mobile-menu {
+  background: #f3ecdf;
+  color: #242421;
+}
+
+.lg-footer h2,
+.lg-footer a:not(:has(.lg-brand)),
+.lg-footer-grid p,
+.lg-footer-grid address,
+.lg-footer-grid a,
+.lg-footer-bottom {
+  color: #242421;
+}
+
+.lg-footer a:hover {
+  color: #376148;
+}
+
+.lg-footer-bottom {
+  border-top-color: #e4d9c8;
+}
+
+.lg-mobile-menu nav a {
+  color: #242421;
+  border-bottom-color: #e4d9c8;
+}
+
+.lg-mobile-menu p {
+  color: #5c584f;
+}
+
+.lg-mobile-menu .lg-button-lime {
+  background: #376148;
+  color: #f6f1e7;
+}
+
+.lg-mobile-menu .lg-button-glass {
+  background: transparent;
+  color: #242421;
+  border: 1.5px solid rgba(36, 36, 33, 0.28);
+  box-shadow: none;
+}
+
+.lg-final-cta {
+  background: #242421;
+  color: #f6f1e7;
+}
+
+.lg-final-cta h2,
+.lg-final-cta h2 span {
+  color: #f6f1e7;
+}
+
+.lg-final-cta .container-12 > p:last-child {
+  color: rgba(246, 241, 231, 0.72);
+}
+
+.lg-button-lime {
+  background: #376148;
+  color: #f6f1e7;
+}
+
+.lg-button-lime:hover {
+  background: #2d513b;
+}
+
+.lg-final-cta .lg-button-glass,
+.lg-refurb-banner .lg-button-glass {
+  background: transparent;
+  color: #f6f1e7;
+  border: 1.5px solid rgba(246, 241, 231, 0.45);
+  box-shadow: none;
+}
+
+.lg-refurb-banner {
+  background: #376148;
+  color: #f6f1e7;
+}
+
+.lg-refurb-banner h2,
+.lg-refurb-banner p:not(.lg-eyebrow) {
+  color: #f6f1e7;
+}
+
+.lg-home .lg-review-section,
+.lg-review-section,
+.docket-photo,
+.frame {
+  background: #efe6d6;
+}
+
+.lg-price-section,
+.lg-home .lg-price-card {
+  background: #f6f1e7;
+}
+
+.lg-home .lg-price-card {
+  background: #fffdf8;
+  border-color: #e4d9c8;
+}
+
+.lg-review .lg-stars,
+.lg-stars,
+.stage-assurances svg {
+  color: #376148;
+}
+
+.lg-process > div > span {
+  background: #e5efe4;
+  color: #376148;
+}
+
+.lg-areas a,
+.lg-price-card select,
+.repair-finder label {
+  background: #fffdf8;
+  border-color: #e4d9c8;
+  color: #242421;
+}
+
+.lg-floating-whatsapp {
+  background: #376148;
+  color: #f6f1e7;
+  border-color: transparent;
+}
+
+.lg-mobile-dock {
+  background: #242421;
+  border-color: transparent;
+}
+
+.lg-mobile-dock a {
+  color: #f6f1e7;
+}
+
+.lg-mobile-dock a:first-child {
+  background: #376148;
+  color: #f6f1e7;
+  border-color: transparent;
+}
+
+html[data-hero="open"] .lg-floating-whatsapp,
+html[data-hero="open"] .lg-mobile-dock {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.header-call {
+  color: #242421;
+}
+
+@media (max-width: 1120px) {
+  .header-call {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .lg-header.is-hero .slide-nav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-pill:hover,
+  .lg-header.is-home {
+    transform: none;
+  }
+}
