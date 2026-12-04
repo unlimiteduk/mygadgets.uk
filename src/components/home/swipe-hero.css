@@ -1,5 +1,5 @@
 .swipe-hero {
-  --paper: #f4f1ea;
+  --paper: #f1ece7;
   --ink: #242421;
   position: relative;
   isolation: isolate;
@@ -43,6 +43,7 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
+  transition: opacity 420ms ease;
 }
 
 .swipe-word.is-on {
@@ -251,25 +252,6 @@
   pointer-events: none;
 }
 
-.hero-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 420ms ease;
-}
-
-.swipe-hero.is-live .hero-canvas {
-  opacity: 1;
-}
-
-.swipe-hero.is-live .swipe-device,
-.swipe-hero.is-live .swipe-shadow,
-.swipe-hero.is-live .swipe-glare {
-  opacity: 0;
-}
-
 .swipe-scene.is-on {
   visibility: visible;
 }
@@ -281,6 +263,27 @@
   background: rgba(0, 0, 0, 0.09);
   filter: blur(24px);
   pointer-events: none;
+  transition: opacity 380ms ease;
+}
+
+.swipe-scene:has(.swipe-clip.is-on) .swipe-shadow {
+  opacity: 0;
+}
+
+.swipe-clip {
+  position: absolute;
+  z-index: 1;
+  max-width: none;
+  pointer-events: none;
+  object-fit: fill;
+  opacity: 0;
+  transition: opacity 380ms ease;
+  -webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 52%, #000 64%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 76% at 50% 52%, #000 64%, transparent 100%);
+}
+
+.swipe-clip.is-on {
+  opacity: 1;
 }
 
 .swipe-device {
@@ -304,6 +307,14 @@
   width: 100%;
   object-fit: contain;
   object-position: center bottom;
+}
+
+.swipe-tilt picture {
+  transition: opacity 380ms ease;
+}
+
+.swipe-scene:has(.swipe-clip.is-on) .swipe-tilt picture {
+  opacity: 0;
 }
 
 .swipe-glare {
@@ -357,7 +368,7 @@
 .swipe-foot {
   position: relative;
   z-index: 3;
-  background: var(--paper);
+  background: transparent;
   border-top: 1px solid rgba(36, 36, 33, 0.12);
   color: rgba(36, 36, 33, 0.68);
   font-size: 13px;
@@ -537,8 +548,15 @@
   .swipe-tilt,
   .swipe-glare,
   .swipe-copy,
-  .swipe-pill {
+  .swipe-pill,
+  .swipe-clip,
+  .swipe-shadow,
+  .swipe-tilt picture {
     animation: none !important;
     transition: none !important;
+  }
+
+  .swipe-clip {
+    display: none;
   }
 }

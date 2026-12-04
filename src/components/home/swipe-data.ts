@@ -13,8 +13,10 @@ export interface SwipeSlide {
   id: string;
   nav: string;
   href: string;
-  /** Paper tint. Lightness stays within 4% of #F4F1EA. */
+  /** Hero paper. Matched to the turntable background so the clip has no edge. */
   bg: string;
+  /** Product bounds inside the square turntable, as fractions of the frame. */
+  clip: { x: number; y: number; w: number; h: number };
   kicker: string;
   title: [string, string];
   lede: string;
@@ -47,7 +49,8 @@ export const SLIDES: SwipeSlide[] = [
     id: "macbook",
     nav: "MacBooks",
     href: "/repairs/macbook/",
-    bg: "#F0EBE5",
+    bg: "#F1ECE7",
+    clip: { x: 0.082, y: 0.243, w: 0.856, h: 0.567 },
     kicker: "MacBook repair & sales",
     title: ["MacBooks,", "back to brilliant."],
     lede: "Screens, batteries, keyboards, liquid damage and logic-board repairs, plus MacBooks for sale. Bring it to the shop in Whitton.",
@@ -60,7 +63,8 @@ export const SLIDES: SwipeSlide[] = [
     id: "iphone",
     nav: "iPhone",
     href: "/repairs/iphone/",
-    bg: "#F6F6EE",
+    bg: "#F1ECE7",
+    clip: { x: 0.21, y: 0.083, w: 0.578, h: 0.831 },
     kicker: "iPhone repair",
     title: ["Cracked screen?", "Sorted."],
     lede: "Screens, batteries, charging ports and cameras for iPhones. Most are done while you wait.",
@@ -73,7 +77,8 @@ export const SLIDES: SwipeSlide[] = [
     id: "samsung",
     nav: "Samsung",
     href: "/repairs/samsung/",
-    bg: "#F2EBE8",
+    bg: "#F1ECE7",
+    clip: { x: 0.108, y: 0.101, w: 0.776, h: 0.803 },
     kicker: "Samsung Galaxy repair",
     title: ["Samsung Galaxy,", "fixed properly."],
     lede: "Screens, batteries, charging ports and cameras for Samsung Galaxy phones.",
@@ -86,7 +91,8 @@ export const SLIDES: SwipeSlide[] = [
     id: "consoles",
     nav: "Consoles",
     href: "/repairs/console/",
-    bg: "#F5F3EC",
+    bg: "#E8DFDB",
+    clip: { x: 0.065, y: 0.175, w: 0.865, h: 0.743 },
     kicker: "PlayStation & Xbox repair",
     title: ["Console not", "playing ball?"],
     lede: "HDMI ports, overheating and no-power faults on PlayStation and Xbox. PS5 HDMI repairs can be posted to the shop.",
@@ -99,7 +105,8 @@ export const SLIDES: SwipeSlide[] = [
     id: "upgrades",
     nav: "Upgrades",
     href: "/repairs/laptop/ssd-upgrade/",
-    bg: "#F3F1E9",
+    bg: "#F1ECE7",
+    clip: { x: 0.131, y: 0.178, w: 0.722, h: 0.669 },
     kicker: "Laptop & PC upgrades",
     title: ["Upgrade,", "don’t replace."],
     lede: "SSD and RAM upgrades for Windows laptops, and SSD upgrades on serviceable Intel MacBooks. We check the machine, then quote.",
@@ -112,7 +119,8 @@ export const SLIDES: SwipeSlide[] = [
     id: "refurbished",
     nav: "Refurbished",
     href: "/shop/",
-    bg: "#F2EDE5",
+    bg: "#EDE7E2",
+    clip: { x: 0.028, y: 0.297, w: 0.946, h: 0.526 },
     kicker: "Refurbished devices",
     title: ["Like new,", "without the price."],
     lede: "Tested and ready to view at 23 High Street, Whitton.",

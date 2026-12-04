@@ -1,5 +1,4 @@
-import { memo, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react";
-import type { HeroCanvasProps } from "./hero3d/HeroCanvas";
+import { memo, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router";
 import { ClipboardCheck, Shield, Star } from "lucide-react";
 import { SITE } from "@/data/site";
@@ -21,6 +20,7 @@ interface SceneBits {
   glare: HTMLElement;
   sheen: HTMLElement;
   shadow: HTMLElement;
+  video: HTMLVideoElement;
   pills: HTMLElement[];
   title: HTMLElement | null;
   fades: HTMLElement[];
@@ -69,41 +69,7 @@ function Shot({ name, w, h, sw, eager }: { name: string; w: number; h: number; s
 function SwipeHero() {
   const rootRef = useRef<HTMLElement>(null);
   const indexRef = useRef(0);
-  const goRef = useRef<(n: number, dir?: number) => void>(() => {});
-  const engineRef = useRef<"photo" | "3d">("photo");
-  const pointerRef = useRef({ x: 0, y: 0, on: false });
-  const scrollRef = useRef(0);
-  const [Stage, setStage] = useState<ComponentType<HeroCanvasProps> | null>(null);
-  const [live, setLive] = useState(false);
-
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const cores = navigator.hardwareConcurrency ?? 8;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    let webgl = false;
-    try {
-      const canvas = document.createElement("canvas");
-      webgl = Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
-    } catch {
-      webgl = false;
-    }
-    if (reduced || cores <= 4 || saveData || !webgl) return;
-    let cancel = false;
-    const start = () => {
-      import("./hero3d/HeroCanvas")
-        .then((mod) => {
-          if (!cancel) setStage(() => mod.default);
-        })
-        .catch(() => {});
-    };
-    const idle = window.requestIdleCallback?.(start, { timeout: 1600 });
-    const timer = idle === undefined ? window.setTimeout(start, 450) : 0;
-    return () => {
-      cancel = true;
-      if (typeof idle === "number") window.cancelIdleCallback?.(idle);
-      if (timer) window.clearTimeout(timer);
-    };
-  }, []);
+  const goRef = useRef<(n: number) => void>(() => {});
 
   useLayoutEffect(() => {
     const rootEl = rootRef.current;
@@ -121,6 +87,7 @@ function SwipeHero() {
         glare: scene.querySelector<HTMLElement>("[data-glare]")!,
         sheen: scene.querySelector<HTMLElement>("[data-sheen]")!,
         shadow: scene.querySelector<HTMLElement>("[data-shadow]")!,
+        video: scene.querySelector<HTMLVideoElement>("[data-clip]")!,
         pills: [...scene.querySelectorAll<HTMLElement>("[data-pill]")],
         title: root.querySelector<HTMLElement>(`[data-title="${index}"]`),
         fades: [...root.querySelectorAll<HTMLElement>(`[data-fade="${index}"]`)],
@@ -182,6 +149,51 @@ function SwipeHero() {
       document.documentElement.dataset.swipe = SLIDES[index].id;
       publishSlide(index);
     }
+
+    function stopClip(video: HTMLVideoElement) {
+      video.classList.remove("is-on");
+      video.pause();
+    }
+
+    function playClip(index: number) {
+      scenes.forEach((scene, sceneIndex) => {
+        if (sceneIndex !== index) stopClip(scene.video);
+      });
+      const video = scenes[index].video;
+      if (reduced()) return;
+      const next = scenes[(index + 1) % scenes.length].video;
+      if (next.preload !== "auto") {
+        next.preload = "auto";
+        if (next.readyState === 0) next.load();
+      }
+      const start = () => {
+        if (!running || indexRef.current !== index) return;
+        try {
+          video.currentTime = 0;
+        } catch {
+          /* metadata not ready yet */
+        }
+        video
+          .play()
+          .then(() => {
+            if (indexRef.current === index) video.classList.add("is-on");
+          })
+          .catch(() => {
+            video.classList.remove("is-on");
+          });
+      };
+      if (video.readyState >= 2) start();
+      else {
+        video.addEventListener("canplay", start, { once: true });
+        if (video.preload === "none") video.preload = "auto";
+      }
+    }
+
+    scenes.forEach((scene) => {
+      scene.video.addEventListener("ended", () => {
+        scene.video.classList.remove("is-on");
+      });
+    });
 
     function alphaCorners(img: HTMLImageElement) {
       if (!img.naturalWidth) return null;
@@ -253,11 +265,19 @@ function SwipeHero() {
         scene.shadow.style.transform = "translateX(-50%)";
         scene.shadow.style.bottom = "-6px";
         scene.device.dataset.boxH = String(boxH);
+        const clip = SLIDES[index].clip;
+        const side = Math.max(boxW / clip.w, boxH / clip.h);
+        const localX = (boxW - clip.w * side) / 2;
+        const localY = (boxH - clip.h * side) / 2;
+        scene.video.style.width = `${side}px`;
+        scene.video.style.height = `${side}px`;
+        scene.video.style.left = `${localX - clip.x * side}px`;
+        scene.video.style.top = `${localY - clip.y * side}px`;
         const top = (narrow ? boxH : stageH) - boxH;
         const [bl, tr] = scene.pills;
         const img = scene.device.querySelector("img");
         const corners = img ? alphaCorners(img) : null;
-        if (!narrow && bl && tr && !root.classList.contains("is-live")) {
+        if (!narrow && bl && tr) {
           const anchorL = left + (corners ? corners.blx : 0) * boxW;
           const anchorB = top + (corners ? corners.bly : 1) * boxH;
           const anchorR = left + (corners ? corners.trx : 1) * boxW;
@@ -311,12 +331,11 @@ function SwipeHero() {
       el.getAnimations().forEach((animation) => animation.cancel());
     }
 
-    function go(next: number, dir?: number) {
+    function go(next: number) {
       const count = scenes.length;
       next = (next + count) % count;
       if (next < 0) next += count;
       if (busy || next === current) return;
-      const direction = dir ?? (next > current || (current === count - 1 && next === 0) ? 1 : -1);
       indexRef.current = next;
       remain = 6500;
       tiltX = 0;
@@ -326,6 +345,7 @@ function SwipeHero() {
       if (reduced()) {
         current = next;
         show(current);
+        scenes.forEach((scene) => stopClip(scene.video));
         layout();
         return;
       }
@@ -340,23 +360,11 @@ function SwipeHero() {
         fill: "forwards",
       });
       incoming.scene.classList.add("is-on");
+      outgoing.word.classList.remove("is-on");
       incoming.word.classList.add("is-on");
       document.documentElement.dataset.swipe = SLIDES[next].id;
       publishSlide(next);
-      outgoing.word.animate(
-        [
-          { opacity: 1, transform: "translateX(0px)" },
-          { opacity: 0, transform: `translateX(${-direction * 24}px)` },
-        ],
-        { duration: 400, easing: "ease-out", fill: "forwards" },
-      );
-      incoming.word.animate(
-        [
-          { opacity: 0, transform: `translateX(${direction * 24}px)` },
-          { opacity: 1, transform: "translateX(0px)" },
-        ],
-        { duration: 400, easing: EASE_IN, fill: "forwards" },
-      );
+      playClip(next);
       outgoing.tilt.animate(
         [
           { opacity: 1, transform: "rotateX(0deg) rotateY(0deg) scale(1)" },
@@ -384,37 +392,32 @@ function SwipeHero() {
       inCopy?.setAttribute("aria-hidden", "false");
       outCopy?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-out", fill: "forwards" });
       incoming.fades.forEach((fade) => {
+        const order = Number(fade.dataset.stagger ?? 0);
         fade.animate(
           [
-            { opacity: 0, transform: "translateY(10px)" },
+            { opacity: 0, transform: "translateY(12px)" },
             { opacity: 1, transform: "translateY(0px)" },
           ],
-          { duration: 500, easing: EASE_IN, fill: "forwards" },
+          { duration: 480, delay: order * 80, easing: EASE_IN, fill: "both" },
         );
       });
       if (incoming.title) {
         incoming.title.animate(
           [
-            { opacity: 0, transform: "translateY(14px)" },
+            { opacity: 0, transform: "translateY(16px)" },
             { opacity: 1, transform: "translateY(0px)" },
           ],
-          { duration: 500, delay: 80, easing: EASE_IN, fill: "forwards" },
+          { duration: 520, delay: 70, easing: EASE_IN, fill: "both" },
         );
       }
       const from = current;
       later(() => {
         settle(outgoing.tilt);
         settle(incoming.tilt);
-        settle(outgoing.word);
-        settle(incoming.word);
         outgoing.bg.getAnimations().forEach((animation) => animation.cancel());
         incoming.bg.getAnimations().forEach((animation) => animation.cancel());
         incoming.bg.style.opacity = "";
         outgoing.bg.style.opacity = "";
-        outgoing.word.style.opacity = "";
-        outgoing.word.style.transform = "";
-        incoming.word.style.opacity = "";
-        incoming.word.style.transform = "";
         outgoing.tilt.style.opacity = "";
         outgoing.tilt.style.transform = "";
         incoming.tilt.style.opacity = "";
@@ -443,7 +446,7 @@ function SwipeHero() {
         busy = false;
         layout();
         place();
-      }, engineRef.current === "3d" ? 1460 : 520);
+      }, 720);
     }
 
     function loop(now: number) {
@@ -473,7 +476,7 @@ function SwipeHero() {
         remain -= dt;
         if (remain <= 0) {
           remain = 6500;
-          go(current + 1, 1);
+          go(current + 1);
         }
       }
       const bar = dots[current]?.querySelector("i");
@@ -488,6 +491,7 @@ function SwipeHero() {
     const unbind = bindSwipeGo((index) => go(index));
     show(0);
     layout();
+    later(() => playClip(0), 120);
     const onPhoto = () => {
       if (running) layout();
     };
@@ -506,23 +510,14 @@ function SwipeHero() {
       const ny = (event.clientY - box.top) / box.height - 0.5;
       targetY = clamp(nx * 2 * MAX_TILT, -MAX_TILT, MAX_TILT);
       targetX = clamp(-ny * 2 * MAX_TILT, -MAX_TILT, MAX_TILT);
-      if (pointerRef.current.on) {
-        pointerRef.current.x = nx;
-        pointerRef.current.y = ny;
-      }
     };
     const onEnter = (event: PointerEvent) => {
-      if (!allowTilt() || event.pointerType === "touch") {
-        pointerRef.current.on = false;
-        return;
-      }
+      if (!allowTilt() || event.pointerType === "touch") return;
       pointing = true;
-      pointerRef.current.on = true;
       pausedHover = true;
       returning = false;
     };
     const onLeave = (event: PointerEvent) => {
-      pointerRef.current.on = false;
       if (event.pointerType === "touch") return;
       pointing = false;
       pausedHover = false;
@@ -547,7 +542,7 @@ function SwipeHero() {
       const dt = performance.now() - start.t;
       start = null;
       if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.2 && dt < 900) {
-        go(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+        go(current + (dx < 0 ? 1 : -1));
       }
     };
     const onFocusIn = () => {
@@ -561,10 +556,10 @@ function SwipeHero() {
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || !seen) return;
       if (event.key === "ArrowRight") {
         event.preventDefault();
-        go(current + 1, 1);
+        go(current + 1);
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
-        go(current - 1, -1);
+        go(current - 1);
       } else if (/^[1-6]$/.test(event.key)) {
         go(Number(event.key) - 1);
       }
@@ -574,13 +569,9 @@ function SwipeHero() {
       if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       if (Math.abs(event.deltaX) < 30 || performance.now() - wheeled < 900) return;
       wheeled = performance.now();
-      go(current + (event.deltaX > 0 ? 1 : -1), event.deltaX > 0 ? 1 : -1);
+      go(current + (event.deltaX > 0 ? 1 : -1));
     };
     const onResize = () => layout();
-    const onScroll = () => {
-      const box = root.getBoundingClientRect();
-      scrollRef.current = clamp(-box.top / Math.max(box.height, 1), 0, 1);
-    };
     const visibility = new IntersectionObserver(
       ([entry]) => {
         seen = entry.isIntersecting;
@@ -603,7 +594,6 @@ function SwipeHero() {
     window.addEventListener("keydown", onKey);
     root.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("resize", onResize);
-    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       running = false;
@@ -622,7 +612,7 @@ function SwipeHero() {
       window.removeEventListener("keydown", onKey);
       root.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("scroll", onScroll);
+      scenes.forEach((scene) => scene.video.pause());
       photos.forEach((photo) => photo.removeEventListener("load", onPhoto));
       publishSlide(0);
     };
@@ -633,7 +623,7 @@ function SwipeHero() {
   return (
     <section
       ref={rootRef}
-      className={live ? "swipe-hero is-live" : "swipe-hero"}
+      className="swipe-hero"
       aria-roledescription="carousel"
       aria-label="Repairs and refurbished tech at My Gadgets Whitton"
     >
@@ -676,7 +666,7 @@ function SwipeHero() {
                 data-copy={index}
                 aria-hidden={index === 0 ? undefined : true}
               >
-                <p className="swipe-kicker" data-fade={index}>
+                <p className="swipe-kicker" data-fade={index} data-stagger="0">
                   {slide.kicker}
                 </p>
                 <p className="swipe-title" data-title={index}>
@@ -684,10 +674,10 @@ function SwipeHero() {
                   <span>{slide.title[1]}</span>
                 </p>
                 <FactPill fact={slide.facts[0]} className="swipe-pill swipe-mobile-pill" />
-                <p className="swipe-lede" data-fade={index}>
+                <p className="swipe-lede" data-fade={index} data-stagger="2">
                   {slide.lede}
                 </p>
-                <div className="swipe-cta" data-fade={index}>
+                <div className="swipe-cta" data-fade={index} data-stagger="3">
                   <Link to={slide.primary.href} className="mg-pill mg-pill-solid">
                     {slide.primary.label}
                   </Link>
@@ -705,7 +695,7 @@ function SwipeHero() {
               type="button"
               className="swipe-arrow"
               aria-label="Previous slide"
-              onClick={() => goRef.current(indexRef.current - 1, -1)}
+              onClick={() => goRef.current(indexRef.current - 1)}
             >
               <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M15 5l-7 7 7 7" />
@@ -731,7 +721,7 @@ function SwipeHero() {
               type="button"
               className="swipe-arrow"
               aria-label="Next slide"
-              onClick={() => goRef.current(indexRef.current + 1, 1)}
+              onClick={() => goRef.current(indexRef.current + 1)}
             >
               <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M9 5l7 7-7 7" />
@@ -756,6 +746,21 @@ function SwipeHero() {
               <div className="swipe-device" data-device>
                 <div className="swipe-tilt" data-tilt>
                   <Shot name={slide.hero.src} w={slide.hero.w} h={slide.hero.h} sw={slide.hero.sw} eager={index === 0} />
+                  <video
+                    className="swipe-clip"
+                    data-clip
+                    muted
+                    playsInline
+                    preload={index === 0 ? "metadata" : "none"}
+                    poster={`/images/swipe/${slide.hero.src}.webp`}
+                    width={720}
+                    height={720}
+                    disablePictureInPicture
+                    aria-hidden="true"
+                  >
+                    <source src={`/videos/swipe/${slide.id}.webm`} type="video/webm" />
+                    <source src={`/videos/swipe/${slide.id}.mp4`} type="video/mp4" />
+                  </video>
                   <div
                     className="swipe-glare"
                     data-glare
@@ -769,21 +774,6 @@ function SwipeHero() {
               <FactPill fact={slide.facts[1]} slot="tr" />
             </div>
           ))}
-          {Stage ? (
-            <Stage
-              pointerRef={pointerRef}
-              scrollRef={scrollRef}
-              onReady={() => {
-                engineRef.current = "3d";
-                setLive(true);
-              }}
-              onFail={() => {
-                engineRef.current = "photo";
-                setLive(false);
-                setStage(null);
-              }}
-            />
-          ) : null}
         </div>
       </div>
       <footer className="swipe-foot">
