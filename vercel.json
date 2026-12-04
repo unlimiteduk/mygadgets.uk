@@ -2,7 +2,7 @@
   "trailingSlash": true,
   "crons": [
     {
-      "path": "/api/google-rating",
+      "path": "/api/google-rating/",
       "schedule": "0 6 * * *"
     }
   ],
