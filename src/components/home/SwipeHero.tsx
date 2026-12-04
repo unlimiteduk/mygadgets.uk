@@ -10,6 +10,9 @@ const SIZES = "(max-width: 860px) 78vw, 36vw";
 const MAX_TILT = 3;
 const EASE_IN = "cubic-bezier(0.22, 1, 0.36, 1)";
 const EASE_TINT = "cubic-bezier(0.4, 0, 0.2, 1)";
+/** Pixels this close to the frame's own backdrop become transparent. */
+const KEY_LO = 10;
+const KEY_HI = 22;
 
 interface SceneBits {
   scene: HTMLElement;
@@ -21,9 +24,50 @@ interface SceneBits {
   sheen: HTMLElement;
   shadow: HTMLElement;
   video: HTMLVideoElement;
+  matte: HTMLCanvasElement;
+  ctx: CanvasRenderingContext2D | null;
+  raf: number;
+  vfc: number;
   pills: HTMLElement[];
   title: HTMLElement | null;
   fades: HTMLElement[];
+}
+
+/** Drop the clip's flat backdrop so the square never reads as a box. The backdrop shifts during the spin, so each frame is keyed to its own top edge. */
+function keyFrame(video: HTMLVideoElement, canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.drawImage(video, 0, 0, w, h);
+  const image = ctx.getImageData(0, 0, w, h);
+  const data = image.data;
+  const rs: number[] = [];
+  const gs: number[] = [];
+  const bs: number[] = [];
+  for (let x = 24; x < w - 24; x += 16) {
+    const i = (3 * w + x) * 4;
+    rs.push(data[i]);
+    gs.push(data[i + 1]);
+    bs.push(data[i + 2]);
+  }
+  if (!rs.length) return;
+  rs.sort((a, b) => a - b);
+  gs.sort((a, b) => a - b);
+  bs.sort((a, b) => a - b);
+  const mid = rs.length >> 1;
+  const br = rs[mid];
+  const bg = gs[mid];
+  const bb = bs[mid];
+  const span = KEY_HI - KEY_LO;
+  for (let i = 0; i < data.length; i += 4) {
+    const dist = Math.max(Math.abs(data[i] - br), Math.abs(data[i + 1] - bg), Math.abs(data[i + 2] - bb));
+    if (dist <= KEY_LO) data[i + 3] = 0;
+    else if (dist >= KEY_HI) data[i + 3] = 255;
+    else {
+      const t = (dist - KEY_LO) / span;
+      data[i + 3] = Math.round(t * t * (3 - 2 * t) * 255);
+    }
+  }
+  ctx.putImageData(image, 0, 0);
 }
 
 function clamp(value: number, min: number, max: number) {
@@ -78,6 +122,7 @@ function SwipeHero() {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const scenes: SceneBits[] = SLIDES.map((_, index) => {
       const scene = root.querySelector<HTMLElement>(`[data-scene="${index}"]`)!;
+      const matte = scene.querySelector<HTMLCanvasElement>("[data-matte]")!;
       return {
         scene,
         bg: root.querySelector<HTMLElement>(`[data-bg="${index}"]`)!,
@@ -88,6 +133,10 @@ function SwipeHero() {
         sheen: scene.querySelector<HTMLElement>("[data-sheen]")!,
         shadow: scene.querySelector<HTMLElement>("[data-shadow]")!,
         video: scene.querySelector<HTMLVideoElement>("[data-clip]")!,
+        matte,
+        ctx: matte.getContext("2d", { willReadFrequently: true, alpha: true }),
+        raf: 0,
+        vfc: 0,
         pills: [...scene.querySelectorAll<HTMLElement>("[data-pill]")],
         title: root.querySelector<HTMLElement>(`[data-title="${index}"]`),
         fades: [...root.querySelectorAll<HTMLElement>(`[data-fade="${index}"]`)],
@@ -150,16 +199,46 @@ function SwipeHero() {
       publishSlide(index);
     }
 
-    function stopClip(video: HTMLVideoElement) {
-      video.classList.remove("is-on");
-      video.pause();
+    function halt(scene: SceneBits) {
+      if (scene.vfc) {
+        scene.video.cancelVideoFrameCallback(scene.vfc);
+        scene.vfc = 0;
+      }
+      if (scene.raf) {
+        window.cancelAnimationFrame(scene.raf);
+        scene.raf = 0;
+      }
+    }
+
+    function pump(scene: SceneBits) {
+      halt(scene);
+      const { video, matte, ctx } = scene;
+      const tick = () => {
+        if (!running) return;
+        if (ctx && video.readyState >= 2) keyFrame(video, matte, ctx);
+        if (video.paused || video.ended) return;
+        if (typeof video.requestVideoFrameCallback === "function") {
+          scene.vfc = video.requestVideoFrameCallback(() => tick());
+        } else {
+          scene.raf = window.requestAnimationFrame(tick);
+        }
+      };
+      tick();
+    }
+
+    function stopClip(scene: SceneBits) {
+      halt(scene);
+      scene.video.classList.remove("is-on");
+      scene.matte.classList.remove("is-on");
+      scene.video.pause();
     }
 
     function playClip(index: number) {
       scenes.forEach((scene, sceneIndex) => {
-        if (sceneIndex !== index) stopClip(scene.video);
+        if (sceneIndex !== index) stopClip(scene);
       });
-      const video = scenes[index].video;
+      const scene = scenes[index];
+      const video = scene.video;
       if (reduced()) return;
       const next = scenes[(index + 1) % scenes.length].video;
       if (next.preload !== "auto") {
@@ -176,10 +255,14 @@ function SwipeHero() {
         video
           .play()
           .then(() => {
-            if (indexRef.current === index) video.classList.add("is-on");
+            if (indexRef.current !== index) return;
+            pump(scene);
+            video.classList.add("is-on");
+            scene.matte.classList.add("is-on");
           })
           .catch(() => {
             video.classList.remove("is-on");
+            scene.matte.classList.remove("is-on");
           });
       };
       if (video.readyState >= 2) start();
@@ -191,7 +274,9 @@ function SwipeHero() {
 
     scenes.forEach((scene) => {
       scene.video.addEventListener("ended", () => {
+        halt(scene);
         scene.video.classList.remove("is-on");
+        scene.matte.classList.remove("is-on");
       });
     });
 
@@ -269,10 +354,18 @@ function SwipeHero() {
         const side = Math.max(boxW / clip.w, boxH / clip.h);
         const localX = (boxW - clip.w * side) / 2;
         const localY = (boxH - clip.h * side) / 2;
-        scene.video.style.width = `${side}px`;
-        scene.video.style.height = `${side}px`;
-        scene.video.style.left = `${localX - clip.x * side}px`;
-        scene.video.style.top = `${localY - clip.y * side}px`;
+        const clipW = `${side}px`;
+        const clipH = `${side}px`;
+        const clipL = `${localX - clip.x * side}px`;
+        const clipT = `${localY - clip.y * side}px`;
+        scene.video.style.width = clipW;
+        scene.video.style.height = clipH;
+        scene.video.style.left = clipL;
+        scene.video.style.top = clipT;
+        scene.matte.style.width = clipW;
+        scene.matte.style.height = clipH;
+        scene.matte.style.left = clipL;
+        scene.matte.style.top = clipT;
         const top = (narrow ? boxH : stageH) - boxH;
         const [bl, tr] = scene.pills;
         const img = scene.device.querySelector("img");
@@ -345,7 +438,7 @@ function SwipeHero() {
       if (reduced()) {
         current = next;
         show(current);
-        scenes.forEach((scene) => stopClip(scene.video));
+        scenes.forEach((scene) => stopClip(scene));
         layout();
         return;
       }
@@ -612,7 +705,10 @@ function SwipeHero() {
       window.removeEventListener("keydown", onKey);
       root.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", onResize);
-      scenes.forEach((scene) => scene.video.pause());
+      scenes.forEach((scene) => {
+        halt(scene);
+        scene.video.pause();
+      });
       photos.forEach((photo) => photo.removeEventListener("load", onPhoto));
       publishSlide(0);
     };
@@ -761,6 +857,7 @@ function SwipeHero() {
                     <source src={`/videos/swipe/${slide.id}.webm`} type="video/webm" />
                     <source src={`/videos/swipe/${slide.id}.mp4`} type="video/mp4" />
                   </video>
+                  <canvas className="swipe-matte" data-matte width={720} height={720} aria-hidden="true" />
                   <div
                     className="swipe-glare"
                     data-glare

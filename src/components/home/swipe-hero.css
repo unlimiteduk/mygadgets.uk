@@ -66,6 +66,8 @@
 .swipe-copycol {
   grid-column: 1 / 6;
   align-self: center;
+  position: relative;
+  z-index: 5;
   min-width: 0;
 }
 
@@ -266,23 +268,29 @@
   transition: opacity 380ms ease;
 }
 
-.swipe-scene:has(.swipe-clip.is-on) .swipe-shadow {
+.swipe-scene:has(.swipe-matte.is-on) .swipe-shadow {
   opacity: 0;
 }
 
 .swipe-clip {
   position: absolute;
-  z-index: 1;
+  z-index: 0;
   max-width: none;
   pointer-events: none;
   object-fit: fill;
   opacity: 0;
-  transition: opacity 380ms ease;
-  -webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 52%, #000 64%, transparent 100%);
-  mask-image: radial-gradient(ellipse 78% 76% at 50% 52%, #000 64%, transparent 100%);
 }
 
-.swipe-clip.is-on {
+.swipe-matte {
+  position: absolute;
+  z-index: 1;
+  max-width: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 380ms ease;
+}
+
+.swipe-matte.is-on {
   opacity: 1;
 }
 
@@ -313,7 +321,7 @@
   transition: opacity 380ms ease;
 }
 
-.swipe-scene:has(.swipe-clip.is-on) .swipe-tilt picture {
+.swipe-scene:has(.swipe-matte.is-on) .swipe-tilt picture {
   opacity: 0;
 }
 
@@ -550,13 +558,15 @@
   .swipe-copy,
   .swipe-pill,
   .swipe-clip,
+  .swipe-matte,
   .swipe-shadow,
   .swipe-tilt picture {
     animation: none !important;
     transition: none !important;
   }
 
-  .swipe-clip {
+  .swipe-clip,
+  .swipe-matte {
     display: none;
   }
 }
