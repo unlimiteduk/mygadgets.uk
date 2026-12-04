@@ -89,10 +89,13 @@ export default function Header() {
               <MapPin size={17} />
               Whitton
             </a>
+            <a className="header-phone" href={SITE.landlineHref} aria-label={`Call ${SITE.landlineDisplay}`}>
+              <Phone size={20} />
+            </a>
             <a className="mg-pill mg-pill-ghost header-call" href={SITE.landlineHref}>
               {SITE.landlineDisplay}
             </a>
-            <Link to="/book/" className="mg-pill mg-pill-solid">
+            <Link to="/book/" className="mg-pill mg-pill-solid header-book">
               Book a repair
             </Link>
             <button

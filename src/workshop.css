@@ -762,8 +762,14 @@ h1.display-l {
     padding-block: 15px;
   }
   .stage-families {
-    bottom: 104px;
+    position: static;
+    bottom: auto;
+    left: auto;
+    transform: none;
     gap: 12px;
+    width: max-content;
+    max-width: 100%;
+    margin: 16px auto 0;
     padding: 8px 12px;
     border-radius: 20px;
     background: #ffffffeb;

@@ -64,10 +64,10 @@ body {
   flex-direction: column;
   align-items: flex-start;
   gap: 1px;
-  padding: 8px 12px 9px;
-  border-radius: 14px;
-  background: #f6f1e7;
-  box-shadow: 0 6px 22px rgba(36, 36, 33, 0.12);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   line-height: 1;
   color: #242421;
 }
@@ -89,6 +89,10 @@ body {
 .lg-mobile-menu .lg-brand-locality,
 .lg-header .lg-brand-locality {
   color: #376148;
+}
+
+.lg-header .mg-wordmark .lg-brand-locality {
+  color: rgba(36, 36, 33, 0.55);
 }
 
 .mg-pill {
@@ -114,7 +118,7 @@ body {
 .mg-pill-solid {
   background: #242421;
   color: #f6f1e7;
-  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  box-shadow: none;
 }
 
 .mg-pill-ghost {
@@ -124,9 +128,9 @@ body {
 }
 
 .lg-header {
-  background: #f6f1e7;
+  background: #f4f1ea;
   color: #242421;
-  border-bottom: 1px solid #e4d9c8;
+  border-bottom: 1px solid rgba(36, 36, 33, 0.08);
 }
 
 .lg-header-inner {
@@ -167,7 +171,7 @@ body {
 }
 
 .lg-header.is-home:not(.is-hero) {
-  background: rgba(246, 241, 231, 0.94);
+  background: rgba(244, 241, 234, 0.94);
   backdrop-filter: blur(16px);
 }
 
@@ -396,8 +400,28 @@ html[data-hero="open"] .lg-mobile-dock {
   color: #242421;
 }
 
+.header-phone {
+  display: none;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  color: #242421;
+}
+
 @media (max-width: 1120px) {
   .header-call {
+    display: none;
+  }
+
+  .lg-header.is-home .header-phone {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 860px) {
+  .lg-header.is-home .header-book,
+  .lg-header.is-home .header-location {
     display: none;
   }
 }

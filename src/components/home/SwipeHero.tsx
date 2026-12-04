@@ -1,125 +1,65 @@
 import { memo, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router";
+import { ClipboardCheck, Shield, Star } from "lucide-react";
 import { SITE } from "@/data/site";
-import { SLIDES, type SwipeIcon } from "./swipe-data";
+import { HERO_HOURS, SLIDES, type SwipeFact, type SwipeIcon } from "./swipe-data";
 import { bindSwipeGo, publishSlide } from "./swipe-bus";
 import "./swipe-hero.css";
 
-const WIDTHS = [640, 960, 1254] as const;
-const SIZES = "(max-width: 860px) 88vw, 52vw";
-const MAX_TILT = 6;
+const SIZES = "(max-width: 860px) 78vw, 36vw";
+const MAX_TILT = 3;
+const EASE_IN = "cubic-bezier(0.22, 1, 0.36, 1)";
+const EASE_TINT = "cubic-bezier(0.4, 0, 0.2, 1)";
 
-interface PlacedCard {
-  el: HTMLElement;
-  depth: number;
-  bob: number;
-  phase: number;
-  desktop: boolean;
-  baseX: number;
-  baseY: number;
-}
-
-interface PlacedScene {
+interface SceneBits {
   scene: HTMLElement;
   bg: HTMLElement;
+  word: HTMLElement;
   device: HTMLElement;
   tilt: HTMLElement;
   glare: HTMLElement;
-  word: HTMLElement;
-  cards: PlacedCard[];
-  deviceX: number;
-  deviceY: number;
-}
-
-function srcSet(name: string, type: "avif" | "webp") {
-  return WIDTHS.map((width) => `/images/swipe/${name}-${width}.${type} ${width}w`).join(", ");
+  sheen: HTMLElement;
+  shadow: HTMLElement;
+  pills: HTMLElement[];
+  title: HTMLElement | null;
+  fades: HTMLElement[];
 }
 
 function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value));
 }
 
-function CardIcon({ name }: { name: SwipeIcon }) {
-  const props = {
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.7,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true as const,
-  };
-  if (name === "shield") {
-    return (
-      <svg {...props}>
-        <circle cx="12" cy="12" r="8" />
-        <path d="m8.6 12.2 2.2 2.2 4.6-5" />
-      </svg>
-    );
-  }
-  if (name === "pin") {
-    return (
-      <svg {...props}>
-        <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" />
-        <circle cx="12" cy="11" r="2" />
-      </svg>
-    );
-  }
-  if (name === "star") {
-    return (
-      <svg {...props}>
-        <path d="m12 3.6 2.1 4.6 5 .6-3.7 3.4.9 5-4.3-2.4-4.3 2.4.9-5L4.9 8.8l5-.6L12 3.6z" />
-      </svg>
-    );
-  }
-  if (name === "laptop") {
-    return (
-      <svg {...props}>
-        <rect x="4" y="5" width="16" height="10" rx="1.4" />
-        <path d="M3 18.5h18" />
-      </svg>
-    );
-  }
-  if (name === "clock") {
-    return (
-      <svg {...props}>
-        <circle cx="12" cy="12" r="8" />
-        <path d="M12 8v4.5l2.5 1.5" />
-      </svg>
-    );
-  }
-  if (name === "post") {
-    return (
-      <svg {...props}>
-        <path d="M4 8h16v10H4z" />
-        <path d="m4 8 8 6 8-6" />
-      </svg>
-    );
-  }
+function FactIcon({ name }: { name: SwipeIcon }) {
+  if (name === "shield") return <Shield size={14} strokeWidth={1.75} aria-hidden="true" />;
+  if (name === "star") return <Star size={14} strokeWidth={1.5} fill="currentColor" aria-hidden="true" />;
+  return <ClipboardCheck size={14} strokeWidth={1.75} aria-hidden="true" />;
+}
+
+function FactPill({ fact, className, slot }: { fact: SwipeFact; className?: string; slot?: "bl" | "tr" }) {
   return (
-    <svg {...props}>
-      <path d="M7 3.5h7l3.5 3.5V20.5H7z" />
-      <path d="M14 3.5V7h3.5" />
-      <path d="M9.5 12.5h5" />
-      <path d="M9.5 15.5h3.2" />
-    </svg>
+    <p className={className ?? "swipe-pill"} data-pill={slot}>
+      <FactIcon name={fact.icon} />
+      <span>{fact.text}</span>
+    </p>
   );
 }
 
-function StudioShot({ name, eager }: { name: string; eager?: boolean }) {
+function Shot({ name, w, h, sw, eager }: { name: string; w: number; h: number; sw: number; eager?: boolean }) {
+  const avif = `/images/swipe/${name}.avif ${w}w, /images/swipe/${name}-sm.avif ${sw}w`;
+  const webp = `/images/swipe/${name}.webp ${w}w, /images/swipe/${name}-sm.webp ${sw}w`;
   return (
     <picture>
-      <source type="image/avif" srcSet={srcSet(name, "avif")} sizes={SIZES} />
+      <source type="image/avif" srcSet={avif} sizes={SIZES} />
       <img
-        src={`/images/swipe/${name}-960.webp`}
-        srcSet={srcSet(name, "webp")}
+        src={`/images/swipe/${name}.webp`}
+        srcSet={webp}
         sizes={SIZES}
         alt=""
-        width={1254}
-        height={1254}
+        width={w}
+        height={h}
         decoding="async"
         loading={eager ? "eager" : "lazy"}
-        fetchPriority={eager ? "high" : "auto"}
+        fetchPriority={eager ? "high" : "low"}
       />
     </picture>
   );
@@ -135,31 +75,26 @@ function SwipeHero() {
     if (!rootEl) return;
     const root: HTMLElement = rootEl;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const scenes: PlacedScene[] = SLIDES.map((slide, index) => {
+    const scenes: SceneBits[] = SLIDES.map((_, index) => {
       const scene = root.querySelector<HTMLElement>(`[data-scene="${index}"]`)!;
-      const bg = root.querySelector<HTMLElement>(`[data-bg="${index}"]`)!;
-      const cardEls = [...scene.querySelectorAll<HTMLElement>("[data-card]")];
       return {
         scene,
-        bg,
+        bg: root.querySelector<HTMLElement>(`[data-bg="${index}"]`)!,
+        word: root.querySelector<HTMLElement>(`[data-word="${index}"]`)!,
         device: scene.querySelector<HTMLElement>("[data-device]")!,
         tilt: scene.querySelector<HTMLElement>("[data-tilt]")!,
         glare: scene.querySelector<HTMLElement>("[data-glare]")!,
-        word: scene.querySelector<HTMLElement>("[data-word]")!,
-        cards: cardEls.map((el, cardIndex) => ({
-          el,
-          depth: slide.cards[cardIndex].depth,
-          bob: slide.cards[cardIndex].bob,
-          phase: slide.cards[cardIndex].phase,
-          desktop: Boolean(slide.cards[cardIndex].desktop),
-          baseX: 0,
-          baseY: 0,
-        })),
-        deviceX: 0,
-        deviceY: 0,
+        sheen: scene.querySelector<HTMLElement>("[data-sheen]")!,
+        shadow: scene.querySelector<HTMLElement>("[data-shadow]")!,
+        pills: [...scene.querySelectorAll<HTMLElement>("[data-pill]")],
+        title: root.querySelector<HTMLElement>(`[data-title="${index}"]`),
+        fades: [...root.querySelectorAll<HTMLElement>(`[data-fade="${index}"]`)],
       };
     });
     const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-dot]")];
+    const countEl = root.querySelector<HTMLElement>("[data-count]");
+    const stage = root.querySelector<HTMLElement>(".swipe-stage")!;
+    const copyCol = root.querySelector<HTMLElement>(".swipe-copycol")!;
     let current = 0;
     let busy = false;
     const timers: number[] = [];
@@ -171,32 +106,31 @@ function SwipeHero() {
     let seen = false;
     let tiltX = 0;
     let tiltY = 0;
-    let velX = 0;
-    let velY = 0;
     let targetX = 0;
     let targetY = 0;
-    let lastInput = 0;
-    let beta0: number | null = null;
+    let pointing = false;
+    let returning = false;
+    let returnStart = 0;
+    let returnFromX = 0;
+    let returnFromY = 0;
+    let pausedHover = false;
+    let pausedFocus = false;
+    let pausedTouch = false;
+    let remain = 6000;
+    let lastTick = performance.now();
 
     const reduced = () => motion.matches;
     const mobile = () => root.clientWidth <= 860;
-
-    function paintTheme(index: number) {
-      const slide = SLIDES[index];
-      const html = document.documentElement;
-      html.style.setProperty("--swipe-ink", slide.ink);
-      html.style.setProperty("--swipe-btxt", slide.btxt);
-      html.dataset.swipe = slide.id;
-    }
+    const allowTilt = () => !reduced() && !mobile();
 
     function show(index: number) {
       scenes.forEach((scene, sceneIndex) => {
         const on = sceneIndex === index;
         scene.scene.classList.toggle("is-on", on);
         scene.bg.classList.toggle("is-on", on);
+        scene.word.classList.toggle("is-on", on);
         scene.scene.toggleAttribute("inert", !on);
         scene.scene.setAttribute("aria-hidden", on ? "false" : "true");
-        scene.bg.style.opacity = "";
       });
       root.querySelectorAll<HTMLElement>("[data-copy]").forEach((copy) => {
         const on = Number(copy.dataset.copy) === index;
@@ -209,332 +143,363 @@ function SwipeHero() {
         dot.classList.toggle("is-on", on);
         dot.setAttribute("aria-selected", on ? "true" : "false");
       });
-      paintTheme(index);
+      if (countEl) countEl.textContent = String(index + 1).padStart(2, "0");
+      document.documentElement.dataset.swipe = SLIDES[index].id;
       publishSlide(index);
     }
 
+    function alphaCorners(img: HTMLImageElement) {
+      if (!img.naturalWidth) return null;
+      if (img.dataset.corners) return JSON.parse(img.dataset.corners) as { blx: number; bly: number; trx: number; try: number };
+      const w = 96;
+      const h = Math.max(1, Math.round((w * img.naturalHeight) / img.naturalWidth));
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return null;
+      ctx.drawImage(img, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+      const solid = (x: number, y: number) => data[(y * w + x) * 4 + 3] > 48;
+      const nearest = (x0: number, y0: number) => {
+        let best = { x: x0, y: y0, d: Infinity };
+        for (let y = 0; y < h; y += 1) {
+          for (let x = 0; x < w; x += 1) {
+            if (!solid(x, y)) continue;
+            const d = (x - x0) ** 2 + (y - y0) ** 2;
+            if (d < best.d) best = { x, y, d };
+          }
+        }
+        return best;
+      };
+      const bl = nearest(0, h - 1);
+      const tr = nearest(w - 1, 0);
+      const corners = { blx: bl.x / w, bly: bl.y / h, trx: tr.x / w, try: tr.y / h };
+      img.dataset.corners = JSON.stringify(corners);
+      return corners;
+    }
+
     function layout() {
-      const width = root.clientWidth;
-      const height = root.clientHeight;
-      if (width < 40 || height < 40) return;
+      const heroH = root.clientHeight;
       const narrow = mobile();
+      const stageW = stage.clientWidth;
+      const stageH = stage.clientHeight;
+      if (stageW < 40) return;
+      const heroBox = root.getBoundingClientRect();
+      const stageLeft = stage.getBoundingClientRect().left - heroBox.left;
+      const svh = window.visualViewport?.height ?? window.innerHeight;
+      let ink = 0;
+      if (!narrow) {
+        copyCol.querySelectorAll<HTMLElement>(".swipe-title span, .swipe-lede, .swipe-cta a").forEach((node) => {
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          ink = Math.max(ink, range.getBoundingClientRect().right - heroBox.left);
+        });
+      }
       scenes.forEach((scene, index) => {
         const hero = SLIDES[index].hero;
-        let boxH = ((narrow ? hero.mh : hero.dh) / 100) * height;
-        let boxW = boxH * (hero.w / hero.h);
-        const maxW = width * (narrow ? 0.88 : 0.48);
-        if (boxW > maxW) {
-          boxW = maxW;
-          boxH = boxW / (hero.w / hero.h);
+        const aspect = hero.w / hero.h;
+        let boxH = narrow ? svh * 0.4 : heroH * 0.58;
+        let boxW = boxH * aspect;
+        const rightEdge = narrow ? stageLeft + stageW : heroBox.width - 28;
+        const leftEdge = narrow ? stageLeft : Math.max(stageLeft, ink + 28);
+        const cap = Math.max(160, rightEdge - leftEdge);
+        if (boxW > cap) {
+          boxW = cap;
+          boxH = boxW / aspect;
         }
-        const hx = (narrow ? hero.mx : hero.x) * width;
-        const hy = (narrow ? hero.my : hero.y) * height;
-        scene.deviceX = hx - boxW / 2;
-        scene.deviceY = hy - boxH / 2;
-        scene.device.style.left = `${scene.deviceX}px`;
-        scene.device.style.top = `${scene.deviceY}px`;
+        const left = narrow || boxW <= stageW
+          ? (stageW - boxW) / 2
+          : Math.max(leftEdge - stageLeft, rightEdge - stageLeft - boxW);
+        scene.device.style.left = `${left}px`;
         scene.device.style.width = `${boxW}px`;
+        scene.device.style.height = `${boxH}px`;
+        scene.device.style.bottom = "0px";
         scene.device.style.transform = "none";
-        scene.cards.forEach((card, cardIndex) => {
-          const spec = SLIDES[index].cards[cardIndex];
-          if (narrow && spec.desktop) return;
-          const ax = (narrow ? spec.mx : spec.x) * width;
-          const ay = (narrow ? spec.my : spec.y) * height;
-          const w = card.el.offsetWidth || 140;
-          const h = card.el.offsetHeight || 36;
-          card.baseX = ax - w / 2;
-          card.baseY = ay - h / 2;
-          card.el.style.left = "0px";
-          card.el.style.top = "0px";
-        });
+        scene.device.style.top = "auto";
+        scene.shadow.style.width = `${boxW * 0.7}px`;
+        scene.shadow.style.left = `${left + boxW / 2}px`;
+        scene.shadow.style.transform = "translateX(-50%)";
+        scene.shadow.style.bottom = "-6px";
+        scene.device.dataset.boxH = String(boxH);
+        const top = (narrow ? boxH : stageH) - boxH;
+        const [bl, tr] = scene.pills;
+        const img = scene.device.querySelector("img");
+        const corners = img ? alphaCorners(img) : null;
+        if (!narrow && bl && tr) {
+          const anchorL = left + (corners ? corners.blx : 0) * boxW;
+          const anchorB = top + (corners ? corners.bly : 1) * boxH;
+          const anchorR = left + (corners ? corners.trx : 1) * boxW;
+          const anchorT = top + (corners ? corners.try : 0) * boxH;
+          const blW = bl.offsetWidth || 148;
+          const minLeft = ink + 14 - stageLeft;
+          bl.style.left = `${Math.max(anchorL - (blW - 24), minLeft)}px`;
+          bl.style.top = `${anchorB - 24}px`;
+          bl.style.opacity = "1";
+          tr.style.left = `${anchorR - 16}px`;
+          tr.style.top = `${anchorT - 16}px`;
+          tr.style.opacity = "1";
+        }
       });
-      if (!busy) place(scenes[current], performance.now());
-    }
-
-    function tiltTransform(x: number, y: number, drift: number, scale: number) {
-      return `rotateX(${x.toFixed(3)}deg) rotateY(${y.toFixed(3)}deg) translate3d(0, ${drift.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-    }
-
-    function place(scene: PlacedScene, now: number) {
-      if (scene.tilt.getAnimations().length) return;
-      const quiet = reduced();
-      const idle = quiet ? 0 : clamp(1 - Math.hypot(tiltX, tiltY) / 3.5, 0, 1);
-      const breath = quiet ? 1 : 1 + Math.sin(now / 3200) * 0.012 * idle;
-      const drift = quiet ? 0 : Math.sin(now / 4800) * 6 * idle;
-      scene.tilt.style.transform = tiltTransform(quiet ? 0 : tiltX, quiet ? 0 : tiltY, drift, breath);
-      scene.tilt.style.filter = "none";
-      if (!quiet) {
-        scene.glare.style.transform = `translate3d(${(-tiltY * 10).toFixed(2)}px, ${(tiltX * 8).toFixed(2)}px, 0)`;
+      if (narrow) {
+        const activeH = Number(scenes[current].device.dataset.boxH) || svh * 0.4;
+        stage.style.height = `${activeH}px`;
       } else {
-        scene.glare.style.transform = "translate3d(0, 0, 0)";
+        stage.style.height = "";
       }
-      scene.cards.forEach((card) => {
-        if (card.el.getAnimations().length) return;
-        const float = quiet ? 0 : Math.sin((now / 1000 / card.bob) * Math.PI * 2 + card.phase) * (mobile() ? 4 : 7);
-        const shiftX = quiet ? 0 : tiltY * card.depth * 3.2;
-        const shiftY = quiet ? 0 : tiltX * card.depth * 2.1 + float;
-        card.el.style.transform = `translate3d(${(card.baseX + shiftX).toFixed(2)}px, ${(card.baseY + shiftY).toFixed(2)}px, 0)`;
-        card.el.style.opacity = "1";
+      if (!narrow) {
+        const floor = scenes[current].device.getBoundingClientRect().bottom - heroBox.top;
+        scenes.forEach((scene) => {
+          scene.word.style.top = "auto";
+          scene.word.style.bottom = `${heroBox.height - floor + 18}px`;
+        });
+      }
+    }
+
+    function place() {
+      const quiet = !allowTilt();
+      const x = quiet ? 0 : tiltX;
+      const y = quiet ? 0 : tiltY;
+      const scene = scenes[current];
+      if (!scene.tilt.getAnimations().length) {
+        scene.tilt.style.transform = `rotateX(${x.toFixed(3)}deg) rotateY(${y.toFixed(3)}deg)`;
+      }
+      const amount = quiet ? 0 : Math.min(1, Math.hypot(x, y) / MAX_TILT);
+      scene.glare.style.opacity = (amount * 0.12).toFixed(3);
+      scene.sheen.style.transform = `translate3d(${(-y * 10).toFixed(1)}px, ${(x * 8).toFixed(1)}px, 0)`;
+      const px = quiet ? 0 : clamp((y / MAX_TILT) * 10, -10, 10);
+      const py = quiet ? 0 : clamp((-x / MAX_TILT) * 10, -10, 10);
+      scene.pills.forEach((pill) => {
+        if (pill.getAnimations().length) return;
+        pill.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
       });
     }
 
-    function settleTilt(el: HTMLElement) {
+    function settle(el: HTMLElement) {
       el.getAnimations().forEach((animation) => animation.cancel());
-      el.style.filter = "none";
-      el.style.opacity = "1";
     }
 
     function go(next: number, dir?: number) {
       const count = scenes.length;
       next = (next + count) % count;
+      if (next < 0) next += count;
       if (busy || next === current) return;
-      const direction = dir ?? (next > current ? 1 : -1);
+      const direction = dir ?? (next > current || (current === count - 1 && next === 0) ? 1 : -1);
       indexRef.current = next;
-      const width = root.clientWidth;
+      remain = 6000;
+      tiltX = 0;
+      tiltY = 0;
+      targetX = 0;
+      targetY = 0;
       if (reduced()) {
         current = next;
         show(current);
         layout();
         return;
       }
-      const incomingCopy = root.querySelector<HTMLElement>(`[data-copy="${next}"]`);
-      incomingCopy?.classList.add("is-on");
-      incomingCopy?.removeAttribute("inert");
-      incomingCopy?.setAttribute("aria-hidden", "false");
       busy = true;
       const outgoing = scenes[current];
       const incoming = scenes[next];
-      const from = current;
       incoming.bg.classList.add("is-on");
       incoming.bg.style.opacity = "0";
       incoming.bg.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 720,
-        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+        duration: 700,
+        easing: EASE_TINT,
         fill: "forwards",
       });
       incoming.scene.classList.add("is-on");
-      paintTheme(next);
+      incoming.word.classList.add("is-on");
+      document.documentElement.dataset.swipe = SLIDES[next].id;
       publishSlide(next);
-      hideCopy(from);
-      const easeOut = "cubic-bezier(0.5, 0, 0.75, 0.2)";
-      const easeIn = "cubic-bezier(0.16, 1, 0.3, 1)";
-      const travel = Math.min(width * 0.08, 90);
-      outgoing.word.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease", fill: "forwards" });
-      incoming.word.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: 160, easing: "ease", fill: "forwards" });
+      outgoing.word.animate(
+        [
+          { opacity: 1, transform: "translateX(0px)" },
+          { opacity: 0, transform: `translateX(${-direction * 24}px)` },
+        ],
+        { duration: 400, easing: "ease-out", fill: "forwards" },
+      );
+      incoming.word.animate(
+        [
+          { opacity: 0, transform: `translateX(${direction * 24}px)` },
+          { opacity: 1, transform: "translateX(0px)" },
+        ],
+        { duration: 400, easing: EASE_IN, fill: "forwards" },
+      );
       outgoing.tilt.animate(
         [
-          { transform: outgoing.tilt.style.transform || "none", filter: "blur(0px)", opacity: 1 },
-          {
-            transform: `translate3d(${-direction * travel}px, 0, 0) scale(0.96) rotateY(${-direction * 4}deg)`,
-            filter: "blur(7px)",
-            opacity: 0,
-          },
+          { opacity: 1, transform: "rotateX(0deg) rotateY(0deg) scale(1)" },
+          { opacity: 0, transform: "rotateX(0deg) rotateY(0deg) scale(0.98)" },
         ],
-        { duration: 560, easing: easeOut, fill: "forwards" },
+        { duration: 300, easing: "ease-out", fill: "forwards" },
       );
-      incoming.tilt.style.opacity = "0";
       incoming.tilt.animate(
         [
-          {
-            transform: `translate3d(${direction * travel}px, 0, 0) scale(1.045) rotateY(${direction * 4}deg)`,
-            filter: "blur(6px)",
-            opacity: 0,
-          },
-          { transform: "translate3d(0, 0, 0) scale(1) rotateY(0deg)", filter: "blur(0px)", opacity: 1 },
+          { opacity: 0, transform: "rotateX(0deg) rotateY(0deg) scale(0.98)" },
+          { opacity: 1, transform: "rotateX(0deg) rotateY(0deg) scale(1)" },
         ],
-        { duration: 820, delay: 140, easing: easeIn, fill: "forwards" },
+        { duration: 500, easing: EASE_IN, fill: "forwards" },
       );
-      outgoing.cards.forEach((card) => {
-        card.el.animate(
+      outgoing.pills.forEach((pill) => {
+        pill.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-out", fill: "forwards" });
+      });
+      incoming.pills.forEach((pill) => {
+        pill.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: EASE_IN, fill: "forwards" });
+      });
+      const outCopy = root.querySelector<HTMLElement>(`[data-copy="${current}"]`);
+      const inCopy = root.querySelector<HTMLElement>(`[data-copy="${next}"]`);
+      inCopy?.classList.add("is-on");
+      inCopy?.removeAttribute("inert");
+      inCopy?.setAttribute("aria-hidden", "false");
+      outCopy?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-out", fill: "forwards" });
+      incoming.fades.forEach((fade) => {
+        fade.animate(
           [
-            { transform: card.el.style.transform || "none", opacity: 1 },
-            { transform: `translate3d(${card.baseX - direction * 36}px, ${card.baseY - 10}px, 0)`, opacity: 0 },
+            { opacity: 0, transform: "translateY(10px)" },
+            { opacity: 1, transform: "translateY(0px)" },
           ],
-          { duration: 420, easing: easeOut, fill: "forwards" },
+          { duration: 500, easing: EASE_IN, fill: "forwards" },
         );
       });
-      incoming.cards.forEach((card, cardIndex) => {
-        card.el.style.opacity = "0";
-        card.el.animate(
+      if (incoming.title) {
+        incoming.title.animate(
           [
-            { transform: `translate3d(${card.baseX + direction * 28}px, ${card.baseY + 16}px, 0)`, opacity: 0 },
-            { transform: `translate3d(${card.baseX}px, ${card.baseY}px, 0)`, opacity: 1 },
+            { opacity: 0, transform: "translateY(14px)" },
+            { opacity: 1, transform: "translateY(0px)" },
           ],
-          { duration: 700, delay: 180 + cardIndex * 110, easing: easeIn, fill: "forwards" },
+          { duration: 500, delay: 80, easing: EASE_IN, fill: "forwards" },
         );
-      });
-      later(() => showCopy(next), 180);
+      }
+      const from = current;
       later(() => {
-        outgoing.scene.classList.remove("is-on");
-        outgoing.bg.classList.remove("is-on");
+        settle(outgoing.tilt);
+        settle(incoming.tilt);
+        settle(outgoing.word);
+        settle(incoming.word);
+        outgoing.bg.getAnimations().forEach((animation) => animation.cancel());
         incoming.bg.getAnimations().forEach((animation) => animation.cancel());
         incoming.bg.style.opacity = "";
         outgoing.bg.style.opacity = "";
-        settleTilt(incoming.tilt);
-        settleTilt(outgoing.tilt);
-        incoming.word.getAnimations().forEach((animation) => animation.cancel());
-        outgoing.word.getAnimations().forEach((animation) => animation.cancel());
-        incoming.word.style.opacity = "";
         outgoing.word.style.opacity = "";
-        outgoing.tilt.style.opacity = "1";
-        incoming.cards.forEach((card) => {
-          card.el.getAnimations().forEach((animation) => animation.cancel());
-          card.el.style.opacity = "1";
+        outgoing.word.style.transform = "";
+        incoming.word.style.opacity = "";
+        incoming.word.style.transform = "";
+        outgoing.tilt.style.opacity = "";
+        outgoing.tilt.style.transform = "";
+        incoming.tilt.style.opacity = "";
+        incoming.tilt.style.transform = "";
+        outgoing.pills.forEach((pill) => {
+          settle(pill);
+          pill.style.opacity = "1";
         });
-        outgoing.cards.forEach((card) => {
-          card.el.getAnimations().forEach((animation) => animation.cancel());
-          card.el.style.opacity = "1";
+        incoming.pills.forEach((pill) => {
+          settle(pill);
+          pill.style.opacity = "1";
+        });
+        outCopy?.getAnimations().forEach((animation) => animation.cancel());
+        if (outCopy) outCopy.style.opacity = "";
+        incoming.fades.forEach((fade) => {
+          settle(fade);
+          fade.style.opacity = "";
+          fade.style.transform = "";
         });
         current = next;
         show(current);
+        if (from !== next) {
+          const gone = root.querySelector<HTMLElement>(`[data-copy="${from}"]`);
+          if (gone) gone.style.opacity = "";
+        }
         busy = false;
         layout();
-      }, 1080);
-    }
-
-    function copyLines(index: number) {
-      const copy = root.querySelector<HTMLElement>(`[data-copy="${index}"]`);
-      if (!copy) return { copy, lines: [], fades: [] };
-      return {
-        copy,
-        lines: [...copy.querySelectorAll<HTMLElement>(".swipe-line > span")],
-        fades: [...copy.querySelectorAll<HTMLElement>(".swipe-fade")],
-      };
-    }
-
-    function showCopy(index: number) {
-      const { lines, fades } = copyLines(index);
-      if (reduced()) {
-        lines.forEach((line) => {
-          line.style.transform = "none";
-        });
-        fades.forEach((fade) => {
-          fade.style.opacity = "1";
-          fade.style.transform = "none";
-        });
-        return;
-      }
-      lines.forEach((line, lineIndex) => {
-        line.getAnimations().forEach((animation) => animation.cancel());
-        line.animate([{ transform: "translateY(110%)" }, { transform: "translateY(0%)" }], {
-          duration: 760,
-          delay: 30 + lineIndex * 80,
-          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-          fill: "forwards",
-        });
-      });
-      fades.forEach((fade, fadeIndex) => {
-        fade.getAnimations().forEach((animation) => animation.cancel());
-        fade.animate(
-          [
-            { transform: "translateY(18px)", opacity: 0 },
-            { transform: "translateY(0px)", opacity: 1 },
-          ],
-          { duration: 640, delay: 200 + fadeIndex * 70, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
-        );
-      });
-    }
-
-    function hideCopy(index: number) {
-      const { lines, fades } = copyLines(index);
-      lines.forEach((line, lineIndex) => {
-        line.getAnimations().forEach((animation) => animation.cancel());
-        line.animate([{ transform: "translateY(0%)" }, { transform: "translateY(-110%)" }], {
-          duration: 420,
-          delay: lineIndex * 30,
-          easing: "cubic-bezier(0.5, 0, 0.75, 0.2)",
-          fill: "forwards",
-        });
-      });
-      fades.forEach((fade, fadeIndex) => {
-        fade.animate(
-          [
-            { transform: "translateY(0px)", opacity: 1 },
-            { transform: "translateY(-12px)", opacity: 0 },
-          ],
-          { duration: 320, delay: fadeIndex * 24, fill: "forwards" },
-        );
-      });
+        place();
+      }, 520);
     }
 
     function loop(now: number) {
       if (!running) return;
-      if (!reduced() && seen && !busy) {
-        if (now - lastInput > 700) {
-          targetX = 0;
-          targetY = 0;
+      const dt = Math.min(64, now - lastTick);
+      lastTick = now;
+      if (allowTilt() && !busy && seen) {
+        if (returning) {
+          const t = clamp((now - returnStart) / 400, 0, 1);
+          const eased = 1 - (1 - t) ** 3;
+          tiltX = returnFromX * (1 - eased);
+          tiltY = returnFromY * (1 - eased);
+          if (t >= 1) {
+            returning = false;
+            tiltX = 0;
+            tiltY = 0;
+          }
+          place();
+        } else if (pointing) {
+          tiltX += (targetX - tiltX) * 0.08;
+          tiltY += (targetY - tiltY) * 0.08;
+          place();
         }
-        velX = velX * 0.72 + (targetX - tiltX) * 0.085;
-        velY = velY * 0.72 + (targetY - tiltY) * 0.085;
-        tiltX = clamp(tiltX + velX, -MAX_TILT, MAX_TILT);
-        tiltY = clamp(tiltY + velY, -MAX_TILT, MAX_TILT);
-        place(scenes[current], now);
+      }
+      const paused = pausedHover || pausedFocus || pausedTouch || !seen || reduced() || busy || returning || pointing;
+      if (!paused) {
+        remain -= dt;
+        if (remain <= 0) {
+          remain = 6000;
+          go(current + 1, 1);
+        }
+      }
+      const bar = dots[current]?.querySelector("i");
+      if (bar) {
+        const progress = reduced() ? 1 : clamp((6000 - remain) / 6000, 0, 1);
+        bar.style.transform = `scaleX(${progress.toFixed(4)})`;
       }
       frame = window.requestAnimationFrame(loop);
-    }
-
-    function intro() {
-      if (reduced()) {
-        showCopy(0);
-        return;
-      }
-      const first = scenes[0];
-      const anim = first.tilt.animate(
-        [
-          { transform: "translate3d(0, 24px, 0) scale(0.985)", opacity: 0 },
-          { transform: "translate3d(0, 0, 0) scale(1)", opacity: 1 },
-        ],
-        { duration: 1000, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
-      );
-      anim.finished.then(() => settleTilt(first.tilt)).catch(() => {});
-      first.cards.forEach((card, cardIndex) => {
-        const cardAnim = card.el.animate(
-          [
-            { transform: `translate3d(${card.baseX}px, ${card.baseY + 14}px, 0)`, opacity: 0 },
-            { transform: `translate3d(${card.baseX}px, ${card.baseY}px, 0)`, opacity: 1 },
-          ],
-          { duration: 800, delay: 180 + cardIndex * 120, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
-        );
-        cardAnim.finished.then(() => {
-          card.el.getAnimations().forEach((animation) => animation.cancel());
-          card.el.style.opacity = "1";
-        }).catch(() => {});
-      });
-      showCopy(0);
     }
 
     goRef.current = go;
     const unbind = bindSwipeGo((index) => go(index));
     show(0);
     layout();
-    intro();
+    const onPhoto = () => {
+      if (running) layout();
+    };
+    const photos = [...root.querySelectorAll<HTMLImageElement>(".swipe-tilt img")];
+    photos.forEach((photo) => photo.addEventListener("load", onPhoto));
+    document.fonts?.ready.then(() => {
+      if (running) layout();
+    }).catch(() => {});
+    lastTick = performance.now();
     frame = window.requestAnimationFrame(loop);
 
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch" || reduced() || !seen) return;
+      if (!allowTilt() || !pointing || event.pointerType === "touch") return;
       const box = root.getBoundingClientRect();
       const nx = (event.clientX - box.left) / box.width - 0.5;
       const ny = (event.clientY - box.top) / box.height - 0.5;
-      targetY = clamp(nx * 14, -MAX_TILT, MAX_TILT);
-      targetX = clamp(-ny * 12, -MAX_TILT, MAX_TILT);
-      lastInput = performance.now();
+      targetY = clamp(nx * 2 * MAX_TILT, -MAX_TILT, MAX_TILT);
+      targetX = clamp(-ny * 2 * MAX_TILT, -MAX_TILT, MAX_TILT);
     };
-    const onOrient = (event: DeviceOrientationEvent) => {
-      if (!mobile() || reduced() || !seen) return;
-      if (event.beta == null && event.gamma == null) return;
-      if (beta0 == null && event.beta != null) beta0 = event.beta;
-      const gamma = event.gamma ?? 0;
-      const beta = (event.beta ?? beta0 ?? 0) - (beta0 ?? 0);
-      targetY = clamp(gamma / 18, -1, 1) * MAX_TILT;
-      targetX = clamp(beta / 22, -1, 1) * MAX_TILT;
-      lastInput = performance.now();
+    const onEnter = (event: PointerEvent) => {
+      if (!allowTilt() || event.pointerType === "touch") return;
+      pointing = true;
+      pausedHover = true;
+      returning = false;
+    };
+    const onLeave = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      pointing = false;
+      pausedHover = false;
+      returning = true;
+      returnStart = performance.now();
+      returnFromX = tiltX;
+      returnFromY = tiltY;
+      targetX = 0;
+      targetY = 0;
     };
     let start: { x: number; y: number; t: number } | null = null;
     const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "touch") pausedTouch = true;
       if ((event.target as HTMLElement | null)?.closest("a,button")) return;
       start = { x: event.clientX, y: event.clientY, t: performance.now() };
     };
     const onPointerUp = (event: PointerEvent) => {
+      if (event.pointerType === "touch") pausedTouch = false;
       if (!start) return;
       const dx = event.clientX - start.x;
       const dy = event.clientY - start.y;
@@ -543,6 +508,12 @@ function SwipeHero() {
       if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.2 && dt < 900) {
         go(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
       }
+    };
+    const onFocusIn = () => {
+      pausedFocus = true;
+    };
+    const onFocusOut = (event: FocusEvent) => {
+      if (!root.contains(event.relatedTarget as Node | null)) pausedFocus = false;
     };
     const onKey = (event: KeyboardEvent) => {
       const tag = (event.target as HTMLElement | null)?.tagName;
@@ -573,13 +544,17 @@ function SwipeHero() {
       { threshold: 0.15 },
     );
     visibility.observe(root);
+    root.addEventListener("pointerenter", onEnter);
+    root.addEventListener("pointerleave", onLeave);
     window.addEventListener("pointermove", onPointerMove);
-    window.addEventListener("deviceorientation", onOrient);
     root.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("pointercancel", () => {
       start = null;
+      pausedTouch = false;
     });
+    root.addEventListener("focusin", onFocusIn);
+    root.addEventListener("focusout", onFocusOut);
     window.addEventListener("keydown", onKey);
     root.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("resize", onResize);
@@ -591,16 +566,22 @@ function SwipeHero() {
       unbind();
       visibility.disconnect();
       document.documentElement.dataset.hero = "closed";
+      root.removeEventListener("pointerenter", onEnter);
+      root.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("deviceorientation", onOrient);
       root.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
+      root.removeEventListener("focusin", onFocusIn);
+      root.removeEventListener("focusout", onFocusOut);
       window.removeEventListener("keydown", onKey);
       root.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", onResize);
+      photos.forEach((photo) => photo.removeEventListener("load", onPhoto));
       publishSlide(0);
     };
   }, []);
+
+  const mac = SLIDES[0].hero;
 
   return (
     <section
@@ -613,8 +594,8 @@ function SwipeHero() {
         rel="preload"
         as="image"
         type="image/avif"
-        href="/images/swipe/hero-macbook-960.avif"
-        imageSrcSet={srcSet("hero-macbook", "avif")}
+        href={`/images/swipe/${mac.src}.avif`}
+        imageSrcSet={`/images/swipe/${mac.src}.avif ${mac.w}w, /images/swipe/${mac.src}-sm.avif ${mac.sw}w`}
         imageSizes={SIZES}
         fetchPriority="high"
       />
@@ -628,127 +609,146 @@ function SwipeHero() {
           />
         ))}
       </div>
-      <div className="swipe-stage">
-        {SLIDES.map((slide, index) => (
-          <div
-            key={slide.id}
-            className={index === 0 ? "swipe-scene is-on" : "swipe-scene"}
-            data-scene={index}
-            aria-hidden={index === 0 ? undefined : true}
-          >
-            <div className="swipe-word" data-word aria-hidden="true">
-              <div className="swipe-word-track">
-                {Array.from({ length: 8 }, (_, copy) => (
-                  <span key={copy}>{slide.word}</span>
-                ))}
-              </div>
-            </div>
-            <div className="swipe-device" data-device>
-              <div className="swipe-tilt" data-tilt>
-                <StudioShot name={slide.hero.src} eager={index === 0} />
-                <div className="swipe-glare" data-glare />
-              </div>
-            </div>
-            {slide.cards.map((item) => (
-              <p
-                key={`${slide.id}-${item.text}`}
-                className="swipe-card"
-                data-card
-                data-desktop={item.desktop ? "" : undefined}
+      {SLIDES.map((slide, index) => (
+        <div
+          key={slide.word}
+          className={index === 0 ? "swipe-word is-on" : "swipe-word"}
+          data-word={index}
+          aria-hidden="true"
+        >
+          {slide.word}
+        </div>
+      ))}
+      <div className="swipe-frame">
+        <div className="swipe-copycol">
+          <div className="swipe-copies" aria-live="polite">
+            {SLIDES.map((slide, index) => (
+              <article
+                key={slide.id}
+                className={index === 0 ? "swipe-copy is-on" : "swipe-copy"}
+                data-copy={index}
+                aria-hidden={index === 0 ? undefined : true}
               >
-                <CardIcon name={item.icon} />
-                <span>{item.text}</span>
-              </p>
+                <p className="swipe-kicker" data-fade={index}>
+                  {slide.kicker}
+                </p>
+                <p className="swipe-title" data-title={index}>
+                  <span>{slide.title[0]}</span>
+                  <span>{slide.title[1]}</span>
+                </p>
+                <FactPill fact={slide.facts[0]} className="swipe-pill swipe-mobile-pill" />
+                <p className="swipe-lede" data-fade={index}>
+                  {slide.lede}
+                </p>
+                <div className="swipe-cta" data-fade={index}>
+                  <Link to={slide.primary.href} className="mg-pill mg-pill-solid">
+                    {slide.primary.label}
+                  </Link>
+                  <a href={SITE.landlineHref} className="mg-pill swipe-call">
+                    <span className="swipe-call-or">or call </span>
+                    <span className="swipe-call-word">Call </span>
+                    {SITE.landlineDisplay}
+                  </a>
+                </div>
+              </article>
             ))}
           </div>
-        ))}
-      </div>
-      <div className="swipe-copies" aria-live="polite">
-        {SLIDES.map((slide, index) => (
-          <article
-            key={slide.id}
-            className={index === 0 ? "swipe-copy is-on" : "swipe-copy"}
-            data-copy={index}
-            style={{ ["--copy-ink" as string]: slide.ink, ["--copy-soft" as string]: slide.soft }}
-            aria-hidden={index === 0 ? undefined : true}
-          >
-            <div className="swipe-kicker swipe-fade">{slide.kicker}</div>
-            <p className="swipe-title">
-              <span className="swipe-line">
-                <span>{slide.title[0]}</span>
-              </span>
-              <span className="swipe-line">
-                <span>{slide.title[1]}</span>
-              </span>
-            </p>
-            <p className="swipe-lede swipe-fade">{slide.lede}</p>
-            {slide.chip ? (
-              <div className="swipe-chip swipe-fade">
-                <i />
-                {slide.chip}
-              </div>
-            ) : null}
-            <div className="swipe-cta swipe-fade">
-              <Link to={slide.primary.href} className="mg-pill mg-pill-solid">
-                {slide.primary.label}
-              </Link>
-              <a href={SITE.landlineHref} className="mg-pill mg-pill-ghost">
-                Call {SITE.landlineDisplay}
-              </a>
+          <div className="swipe-controls">
+            <button
+              type="button"
+              className="swipe-arrow"
+              aria-label="Previous slide"
+              onClick={() => goRef.current(indexRef.current - 1, -1)}
+            >
+              <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+            </button>
+            <div className="swipe-dots" role="tablist" aria-label="Choose a highlight">
+              {SLIDES.map((slide, index) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  className={index === 0 ? "swipe-dot is-on" : "swipe-dot"}
+                  data-dot
+                  role="tab"
+                  aria-selected={index === 0}
+                  aria-label={slide.nav}
+                  onClick={() => goRef.current(index)}
+                >
+                  <i />
+                </button>
+              ))}
             </div>
-          </article>
-        ))}
-      </div>
-      <div className="swipe-controls">
-        <button
-          type="button"
-          className="swipe-arrow"
-          aria-label="Previous slide"
-          onClick={() => goRef.current(indexRef.current - 1, -1)}
-        >
-          <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          className="swipe-arrow"
-          aria-label="Next slide"
-          onClick={() => goRef.current(indexRef.current + 1, 1)}
-        >
-          <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-      </div>
-      <div className="swipe-dots" role="tablist" aria-label="Choose a highlight">
-        {SLIDES.map((slide, index) => (
-          <button
-            key={slide.id}
-            type="button"
-            className={index === 0 ? "swipe-dot is-on" : "swipe-dot"}
-            data-dot
-            role="tab"
-            aria-selected={index === 0}
-            aria-label={slide.nav}
-            onClick={() => goRef.current(index)}
-          />
-        ))}
+            <button
+              type="button"
+              className="swipe-arrow"
+              aria-label="Next slide"
+              onClick={() => goRef.current(indexRef.current + 1, 1)}
+            >
+              <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <p className="swipe-count">
+              <span data-count>01</span>
+              {" / "}
+              {String(SLIDES.length).padStart(2, "0")}
+            </p>
+          </div>
+        </div>
+        <div className="swipe-stage">
+          {SLIDES.map((slide, index) => (
+            <div
+              key={slide.id}
+              className={index === 0 ? "swipe-scene is-on" : "swipe-scene"}
+              data-scene={index}
+              aria-hidden={index === 0 ? undefined : true}
+            >
+              <div className="swipe-shadow" data-shadow />
+              <div className="swipe-device" data-device>
+                <div className="swipe-tilt" data-tilt>
+                  <Shot name={slide.hero.src} w={slide.hero.w} h={slide.hero.h} sw={slide.hero.sw} eager={index === 0} />
+                  <div
+                    className="swipe-glare"
+                    data-glare
+                    style={{ ["--cut" as string]: `url(/images/swipe/${slide.hero.src}.webp)` }}
+                  >
+                    <i data-sheen />
+                  </div>
+                </div>
+              </div>
+              <FactPill fact={slide.facts[0]} slot="bl" />
+              <FactPill fact={slide.facts[1]} slot="tr" />
+            </div>
+          ))}
+        </div>
       </div>
       <footer className="swipe-foot">
-        <div>
-          <span className="swipe-foot-tag">{SITE.name}</span>
-          <span>
+        <p>
+          <span className="swipe-foot-address">
             {SITE.street}, {SITE.locality} {SITE.postcode}
           </span>
-          <a href={SITE.landlineHref}>{SITE.landlineDisplay}</a>
-        </div>
-        <div>
+          <span className="swipe-foot-address-short">
+            {SITE.street}, {SITE.locality}
+          </span>
+          <span aria-hidden="true"> · </span>
+          <span>
+            {HERO_HOURS.split(", Sat ")[0]}
+            <span className="swipe-foot-hours-sat">
+              , Sat {HERO_HOURS.split(", Sat ")[1]?.replace(", Sun Closed", "")}
+            </span>
+            <span className="swipe-foot-sun">, Sun Closed</span>
+          </span>
+          <span aria-hidden="true"> · </span>
           <a href={SITE.whatsappHref} target="_blank" rel="noopener">
             WhatsApp {SITE.whatsappDisplay}
           </a>
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </div>
+          <span className="swipe-foot-mail">
+            <span aria-hidden="true"> · </span>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </span>
+        </p>
       </footer>
       <p className="swipe-sr">
         Swipe sideways, or use the arrow buttons and the left and right arrow keys, to move between MacBook, iPhone, Samsung, console, upgrade and refurbished highlights.
