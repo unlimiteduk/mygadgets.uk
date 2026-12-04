@@ -50,7 +50,22 @@
   position: absolute;
   left: 0;
   top: 0;
+  z-index: 2;
   will-change: transform;
+}
+
+.swipe-part {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 11vw;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.swipe-part.is-behind {
+  z-index: 3;
 }
 
 /* Sensible first paint before the layout script measures the stage. */
@@ -61,11 +76,21 @@
   transform: translate(-50%, -50%);
 }
 
-.swipe-device img {
+.swipe-device img,
+.swipe-part img {
   display: block;
   width: 100%;
   height: auto;
   pointer-events: none;
+}
+
+.swipe-part img {
+  filter: drop-shadow(0 16px 14px rgba(36, 36, 33, 0.16));
+}
+
+.swipe-part.is-behind img {
+  filter: blur(0.7px) drop-shadow(0 10px 14px rgba(36, 36, 33, 0.14));
+  opacity: 0.94;
 }
 
 .swipe-copies {
@@ -342,6 +367,9 @@
   .swipe-chip {
     margin-top: 10px;
     font-size: 12.5px;
+  }
+  .swipe-part[data-desktop] {
+    display: none;
   }
   .swipe-controls {
     display: none;

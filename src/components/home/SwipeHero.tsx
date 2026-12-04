@@ -1,7 +1,7 @@
 import { memo, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router";
 import { SITE } from "@/data/site";
-import { SLIDES } from "./swipe-data";
+import { SLIDES, type SwipePart } from "./swipe-data";
 import { bindSwipeGo, publishSlide } from "./swipe-bus";
 import "./swipe-hero.css";
 
@@ -13,10 +13,18 @@ interface Origin {
   y: number;
 }
 
+interface PlacedPart {
+  el: HTMLElement;
+  spec: SwipePart;
+  baseX: number;
+  baseY: number;
+}
+
 interface PlacedScene {
   scene: HTMLElement;
   bg: HTMLElement;
   device: HTMLElement;
+  parts: PlacedPart[];
   deviceX: number;
   deviceY: number;
 }
@@ -27,6 +35,50 @@ function transform(x: number, y: number, rot = 0, scale = 1) {
 
 function srcSet(name: string, type: "avif" | "webp") {
   return WIDTHS.map((width) => `/images/swipe/${name}-${width}.${type} ${width}w`).join(", ");
+}
+
+const PART_SIZES = "(max-width: 860px) 18vw, 11vw";
+
+function partSet(name: string, type: "avif" | "webp") {
+  return [240, 480].map((width) => `/images/swipe/${name}-${width}.${type} ${width}w`).join(", ");
+}
+
+function hydrateParts(scene: ParentNode) {
+  scene.querySelectorAll<HTMLSourceElement>("source[data-srcset]").forEach((source) => {
+    if (!source.srcset && source.dataset.srcset) source.srcset = source.dataset.srcset;
+  });
+  scene.querySelectorAll<HTMLImageElement>("img[data-src]").forEach((img) => {
+    if (!img.getAttribute("src") && img.dataset.src) {
+      img.src = img.dataset.src;
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+    }
+  });
+}
+
+function PartShot({ name, width, height, eager }: { name: string; width: number; height: number; eager?: boolean }) {
+  const avif = partSet(name, "avif");
+  const webp = partSet(name, "webp");
+  return (
+    <picture>
+      {eager ? (
+        <source type="image/avif" srcSet={avif} sizes={PART_SIZES} />
+      ) : (
+        <source type="image/avif" data-srcset={avif} sizes={PART_SIZES} />
+      )}
+      <img
+        src={eager ? `/images/swipe/${name}-240.webp` : undefined}
+        srcSet={eager ? webp : undefined}
+        data-src={eager ? undefined : `/images/swipe/${name}-240.webp`}
+        data-srcset={eager ? undefined : webp}
+        sizes={PART_SIZES}
+        alt=""
+        width={width}
+        height={height}
+        decoding="async"
+        loading={eager ? "eager" : "lazy"}
+      />
+    </picture>
+  );
 }
 
 function StudioShot({ name, eager }: { name: string; eager?: boolean }) {
@@ -58,13 +110,20 @@ function SwipeHero() {
     if (!rootEl) return;
     const root: HTMLElement = rootEl;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const scenes: PlacedScene[] = SLIDES.map((_, index) => {
+    const scenes: PlacedScene[] = SLIDES.map((slide, index) => {
       const scene = root.querySelector<HTMLElement>(`[data-scene="${index}"]`)!;
       const bg = root.querySelector<HTMLElement>(`[data-bg="${index}"]`)!;
+      const partEls = [...scene.querySelectorAll<HTMLElement>("[data-part]")];
       return {
         scene,
         bg,
         device: scene.querySelector<HTMLElement>("[data-device]")!,
+        parts: partEls.map((el, partIndex) => ({
+          el,
+          spec: slide.parts[partIndex],
+          baseX: 0,
+          baseY: 0,
+        })),
         deviceX: 0,
         deviceY: 0,
       };
@@ -139,15 +198,39 @@ function SwipeHero() {
         scene.device.style.left = "0px";
         scene.device.style.top = "0px";
         scene.device.style.width = `${boxW}px`;
+        scene.parts.forEach((part) => {
+          if (narrow && part.spec.desktop) return;
+          const partW = ((part.spec.w * width) / 100) * (narrow ? 1.05 : 1);
+          const px = (narrow ? part.spec.mx : part.spec.x) * width;
+          const py = (narrow ? part.spec.my : part.spec.y) * height;
+          part.el.style.left = "0px";
+          part.el.style.top = "0px";
+          part.el.style.width = `${partW}px`;
+          part.baseX = px - partW / 2;
+          part.baseY = py - partW * (part.spec.height / part.spec.width) / 2;
+        });
       });
-      if (!busy) place(scenes[current]);
+      if (!busy) place(scenes[current], performance.now());
     }
 
-    function place(scene: PlacedScene) {
-      const bob = reduced() ? 0 : Math.sin(performance.now() / 3400) * 5;
+    function partPose(part: PlacedPart, now: number) {
+      const narrow = mobile();
+      const depth = part.spec.depth * (narrow ? 0.4 : 1);
+      if (reduced()) return transform(part.baseX, part.baseY, part.spec.rot);
+      const bob = Math.sin((now / 1000 / part.spec.bob) * Math.PI * 2 + part.spec.phase) * (narrow ? 7 : 11);
+      const spin = Math.sin((now / 1000 / (part.spec.bob * 1.37)) * Math.PI * 2 + part.spec.phase) * part.spec.spin;
+      return transform(part.baseX + mx * -42 * depth, part.baseY + bob, part.spec.rot + spin);
+    }
+
+    function place(scene: PlacedScene, now: number) {
+      const bob = reduced() ? 0 : Math.sin(now / 3400) * 5;
       if (!scene.device.getAnimations().length) {
         scene.device.style.transform = transform(scene.deviceX + mx * -14, scene.deviceY + bob);
       }
+      scene.parts.forEach((part) => {
+        if (part.el.getAnimations().length) return;
+        part.el.style.transform = partPose(part, now);
+      });
     }
 
     function commit(el: HTMLElement, value: string) {
@@ -164,6 +247,7 @@ function SwipeHero() {
       indexRef.current = next;
       const width = root.clientWidth;
       const height = root.clientHeight;
+      hydrateParts(scenes[next].scene);
       if (reduced()) {
         current = next;
         show(current);
@@ -212,6 +296,41 @@ function SwipeHero() {
         ],
         { duration: 900, delay: 280, easing: easeIn, fill: "forwards" },
       );
+      const driftOf = (part: PlacedPart, distance: number) => {
+        const partW = part.el.offsetWidth || 80;
+        const partH = partW * (part.spec.height / part.spec.width);
+        const cx = part.baseX + partW / 2 - width * 0.5;
+        const cy = part.baseY + partH / 2 - height * 0.4;
+        const len = Math.hypot(cx, cy) || 1;
+        return { x: (cx / len) * distance, y: (cy / len) * distance * 0.55 };
+      };
+      outgoing.parts.forEach((part) => {
+        const drift = driftOf(part, 70 + part.spec.depth * 46);
+        part.el.animate(
+          [
+            { transform: partPose(part, performance.now()), opacity: 1 },
+            {
+              transform: transform(part.baseX + drift.x, part.baseY + drift.y, part.spec.rot - direction * 8),
+              opacity: 0,
+            },
+          ],
+          { duration: 640, easing: easeOut, fill: "forwards" },
+        );
+      });
+      incoming.parts.forEach((part, partIndex) => {
+        const drift = driftOf(part, 54 + part.spec.depth * 28);
+        part.el.style.opacity = "0";
+        part.el.animate(
+          [
+            {
+              transform: transform(part.baseX + drift.x, part.baseY + drift.y, part.spec.rot + direction * 7, 0.96),
+              opacity: 0,
+            },
+            { transform: transform(part.baseX, part.baseY, part.spec.rot), opacity: 1 },
+          ],
+          { duration: 860, delay: 200 + partIndex * 100, easing: easeIn, fill: "forwards" },
+        );
+      });
       later(() => showCopy(next), 260);
       later(() => {
         outgoing.scene.classList.remove("is-on");
@@ -221,11 +340,17 @@ function SwipeHero() {
         incoming.bg.style.clipPath = "none";
         incoming.bg.getAnimations().forEach((animation) => animation.cancel());
         commit(incoming.device, transform(incoming.deviceX, incoming.deviceY));
+        incoming.parts.forEach((part) => commit(part.el, transform(part.baseX, part.baseY, part.spec.rot)));
         outgoing.device.style.opacity = "1";
+        outgoing.parts.forEach((part) => {
+          part.el.style.opacity = "1";
+          part.el.style.transform = transform(part.baseX, part.baseY, part.spec.rot);
+        });
         current = next;
         show(current);
         busy = false;
-      }, 1280);
+        hydrateParts(scenes[(next + 1) % scenes.length].scene);
+      }, 1360);
     }
 
     function copyLines(index: number) {
@@ -291,10 +416,10 @@ function SwipeHero() {
       });
     }
 
-    function loop() {
+    function loop(now: number) {
       if (!running) return;
       mx += (tx - mx) * 0.06;
-      if (!busy && !reduced() && seen) place(scenes[current]);
+      if (!busy && !reduced() && seen) place(scenes[current], now);
       frame = window.requestAnimationFrame(loop);
     }
 
@@ -312,19 +437,35 @@ function SwipeHero() {
         { duration: 1000, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
       );
       deviceAnim.finished.then(() => commit(first.device, transform(first.deviceX, first.deviceY))).catch(() => {});
+      first.parts.forEach((part, partIndex) => {
+        const partAnim = part.el.animate(
+          [
+            { transform: transform(part.baseX, part.baseY + 22, part.spec.rot + 8, 0.94), opacity: 0 },
+            { transform: transform(part.baseX, part.baseY, part.spec.rot), opacity: 1 },
+          ],
+          { duration: 1000, delay: 120 + partIndex * 110, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
+        );
+        partAnim.finished.then(() => commit(part.el, transform(part.baseX, part.baseY, part.spec.rot))).catch(() => {});
+      });
       showCopy(0);
     }
 
     goRef.current = go;
     const unbind = bindSwipeGo((index) => go(index));
+    hydrateParts(scenes[0].scene);
     show(0);
     layout();
     intro();
+    later(() => hydrateParts(scenes[1].scene), 500);
     frame = window.requestAnimationFrame(loop);
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === "touch" || reduced()) return;
       tx = event.clientX / window.innerWidth - 0.5;
+    };
+    const onOrient = (event: DeviceOrientationEvent) => {
+      if (!mobile() || reduced() || event.gamma == null) return;
+      tx = Math.max(-0.5, Math.min(0.5, event.gamma / 45));
     };
     let start: { x: number; y: number; t: number } | null = null;
     const onPointerDown = (event: PointerEvent) => {
@@ -370,6 +511,7 @@ function SwipeHero() {
     }, { threshold: 0.15 });
     visibility.observe(root);
     window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("deviceorientation", onOrient);
     root.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("pointercancel", () => {
@@ -387,6 +529,7 @@ function SwipeHero() {
       visibility.disconnect();
       document.documentElement.dataset.hero = "closed";
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("deviceorientation", onOrient);
       root.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("keydown", onKey);
@@ -433,6 +576,16 @@ function SwipeHero() {
             <div className="swipe-device" data-device>
               <StudioShot name={slide.hero.src} eager={index === 0} />
             </div>
+            {slide.parts.map((item) => (
+              <div
+                key={`${slide.id}-${item.src}-${item.rot}`}
+                className={item.behind ? "swipe-part is-behind" : "swipe-part"}
+                data-part
+                data-desktop={item.desktop ? "" : undefined}
+              >
+                <PartShot name={item.src} width={item.width} height={item.height} eager={index === 0} />
+              </div>
+            ))}
           </div>
         ))}
       </div>
