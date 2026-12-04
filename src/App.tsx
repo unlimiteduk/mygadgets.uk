@@ -16,6 +16,7 @@ const SellDevice = lazy(() => import("./pages/SellDevice"));
 const Book = lazy(() => import("./pages/Book"));
 const AreaPage = lazy(() => import("./pages/AreaPage"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Credits = lazy(() => import("./pages/Credits"));
 const Warranty = lazy(() => import("./pages/Warranty"));
 const About = lazy(() => import("./pages/About"));
 const Reviews = lazy(() => import("./pages/Reviews"));
@@ -61,6 +62,7 @@ export default function App() {
           <Route path="/about/" element={<About />} />
           <Route path="/reviews/" element={<Reviews />} />
           <Route path="/contact/" element={<Contact />} />
+          <Route path="/credits/" element={<Credits />} />
           <Route path="/book/" element={<Book />} />
           <Route path="/track/" element={<Track />} />
           <Route path="/blog/" element={<BlogIndex />} />

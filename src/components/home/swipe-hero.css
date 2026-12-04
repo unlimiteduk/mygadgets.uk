@@ -246,7 +246,28 @@
 .swipe-scene {
   position: absolute;
   inset: 0;
+  z-index: 2;
   visibility: hidden;
+  pointer-events: none;
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.swipe-hero.is-live .hero-canvas {
+  opacity: 1;
+}
+
+.swipe-hero.is-live .swipe-device,
+.swipe-hero.is-live .swipe-shadow,
+.swipe-hero.is-live .swipe-glare {
+  opacity: 0;
 }
 
 .swipe-scene.is-on {
@@ -414,7 +435,8 @@
   .swipe-stage {
     order: -1;
     width: 100%;
-    height: 40svh;
+    /* Match the first slide's fitted height so the copy does not jump when script measures the photo. */
+    height: min(40svh, calc((100vw - 40px) / 1.523));
     margin-top: calc(78px + 16px);
   }
 

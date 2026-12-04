@@ -16,6 +16,7 @@ import {
 import DeviceDirectory from "@/components/DeviceDirectory";
 import RepairFinder from "@/components/RepairFinder";
 import SwipeHero from "@/components/home/SwipeHero";
+import SmoothScroll from "@/components/SmoothScroll";
 import Seo from "@/components/Seo";
 import { faqSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
@@ -85,31 +86,38 @@ export default function Home() {
         ]}
       />
       <div className="lg-home">
+        <SmoothScroll />
         <SwipeHero />
         <section className="container-12 home-continue" aria-labelledby="home-title">
-          <h1 id="home-title">
-            Your tech, repaired.
-            <br />
-            Here in Whitton.
-          </h1>
-          <div className="stage-assurances">
-            <span>
-              <CircleCheck />
-              Free diagnosis
-            </span>
-            <span>
-              <CircleCheck />
-              Walk-ins welcome
-            </span>
-            <Link to="/warranty/">
-              <CircleCheck />
-              3-month repair warranty
-            </Link>
+          <div className="home-continue-grid">
+            <div className="home-continue-copy">
+              <h1 id="home-title">
+                Your tech, repaired.
+                <br />
+                Here in Whitton.
+              </h1>
+              <div className="stage-assurances">
+                <span>
+                  <CircleCheck />
+                  Free diagnosis
+                </span>
+                <span>
+                  <CircleCheck />
+                  Walk-ins welcome
+                </span>
+                <Link to="/warranty/">
+                  <CircleCheck />
+                  3-month repair warranty
+                </Link>
+              </div>
+            </div>
+            <div className="home-continue-find">
+              <RepairFinder />
+              <a className="stage-browse" href="#repairs">
+                Browse all devices <ChevronDown size={15} />
+              </a>
+            </div>
           </div>
-          <RepairFinder />
-          <a className="stage-browse" href="#repairs">
-            Browse all devices <ChevronDown size={15} />
-          </a>
           <nav className="stage-families" aria-label="Popular repair categories">
             <Link to="/repairs/macbook/">
               <Laptop /> MacBook

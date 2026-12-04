@@ -15,6 +15,7 @@ const STATIC_ROUTES = [
   "/about/",
   "/reviews/",
   "/contact/",
+  "/credits/",
   "/book/",
   "/track/",
   "/blog/",

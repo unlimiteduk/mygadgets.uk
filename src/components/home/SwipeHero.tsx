@@ -1,4 +1,5 @@
-import { memo, useLayoutEffect, useRef } from "react";
+import { memo, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react";
+import type { HeroCanvasProps } from "./hero3d/HeroCanvas";
 import { Link } from "react-router";
 import { ClipboardCheck, Shield, Star } from "lucide-react";
 import { SITE } from "@/data/site";
@@ -69,6 +70,40 @@ function SwipeHero() {
   const rootRef = useRef<HTMLElement>(null);
   const indexRef = useRef(0);
   const goRef = useRef<(n: number, dir?: number) => void>(() => {});
+  const engineRef = useRef<"photo" | "3d">("photo");
+  const pointerRef = useRef({ x: 0, y: 0, on: false });
+  const scrollRef = useRef(0);
+  const [Stage, setStage] = useState<ComponentType<HeroCanvasProps> | null>(null);
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cores = navigator.hardwareConcurrency ?? 8;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    let webgl = false;
+    try {
+      const canvas = document.createElement("canvas");
+      webgl = Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
+    } catch {
+      webgl = false;
+    }
+    if (reduced || cores <= 4 || saveData || !webgl) return;
+    let cancel = false;
+    const start = () => {
+      import("./hero3d/HeroCanvas")
+        .then((mod) => {
+          if (!cancel) setStage(() => mod.default);
+        })
+        .catch(() => {});
+    };
+    const idle = window.requestIdleCallback?.(start, { timeout: 1600 });
+    const timer = idle === undefined ? window.setTimeout(start, 450) : 0;
+    return () => {
+      cancel = true;
+      if (typeof idle === "number") window.cancelIdleCallback?.(idle);
+      if (timer) window.clearTimeout(timer);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const rootEl = rootRef.current;
@@ -116,7 +151,7 @@ function SwipeHero() {
     let pausedHover = false;
     let pausedFocus = false;
     let pausedTouch = false;
-    let remain = 6000;
+    let remain = 6500;
     let lastTick = performance.now();
 
     const reduced = () => motion.matches;
@@ -222,7 +257,7 @@ function SwipeHero() {
         const [bl, tr] = scene.pills;
         const img = scene.device.querySelector("img");
         const corners = img ? alphaCorners(img) : null;
-        if (!narrow && bl && tr) {
+        if (!narrow && bl && tr && !root.classList.contains("is-live")) {
           const anchorL = left + (corners ? corners.blx : 0) * boxW;
           const anchorB = top + (corners ? corners.bly : 1) * boxH;
           const anchorR = left + (corners ? corners.trx : 1) * boxW;
@@ -283,7 +318,7 @@ function SwipeHero() {
       if (busy || next === current) return;
       const direction = dir ?? (next > current || (current === count - 1 && next === 0) ? 1 : -1);
       indexRef.current = next;
-      remain = 6000;
+      remain = 6500;
       tiltX = 0;
       tiltY = 0;
       targetX = 0;
@@ -408,12 +443,12 @@ function SwipeHero() {
         busy = false;
         layout();
         place();
-      }, 520);
+      }, engineRef.current === "3d" ? 1460 : 520);
     }
 
     function loop(now: number) {
       if (!running) return;
-      const dt = Math.min(64, now - lastTick);
+      const dt = Math.min(500, now - lastTick);
       lastTick = now;
       if (allowTilt() && !busy && seen) {
         if (returning) {
@@ -437,13 +472,13 @@ function SwipeHero() {
       if (!paused) {
         remain -= dt;
         if (remain <= 0) {
-          remain = 6000;
+          remain = 6500;
           go(current + 1, 1);
         }
       }
       const bar = dots[current]?.querySelector("i");
       if (bar) {
-        const progress = reduced() ? 1 : clamp((6000 - remain) / 6000, 0, 1);
+        const progress = reduced() ? 1 : clamp((6500 - remain) / 6500, 0, 1);
         bar.style.transform = `scaleX(${progress.toFixed(4)})`;
       }
       frame = window.requestAnimationFrame(loop);
@@ -471,14 +506,23 @@ function SwipeHero() {
       const ny = (event.clientY - box.top) / box.height - 0.5;
       targetY = clamp(nx * 2 * MAX_TILT, -MAX_TILT, MAX_TILT);
       targetX = clamp(-ny * 2 * MAX_TILT, -MAX_TILT, MAX_TILT);
+      if (pointerRef.current.on) {
+        pointerRef.current.x = nx;
+        pointerRef.current.y = ny;
+      }
     };
     const onEnter = (event: PointerEvent) => {
-      if (!allowTilt() || event.pointerType === "touch") return;
+      if (!allowTilt() || event.pointerType === "touch") {
+        pointerRef.current.on = false;
+        return;
+      }
       pointing = true;
+      pointerRef.current.on = true;
       pausedHover = true;
       returning = false;
     };
     const onLeave = (event: PointerEvent) => {
+      pointerRef.current.on = false;
       if (event.pointerType === "touch") return;
       pointing = false;
       pausedHover = false;
@@ -533,6 +577,10 @@ function SwipeHero() {
       go(current + (event.deltaX > 0 ? 1 : -1), event.deltaX > 0 ? 1 : -1);
     };
     const onResize = () => layout();
+    const onScroll = () => {
+      const box = root.getBoundingClientRect();
+      scrollRef.current = clamp(-box.top / Math.max(box.height, 1), 0, 1);
+    };
     const visibility = new IntersectionObserver(
       ([entry]) => {
         seen = entry.isIntersecting;
@@ -555,6 +603,7 @@ function SwipeHero() {
     window.addEventListener("keydown", onKey);
     root.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       running = false;
@@ -573,6 +622,7 @@ function SwipeHero() {
       window.removeEventListener("keydown", onKey);
       root.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onScroll);
       photos.forEach((photo) => photo.removeEventListener("load", onPhoto));
       publishSlide(0);
     };
@@ -583,7 +633,7 @@ function SwipeHero() {
   return (
     <section
       ref={rootRef}
-      className="swipe-hero"
+      className={live ? "swipe-hero is-live" : "swipe-hero"}
       aria-roledescription="carousel"
       aria-label="Repairs and refurbished tech at My Gadgets Whitton"
     >
@@ -719,6 +769,21 @@ function SwipeHero() {
               <FactPill fact={slide.facts[1]} slot="tr" />
             </div>
           ))}
+          {Stage ? (
+            <Stage
+              pointerRef={pointerRef}
+              scrollRef={scrollRef}
+              onReady={() => {
+                engineRef.current = "3d";
+                setLive(true);
+              }}
+              onFail={() => {
+                engineRef.current = "photo";
+                setLive(false);
+                setStage(null);
+              }}
+            />
+          ) : null}
         </div>
       </div>
       <footer className="swipe-foot">
