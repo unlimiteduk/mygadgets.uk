@@ -1,5 +1,11 @@
 {
   "trailingSlash": true,
+  "crons": [
+    {
+      "path": "/api/google-rating",
+      "schedule": "0 6 * * *"
+    }
+  ],
   "redirects": [
     {
       "source": "/:path*",

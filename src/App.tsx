@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router";
 import Home from "./pages/Home";
 import PageErrorBoundary from "./components/PageErrorBoundary";
+import { GoogleRatingProvider } from "./components/GoogleRating";
 const RepairsHub = lazy(() => import("./pages/RepairsHub"));
 const DeviceHub = lazy(() => import("./pages/DeviceHub"));
 const ServicePage = lazy(() => import("./pages/ServicePage"));
@@ -16,6 +17,7 @@ const SellDevice = lazy(() => import("./pages/SellDevice"));
 const Book = lazy(() => import("./pages/Book"));
 const AreaPage = lazy(() => import("./pages/AreaPage"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Credits = lazy(() => import("./pages/Credits"));
 const Warranty = lazy(() => import("./pages/Warranty"));
 const About = lazy(() => import("./pages/About"));
 const Reviews = lazy(() => import("./pages/Reviews"));
@@ -27,6 +29,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 export default function App() {
   return (
+    <GoogleRatingProvider>
     <PageErrorBoundary>
       <Suspense
         fallback={
@@ -61,6 +64,7 @@ export default function App() {
           <Route path="/about/" element={<About />} />
           <Route path="/reviews/" element={<Reviews />} />
           <Route path="/contact/" element={<Contact />} />
+          <Route path="/credits/" element={<Credits />} />
           <Route path="/book/" element={<Book />} />
           <Route path="/track/" element={<Track />} />
           <Route path="/blog/" element={<BlogIndex />} />
@@ -69,5 +73,6 @@ export default function App() {
         </Routes>
       </Suspense>
     </PageErrorBoundary>
+    </GoogleRatingProvider>
   );
 }

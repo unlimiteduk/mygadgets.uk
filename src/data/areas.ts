@@ -25,7 +25,7 @@ function areaFaqs(place: string) {
     },
     {
       q: `What warranty do you give on a repair from ${place}?`,
-      a: "A written 3-month warranty on repairs, and 6 months on refurbished MacBooks. Diagnosis is free, and you approve a written quote before we start. If we cannot fix it, you pay nothing.",
+      a: "A written 3-month warranty on repairs and on refurbished MacBooks. Diagnosis is free, and you approve a written quote before we start. If we cannot fix it, you pay nothing.",
     },
   ];
 }
@@ -67,7 +67,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Do you sell refurbished MacBooks?",
-        a: "Yes, tested and graded, with a 6-month warranty. You can reserve a machine and inspect it in the shop before you pay.",
+        a: "Yes, tested and graded, with a 3-month warranty. You can reserve a machine and inspect it in the shop before you pay.",
       },
       {
         q: "What if I only need the files off a dead laptop?",
@@ -119,7 +119,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "What warranty do you give?",
-        a: "A written 3-month warranty on repairs, and 6 months on refurbished MacBooks.",
+        a: "A written 3-month warranty on repairs and on refurbished MacBooks.",
       },
     ],
   },

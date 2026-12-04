@@ -56,7 +56,7 @@ export default function BlogPost() {
   const pageUrl = canonical(path);
   const image = post.coverImage
     ? `${SITE.domain}${post.coverImage}`
-    : `${SITE.domain}/images/storefront.webp`;
+    : `${SITE.domain}${SITE.brandImage}`;
   const more = [...BLOG_POSTS]
     .filter((p) => p.slug !== post.slug)
     .sort((a, b) => b.date.localeCompare(a.date))

@@ -57,8 +57,8 @@ export default function Seo({
     "@graph": graph,
   });
   const canonicalHref = canonical(path);
-  const socialImage = image ?? `${SITE.domain}/images/storefront.webp`;
-  const socialAlt = imageAlt ?? "My Gadgets Whitton on Whitton High Street";
+  const socialImage = image ?? `${SITE.domain}${SITE.brandImage}`;
+  const socialAlt = imageAlt ?? SITE.name;
 
   registerPrerenderHead({
     title,

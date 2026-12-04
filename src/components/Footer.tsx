@@ -75,6 +75,7 @@ export default function Footer() {
             <Link to="/business/">For businesses</Link>
             <Link to="/track/">Track a repair</Link>
             <Link to="/contact/">Contact</Link>
+            <Link to="/credits/">Credits</Link>
           </span>
         </div>
       </div>

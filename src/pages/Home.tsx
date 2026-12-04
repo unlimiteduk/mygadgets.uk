@@ -15,11 +15,14 @@ import {
 } from "lucide-react";
 import DeviceDirectory from "@/components/DeviceDirectory";
 import RepairFinder from "@/components/RepairFinder";
+import SwipeHero from "@/components/home/SwipeHero";
+import SmoothScroll from "@/components/SmoothScroll";
 import Seo from "@/components/Seo";
 import { faqSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import { SITE, AREAS_COVERED, canonical } from "@/data/site";
-import { GOOGLE_RATING, GOOGLE_REVIEWS } from "@/data/reviews";
+import { GOOGLE_REVIEWS } from "@/data/reviews";
+import { useGoogleRating } from "@/components/useGoogleRating";
 import { servicesByDevice } from "@/data/services";
 
 const DEVICES = [
@@ -69,6 +72,7 @@ function Stars() {
   );
 }
 export default function Home() {
+  const rating = useGoogleRating();
   const [selected, setSelected] = useState(0);
   const device = DEVICES[selected];
   const rows = servicesByDevice(device.slug).slice(0, 4);
@@ -84,49 +88,39 @@ export default function Home() {
         ]}
       />
       <div className="lg-home">
-        <section className="device-stage" aria-labelledby="home-title">
-          <picture className="device-still" aria-hidden="true">
-            <source
-              media="(max-width: 690px)"
-              srcSet="/images/workshop-portrait.webp"
-            />
-            <img
-              src="/images/workshop-flatlay.webp"
-              fetchPriority="high"
-              alt=""
-              width="1536"
-              height="1024"
-            />
-          </picture>
-          <div className="stage-center">
-            <h1 id="home-title">
-              Your tech, repaired.
-              <br />
-              Here in Whitton.
-            </h1>
-            <div className="stage-assurances">
-              <span>
-                <CircleCheck />
-                Free diagnosis
-              </span>
-              <span>
-                <CircleCheck />
-                Walk-ins welcome
-              </span>
-              <Link to="/warranty/">
-                <CircleCheck />
-                3-month repair warranty
-              </Link>
+        <SmoothScroll />
+        <SwipeHero />
+        <section className="container-12 home-continue" aria-labelledby="home-title">
+          <div className="home-continue-grid">
+            <div className="home-continue-copy">
+              <h1 id="home-title">
+                Your tech, repaired.
+                <br />
+                Here in Whitton.
+              </h1>
+              <div className="stage-assurances">
+                <span>
+                  <CircleCheck />
+                  Free diagnosis
+                </span>
+                <span>
+                  <CircleCheck />
+                  Walk-ins welcome
+                </span>
+                <Link to="/warranty/">
+                  <CircleCheck />
+                  3-month repair warranty
+                </Link>
+              </div>
             </div>
-            <RepairFinder />
-            <a className="stage-browse" href="#repairs">
-              Browse all devices <ChevronDown size={15} />
-            </a>
+            <div className="home-continue-find">
+              <RepairFinder />
+              <a className="stage-browse" href="#repairs">
+                Browse all devices <ChevronDown size={15} />
+              </a>
+            </div>
           </div>
-          <nav
-            className="stage-families"
-            aria-label="Popular repair categories"
-          >
+          <nav className="stage-families" aria-label="Popular repair categories">
             <Link to="/repairs/macbook/">
               <Laptop /> MacBook
             </Link>
@@ -239,14 +233,14 @@ export default function Home() {
             <div className="lg-section-heading">
               <div>
                 <h2>
-                  Rated {GOOGLE_RATING.average.toFixed(1)} out of 5 by our
+                  Rated {rating.average.toFixed(1)} out of 5 by our
                   customers
                 </h2>
               </div>
               <Link to="/reviews/" className="lg-rating-link">
                 <Stars />
                 <span>
-                  <strong>{GOOGLE_RATING.count} reviews</strong> on Google{" "}
+                  <strong>{rating.count} reviews</strong> on Google{" "}
                   <ArrowUpRight size={15} />
                 </span>
               </Link>
@@ -270,7 +264,7 @@ export default function Home() {
               )}
             </div>
             <p className="lg-price-note">
-              Google rating checked {GOOGLE_RATING.checkedOn}. Read the latest
+              Google rating checked {rating.checkedOn}. Read the latest
               reviews on Google.
             </p>
           </div>

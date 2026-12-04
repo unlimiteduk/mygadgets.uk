@@ -1,10 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { fetchGoogleRating } from "../src/lib/google-places.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
 const ssrEntry = path.join(root, "dist-ssr", "entry-server.js");
+
+const rating = await fetchGoogleRating();
+globalThis.__MG_RATING__ = rating;
+console.log(
+  `Google rating: ${rating.average} from ${rating.count} reviews (${rating.source})`,
+);
 
 const { render, allIndexableRoutes, allPrerenderRoutes, SITE } = await import(
   pathToFileURL(ssrEntry).href
@@ -30,12 +37,12 @@ function headHtml(head) {
     `<meta property="og:title" content="${esc(head.title)}" />`,
     `<meta property="og:description" content="${esc(head.description)}" />`,
     `<meta property="og:url" content="${esc(head.canonical)}" />`,
-    `<meta property="og:image" content="${esc(head.image || `${SITE.domain}/images/storefront.webp`)}" />`,
-    `<meta property="og:image:alt" content="${esc(head.imageAlt || "My Gadgets Whitton on Whitton High Street")}" />`,
+    `<meta property="og:image" content="${esc(head.image || `${SITE.domain}${SITE.brandImage}`)}" />`,
+    `<meta property="og:image:alt" content="${esc(head.imageAlt || SITE.name)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(head.title)}" />`,
     `<meta name="twitter:description" content="${esc(head.description)}" />`,
-    `<meta name="twitter:image" content="${esc(head.image || `${SITE.domain}/images/storefront.webp`)}" />`,
+    `<meta name="twitter:image" content="${esc(head.image || `${SITE.domain}${SITE.brandImage}`)}" />`,
   ];
   if (head.publishedTime) {
     tags.push(
@@ -54,6 +61,20 @@ let template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 template = template
   .replace(/<title\b[^>]*>[\s\S]*?<\/title>\s*/gi, "")
   .replace(/<meta\b[^>]*name=["']description["'][^>]*>\s*/gi, "");
+
+const ratingJson = JSON.stringify({
+  average: rating.average,
+  count: rating.count,
+  checkedOn: rating.checkedOn,
+  source: rating.source,
+}).replace(/</g, "\\u003c");
+if (!template.includes('id="mg-rating"')) {
+  throw new Error("Built index.html is missing the mg-rating snapshot");
+}
+template = template.replace(
+  /<script id="mg-rating" type="application\/json">[\s\S]*?<\/script>/,
+  `<script id="mg-rating" type="application/json">${ratingJson}</script>`,
+);
 
 if (!template.includes('<div id="root"></div>')) {
   throw new Error('Built index.html is missing <div id="root"></div>');

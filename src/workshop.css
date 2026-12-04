@@ -566,14 +566,64 @@ h1.display-l {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.lg-home .home-continue.container-12 {
+  position: relative;
+  max-width: 1280px;
+  padding: 64px 72px 40px;
+}
+.home-continue-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: end;
+}
+.home-continue-copy {
+  grid-column: 1 / 7;
+}
+.home-continue-find {
+  grid-column: 7 / 13;
+}
+.home-continue h1 {
+  margin: 0;
+  color: #242421;
+  font-size: clamp(40px, 4vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+.home-continue .stage-assurances {
+  justify-content: flex-start;
+  margin: 18px 0 0;
+}
+.home-continue .repair-finder {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.home-continue .stage-browse {
+  margin-top: 14px;
+}
 .stage-families {
-  position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: static;
   display: flex;
-  gap: 26px;
+  flex-wrap: wrap;
+  gap: 22px 28px;
   align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 32px 0 0;
+}
+@media (max-width: 860px) {
+  .lg-home .home-continue.container-12 {
+    padding: 32px 20px 24px;
+  }
+  .home-continue-copy,
+  .home-continue-find {
+    grid-column: 1 / -1;
+  }
+  .home-continue-find {
+    margin-top: 22px;
+  }
 }
 .stage-families a {
   display: inline-flex;
@@ -583,6 +633,13 @@ h1.display-l {
   font-size: 1rem;
   font-weight: 720;
   color: #262823;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto;
 }
 .stage-families svg {
   width: 21px;
@@ -761,9 +818,29 @@ h1.display-l {
   .stage-center .repair-finder input {
     padding-block: 15px;
   }
+  .lg-home .home-continue.container-12 {
+    padding: 32px 20px 24px;
+  }
+  .home-continue-copy,
+  .home-continue-find {
+    grid-column: 1 / -1;
+  }
+  .home-continue-find {
+    margin-top: 22px;
+  }
+  .home-continue .stage-assurances,
   .stage-families {
-    bottom: 104px;
+    justify-content: center;
+  }
+  .stage-families {
+    position: static;
+    bottom: auto;
+    left: auto;
+    transform: none;
     gap: 12px;
+    width: max-content;
+    max-width: 100%;
+    margin: 16px auto 0;
     padding: 8px 12px;
     border-radius: 20px;
     background: #ffffffeb;
