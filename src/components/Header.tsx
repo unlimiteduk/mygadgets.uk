@@ -18,7 +18,7 @@ const NAV = [
 export function Brand() {
   return (
     <span className="lg-brand">
-      <span>My Gadgets</span>{" "}
+      <span className="lg-brand-name">My Gadgets</span>{" "}
       <span className="lg-brand-locality">{SITE.locality}</span>
     </span>
   );

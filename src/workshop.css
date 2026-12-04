@@ -46,6 +46,15 @@
   line-height: 1.08;
   letter-spacing: -0.04em;
 }
+.lg-brand-name::after {
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-inline-start: 0.09em;
+  border-radius: 50%;
+  background: #e32636;
+  content: "";
+}
 .lg-brand-locality {
   color: #376148;
   font-size: 0.78em;
