@@ -7,7 +7,7 @@ export function GoogleRatingProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/google-rating", { signal: controller.signal })
+    fetch("/api/google-rating/", { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : null))
       .then((payload: unknown) => {
         const next = acceptGoogleRating(payload);
