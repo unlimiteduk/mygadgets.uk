@@ -25,12 +25,12 @@
 .swipe-bg {
   background: var(--c);
   z-index: 0;
-  clip-path: circle(0px at 50% 50%);
+  opacity: 0;
 }
 
 .swipe-bg.is-on {
   z-index: 1;
-  clip-path: none;
+  opacity: 1;
 }
 
 .swipe-stage {
@@ -46,26 +46,73 @@
   visibility: visible;
 }
 
+.swipe-word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9%;
+  height: 38%;
+  z-index: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 0%, #000 62%, transparent 100%);
+}
+
+.swipe-word-track {
+  display: flex;
+  width: max-content;
+  animation: swipe-marquee 46s linear infinite;
+  will-change: transform;
+}
+
+.swipe-scene:not(.is-on) .swipe-word-track {
+  animation-play-state: paused;
+}
+
+.swipe-word span {
+  padding-right: 0.42em;
+  font-weight: 760;
+  letter-spacing: -0.065em;
+  line-height: 0.82;
+  font-size: clamp(108px, 16vw, 248px);
+  color: rgba(36, 36, 33, 0.055);
+  -webkit-text-stroke: 1.25px rgba(36, 36, 33, 0.13);
+}
+
+@keyframes swipe-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 .swipe-device {
   position: absolute;
   left: 0;
   top: 0;
   z-index: 2;
+  perspective: 1200px;
+}
+
+.swipe-tilt {
+  transform-origin: center center;
+  transform-style: preserve-3d;
   will-change: transform;
 }
 
-.swipe-part {
+.swipe-glare {
   position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 3;
-  width: 11vw;
-  will-change: transform;
+  inset: 0;
   pointer-events: none;
-}
-
-.swipe-part.is-behind {
-  z-index: 3;
+  background: linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.72) 49%, transparent 64%);
+  mix-blend-mode: soft-light;
+  opacity: 0.72;
+  mask-image: radial-gradient(ellipse 58% 50% at 50% 46%, #000 30%, transparent 74%);
+  will-change: transform;
 }
 
 /* Sensible first paint before the layout script measures the stage. */
@@ -76,21 +123,46 @@
   transform: translate(-50%, -50%);
 }
 
-.swipe-device img,
-.swipe-part img {
+.swipe-device img {
   display: block;
   width: 100%;
   height: auto;
   pointer-events: none;
 }
 
-.swipe-part img {
-  filter: drop-shadow(0 16px 14px rgba(36, 36, 33, 0.16));
+.swipe-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  max-width: 280px;
+  padding: 7px 12px 7px 8px;
+  border-radius: 999px;
+  background: rgba(246, 241, 231, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 12px 28px rgba(36, 36, 33, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  color: #242421;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  white-space: nowrap;
+  will-change: transform;
 }
 
-.swipe-part.is-behind img {
-  filter: blur(0.7px) drop-shadow(0 10px 14px rgba(36, 36, 33, 0.14));
-  opacity: 0.94;
+.swipe-card svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: #376148;
 }
 
 .swipe-copies {
@@ -368,8 +440,21 @@
     margin-top: 10px;
     font-size: 12.5px;
   }
-  .swipe-part[data-desktop] {
+  .swipe-card[data-desktop] {
     display: none;
+  }
+  .swipe-card {
+    font-size: 11.5px;
+    max-width: 46vw;
+    padding: 4px 9px 4px 6px;
+  }
+  .swipe-word {
+    top: 7%;
+    height: 28%;
+  }
+  .swipe-word span {
+    font-size: 28vw;
+    -webkit-text-stroke-width: 1px;
   }
   .swipe-controls {
     display: none;
@@ -408,5 +493,8 @@
   }
   .swipe-dot {
     transition: none;
+  }
+  .swipe-word-track {
+    transform: none;
   }
 }

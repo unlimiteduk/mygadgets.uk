@@ -1,21 +1,20 @@
 import { memo, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router";
 import { SITE } from "@/data/site";
-import { SLIDES, type SwipePart } from "./swipe-data";
+import { SLIDES, type SwipeIcon } from "./swipe-data";
 import { bindSwipeGo, publishSlide } from "./swipe-bus";
 import "./swipe-hero.css";
 
 const WIDTHS = [640, 960, 1254] as const;
 const SIZES = "(max-width: 860px) 88vw, 52vw";
+const MAX_TILT = 6;
 
-interface Origin {
-  x: number;
-  y: number;
-}
-
-interface PlacedPart {
+interface PlacedCard {
   el: HTMLElement;
-  spec: SwipePart;
+  depth: number;
+  bob: number;
+  phase: number;
+  desktop: boolean;
   baseX: number;
   baseY: number;
 }
@@ -24,60 +23,86 @@ interface PlacedScene {
   scene: HTMLElement;
   bg: HTMLElement;
   device: HTMLElement;
-  parts: PlacedPart[];
+  tilt: HTMLElement;
+  glare: HTMLElement;
+  word: HTMLElement;
+  cards: PlacedCard[];
   deviceX: number;
   deviceY: number;
-}
-
-function transform(x: number, y: number, rot = 0, scale = 1) {
-  return `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg) scale(${scale})`;
 }
 
 function srcSet(name: string, type: "avif" | "webp") {
   return WIDTHS.map((width) => `/images/swipe/${name}-${width}.${type} ${width}w`).join(", ");
 }
 
-const PART_SIZES = "(max-width: 860px) 18vw, 11vw";
-
-function partSet(name: string, type: "avif" | "webp") {
-  return [240, 480].map((width) => `/images/swipe/${name}-${width}.${type} ${width}w`).join(", ");
+function clamp(value: number, min: number, max: number) {
+  return Math.max(min, Math.min(max, value));
 }
 
-function hydrateParts(scene: ParentNode) {
-  scene.querySelectorAll<HTMLSourceElement>("source[data-srcset]").forEach((source) => {
-    if (!source.srcset && source.dataset.srcset) source.srcset = source.dataset.srcset;
-  });
-  scene.querySelectorAll<HTMLImageElement>("img[data-src]").forEach((img) => {
-    if (!img.getAttribute("src") && img.dataset.src) {
-      img.src = img.dataset.src;
-      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
-    }
-  });
-}
-
-function PartShot({ name, width, height, eager }: { name: string; width: number; height: number; eager?: boolean }) {
-  const avif = partSet(name, "avif");
-  const webp = partSet(name, "webp");
+function CardIcon({ name }: { name: SwipeIcon }) {
+  const props = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.7,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
+  };
+  if (name === "shield") {
+    return (
+      <svg {...props}>
+        <circle cx="12" cy="12" r="8" />
+        <path d="m8.6 12.2 2.2 2.2 4.6-5" />
+      </svg>
+    );
+  }
+  if (name === "pin") {
+    return (
+      <svg {...props}>
+        <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" />
+        <circle cx="12" cy="11" r="2" />
+      </svg>
+    );
+  }
+  if (name === "star") {
+    return (
+      <svg {...props}>
+        <path d="m12 3.6 2.1 4.6 5 .6-3.7 3.4.9 5-4.3-2.4-4.3 2.4.9-5L4.9 8.8l5-.6L12 3.6z" />
+      </svg>
+    );
+  }
+  if (name === "laptop") {
+    return (
+      <svg {...props}>
+        <rect x="4" y="5" width="16" height="10" rx="1.4" />
+        <path d="M3 18.5h18" />
+      </svg>
+    );
+  }
+  if (name === "clock") {
+    return (
+      <svg {...props}>
+        <circle cx="12" cy="12" r="8" />
+        <path d="M12 8v4.5l2.5 1.5" />
+      </svg>
+    );
+  }
+  if (name === "post") {
+    return (
+      <svg {...props}>
+        <path d="M4 8h16v10H4z" />
+        <path d="m4 8 8 6 8-6" />
+      </svg>
+    );
+  }
   return (
-    <picture>
-      {eager ? (
-        <source type="image/avif" srcSet={avif} sizes={PART_SIZES} />
-      ) : (
-        <source type="image/avif" data-srcset={avif} sizes={PART_SIZES} />
-      )}
-      <img
-        src={eager ? `/images/swipe/${name}-240.webp` : undefined}
-        srcSet={eager ? webp : undefined}
-        data-src={eager ? undefined : `/images/swipe/${name}-240.webp`}
-        data-srcset={eager ? undefined : webp}
-        sizes={PART_SIZES}
-        alt=""
-        width={width}
-        height={height}
-        decoding="async"
-        loading={eager ? "eager" : "lazy"}
-      />
-    </picture>
+    <svg {...props}>
+      <path d="M7 3.5h7l3.5 3.5V20.5H7z" />
+      <path d="M14 3.5V7h3.5" />
+      <path d="M9.5 12.5h5" />
+      <path d="M9.5 15.5h3.2" />
+    </svg>
   );
 }
 
@@ -103,7 +128,7 @@ function StudioShot({ name, eager }: { name: string; eager?: boolean }) {
 function SwipeHero() {
   const rootRef = useRef<HTMLElement>(null);
   const indexRef = useRef(0);
-  const goRef = useRef<(n: number, dir?: number, origin?: Origin) => void>(() => {});
+  const goRef = useRef<(n: number, dir?: number) => void>(() => {});
 
   useLayoutEffect(() => {
     const rootEl = rootRef.current;
@@ -113,14 +138,20 @@ function SwipeHero() {
     const scenes: PlacedScene[] = SLIDES.map((slide, index) => {
       const scene = root.querySelector<HTMLElement>(`[data-scene="${index}"]`)!;
       const bg = root.querySelector<HTMLElement>(`[data-bg="${index}"]`)!;
-      const partEls = [...scene.querySelectorAll<HTMLElement>("[data-part]")];
+      const cardEls = [...scene.querySelectorAll<HTMLElement>("[data-card]")];
       return {
         scene,
         bg,
         device: scene.querySelector<HTMLElement>("[data-device]")!,
-        parts: partEls.map((el, partIndex) => ({
+        tilt: scene.querySelector<HTMLElement>("[data-tilt]")!,
+        glare: scene.querySelector<HTMLElement>("[data-glare]")!,
+        word: scene.querySelector<HTMLElement>("[data-word]")!,
+        cards: cardEls.map((el, cardIndex) => ({
           el,
-          spec: slide.parts[partIndex],
+          depth: slide.cards[cardIndex].depth,
+          bob: slide.cards[cardIndex].bob,
+          phase: slide.cards[cardIndex].phase,
+          desktop: Boolean(slide.cards[cardIndex].desktop),
           baseX: 0,
           baseY: 0,
         })),
@@ -137,9 +168,15 @@ function SwipeHero() {
     };
     let frame = 0;
     let running = true;
-    let mx = 0;
-    let tx = 0;
     let seen = false;
+    let tiltX = 0;
+    let tiltY = 0;
+    let velX = 0;
+    let velY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let lastInput = 0;
+    let beta0: number | null = null;
 
     const reduced = () => motion.matches;
     const mobile = () => root.clientWidth <= 860;
@@ -159,8 +196,7 @@ function SwipeHero() {
         scene.bg.classList.toggle("is-on", on);
         scene.scene.toggleAttribute("inert", !on);
         scene.scene.setAttribute("aria-hidden", on ? "false" : "true");
-        if (!on) scene.bg.style.clipPath = "circle(0px at 50% 50%)";
-        else scene.bg.style.clipPath = "none";
+        scene.bg.style.opacity = "";
       });
       root.querySelectorAll<HTMLElement>("[data-copy]").forEach((copy) => {
         const on = Number(copy.dataset.copy) === index;
@@ -195,59 +231,66 @@ function SwipeHero() {
         const hy = (narrow ? hero.my : hero.y) * height;
         scene.deviceX = hx - boxW / 2;
         scene.deviceY = hy - boxH / 2;
-        scene.device.style.left = "0px";
-        scene.device.style.top = "0px";
+        scene.device.style.left = `${scene.deviceX}px`;
+        scene.device.style.top = `${scene.deviceY}px`;
         scene.device.style.width = `${boxW}px`;
-        scene.parts.forEach((part) => {
-          if (narrow && part.spec.desktop) return;
-          const partW = ((part.spec.w * width) / 100) * (narrow ? 1.05 : 1);
-          const px = (narrow ? part.spec.mx : part.spec.x) * width;
-          const py = (narrow ? part.spec.my : part.spec.y) * height;
-          part.el.style.left = "0px";
-          part.el.style.top = "0px";
-          part.el.style.width = `${partW}px`;
-          part.baseX = px - partW / 2;
-          part.baseY = py - partW * (part.spec.height / part.spec.width) / 2;
+        scene.device.style.transform = "none";
+        scene.cards.forEach((card, cardIndex) => {
+          const spec = SLIDES[index].cards[cardIndex];
+          if (narrow && spec.desktop) return;
+          const ax = (narrow ? spec.mx : spec.x) * width;
+          const ay = (narrow ? spec.my : spec.y) * height;
+          const w = card.el.offsetWidth || 140;
+          const h = card.el.offsetHeight || 36;
+          card.baseX = ax - w / 2;
+          card.baseY = ay - h / 2;
+          card.el.style.left = "0px";
+          card.el.style.top = "0px";
         });
       });
       if (!busy) place(scenes[current], performance.now());
     }
 
-    function partPose(part: PlacedPart, now: number) {
-      const narrow = mobile();
-      const depth = part.spec.depth * (narrow ? 0.4 : 1);
-      if (reduced()) return transform(part.baseX, part.baseY, part.spec.rot);
-      const bob = Math.sin((now / 1000 / part.spec.bob) * Math.PI * 2 + part.spec.phase) * (narrow ? 7 : 11);
-      const spin = Math.sin((now / 1000 / (part.spec.bob * 1.37)) * Math.PI * 2 + part.spec.phase) * part.spec.spin;
-      return transform(part.baseX + mx * -42 * depth, part.baseY + bob, part.spec.rot + spin);
+    function tiltTransform(x: number, y: number, drift: number, scale: number) {
+      return `rotateX(${x.toFixed(3)}deg) rotateY(${y.toFixed(3)}deg) translate3d(0, ${drift.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
     }
 
     function place(scene: PlacedScene, now: number) {
-      const bob = reduced() ? 0 : Math.sin(now / 3400) * 5;
-      if (!scene.device.getAnimations().length) {
-        scene.device.style.transform = transform(scene.deviceX + mx * -14, scene.deviceY + bob);
+      if (scene.tilt.getAnimations().length) return;
+      const quiet = reduced();
+      const idle = quiet ? 0 : clamp(1 - Math.hypot(tiltX, tiltY) / 3.5, 0, 1);
+      const breath = quiet ? 1 : 1 + Math.sin(now / 3200) * 0.012 * idle;
+      const drift = quiet ? 0 : Math.sin(now / 4800) * 6 * idle;
+      scene.tilt.style.transform = tiltTransform(quiet ? 0 : tiltX, quiet ? 0 : tiltY, drift, breath);
+      scene.tilt.style.filter = "none";
+      if (!quiet) {
+        scene.glare.style.transform = `translate3d(${(-tiltY * 10).toFixed(2)}px, ${(tiltX * 8).toFixed(2)}px, 0)`;
+      } else {
+        scene.glare.style.transform = "translate3d(0, 0, 0)";
       }
-      scene.parts.forEach((part) => {
-        if (part.el.getAnimations().length) return;
-        part.el.style.transform = partPose(part, now);
+      scene.cards.forEach((card) => {
+        if (card.el.getAnimations().length) return;
+        const float = quiet ? 0 : Math.sin((now / 1000 / card.bob) * Math.PI * 2 + card.phase) * (mobile() ? 4 : 7);
+        const shiftX = quiet ? 0 : tiltY * card.depth * 3.2;
+        const shiftY = quiet ? 0 : tiltX * card.depth * 2.1 + float;
+        card.el.style.transform = `translate3d(${(card.baseX + shiftX).toFixed(2)}px, ${(card.baseY + shiftY).toFixed(2)}px, 0)`;
+        card.el.style.opacity = "1";
       });
     }
 
-    function commit(el: HTMLElement, value: string) {
+    function settleTilt(el: HTMLElement) {
       el.getAnimations().forEach((animation) => animation.cancel());
-      el.style.transform = value;
+      el.style.filter = "none";
       el.style.opacity = "1";
     }
 
-    function go(next: number, dir?: number, origin?: Origin) {
+    function go(next: number, dir?: number) {
       const count = scenes.length;
       next = (next + count) % count;
       if (busy || next === current) return;
       const direction = dir ?? (next > current ? 1 : -1);
       indexRef.current = next;
       const width = root.clientWidth;
-      const height = root.clientHeight;
-      hydrateParts(scenes[next].scene);
       if (reduced()) {
         current = next;
         show(current);
@@ -262,95 +305,91 @@ function SwipeHero() {
       const outgoing = scenes[current];
       const incoming = scenes[next];
       const from = current;
-      const ox = origin?.x ?? (direction > 0 ? width * 0.92 : width * 0.08);
-      const oy = origin?.y ?? height * 0.55;
       incoming.bg.classList.add("is-on");
-      incoming.bg.style.zIndex = "2";
-      outgoing.bg.style.zIndex = "1";
+      incoming.bg.style.opacity = "0";
+      incoming.bg.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 720,
+        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+        fill: "forwards",
+      });
       incoming.scene.classList.add("is-on");
-      const radius = Math.hypot(width, height) * 1.15;
-      incoming.bg.animate(
-        [
-          { clipPath: `circle(0px at ${ox}px ${oy}px)` },
-          { clipPath: `circle(${radius}px at ${ox}px ${oy}px)` },
-        ],
-        { duration: 980, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" },
-      );
       paintTheme(next);
       publishSlide(next);
       hideCopy(from);
       const easeOut = "cubic-bezier(0.5, 0, 0.75, 0.2)";
       const easeIn = "cubic-bezier(0.16, 1, 0.3, 1)";
-      outgoing.device.animate(
+      const travel = Math.min(width * 0.08, 90);
+      outgoing.word.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease", fill: "forwards" });
+      incoming.word.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: 160, easing: "ease", fill: "forwards" });
+      outgoing.tilt.animate(
         [
-          { transform: transform(outgoing.deviceX, outgoing.deviceY), opacity: 1 },
-          { transform: transform(outgoing.deviceX - direction * width * 0.28, outgoing.deviceY), opacity: 0 },
+          { transform: outgoing.tilt.style.transform || "none", filter: "blur(0px)", opacity: 1 },
+          {
+            transform: `translate3d(${-direction * travel}px, 0, 0) scale(0.96) rotateY(${-direction * 4}deg)`,
+            filter: "blur(7px)",
+            opacity: 0,
+          },
         ],
-        { duration: 640, easing: easeOut, fill: "forwards" },
+        { duration: 560, easing: easeOut, fill: "forwards" },
       );
-      incoming.device.style.opacity = "0";
-      incoming.device.animate(
+      incoming.tilt.style.opacity = "0";
+      incoming.tilt.animate(
         [
-          { transform: transform(incoming.deviceX + direction * width * 0.22, incoming.deviceY, 0, 0.98), opacity: 0 },
-          { transform: transform(incoming.deviceX, incoming.deviceY), opacity: 1 },
+          {
+            transform: `translate3d(${direction * travel}px, 0, 0) scale(1.045) rotateY(${direction * 4}deg)`,
+            filter: "blur(6px)",
+            opacity: 0,
+          },
+          { transform: "translate3d(0, 0, 0) scale(1) rotateY(0deg)", filter: "blur(0px)", opacity: 1 },
         ],
-        { duration: 900, delay: 280, easing: easeIn, fill: "forwards" },
+        { duration: 820, delay: 140, easing: easeIn, fill: "forwards" },
       );
-      const driftOf = (part: PlacedPart, distance: number) => {
-        const partW = part.el.offsetWidth || 80;
-        const partH = partW * (part.spec.height / part.spec.width);
-        const cx = part.baseX + partW / 2 - width * 0.5;
-        const cy = part.baseY + partH / 2 - height * 0.4;
-        const len = Math.hypot(cx, cy) || 1;
-        return { x: (cx / len) * distance, y: (cy / len) * distance * 0.55 };
-      };
-      outgoing.parts.forEach((part) => {
-        const drift = driftOf(part, 70 + part.spec.depth * 46);
-        part.el.animate(
+      outgoing.cards.forEach((card) => {
+        card.el.animate(
           [
-            { transform: partPose(part, performance.now()), opacity: 1 },
-            {
-              transform: transform(part.baseX + drift.x, part.baseY + drift.y, part.spec.rot - direction * 8),
-              opacity: 0,
-            },
+            { transform: card.el.style.transform || "none", opacity: 1 },
+            { transform: `translate3d(${card.baseX - direction * 36}px, ${card.baseY - 10}px, 0)`, opacity: 0 },
           ],
-          { duration: 640, easing: easeOut, fill: "forwards" },
+          { duration: 420, easing: easeOut, fill: "forwards" },
         );
       });
-      incoming.parts.forEach((part, partIndex) => {
-        const drift = driftOf(part, 54 + part.spec.depth * 28);
-        part.el.style.opacity = "0";
-        part.el.animate(
+      incoming.cards.forEach((card, cardIndex) => {
+        card.el.style.opacity = "0";
+        card.el.animate(
           [
-            {
-              transform: transform(part.baseX + drift.x, part.baseY + drift.y, part.spec.rot + direction * 7, 0.96),
-              opacity: 0,
-            },
-            { transform: transform(part.baseX, part.baseY, part.spec.rot), opacity: 1 },
+            { transform: `translate3d(${card.baseX + direction * 28}px, ${card.baseY + 16}px, 0)`, opacity: 0 },
+            { transform: `translate3d(${card.baseX}px, ${card.baseY}px, 0)`, opacity: 1 },
           ],
-          { duration: 860, delay: 200 + partIndex * 100, easing: easeIn, fill: "forwards" },
+          { duration: 700, delay: 180 + cardIndex * 110, easing: easeIn, fill: "forwards" },
         );
       });
-      later(() => showCopy(next), 260);
+      later(() => showCopy(next), 180);
       later(() => {
         outgoing.scene.classList.remove("is-on");
         outgoing.bg.classList.remove("is-on");
-        outgoing.bg.style.zIndex = "0";
-        incoming.bg.style.zIndex = "1";
-        incoming.bg.style.clipPath = "none";
         incoming.bg.getAnimations().forEach((animation) => animation.cancel());
-        commit(incoming.device, transform(incoming.deviceX, incoming.deviceY));
-        incoming.parts.forEach((part) => commit(part.el, transform(part.baseX, part.baseY, part.spec.rot)));
-        outgoing.device.style.opacity = "1";
-        outgoing.parts.forEach((part) => {
-          part.el.style.opacity = "1";
-          part.el.style.transform = transform(part.baseX, part.baseY, part.spec.rot);
+        incoming.bg.style.opacity = "";
+        outgoing.bg.style.opacity = "";
+        settleTilt(incoming.tilt);
+        settleTilt(outgoing.tilt);
+        incoming.word.getAnimations().forEach((animation) => animation.cancel());
+        outgoing.word.getAnimations().forEach((animation) => animation.cancel());
+        incoming.word.style.opacity = "";
+        outgoing.word.style.opacity = "";
+        outgoing.tilt.style.opacity = "1";
+        incoming.cards.forEach((card) => {
+          card.el.getAnimations().forEach((animation) => animation.cancel());
+          card.el.style.opacity = "1";
+        });
+        outgoing.cards.forEach((card) => {
+          card.el.getAnimations().forEach((animation) => animation.cancel());
+          card.el.style.opacity = "1";
         });
         current = next;
         show(current);
         busy = false;
-        hydrateParts(scenes[(next + 1) % scenes.length].scene);
-      }, 1360);
+        layout();
+      }, 1080);
     }
 
     function copyLines(index: number) {
@@ -377,10 +416,12 @@ function SwipeHero() {
       }
       lines.forEach((line, lineIndex) => {
         line.getAnimations().forEach((animation) => animation.cancel());
-        line.animate(
-          [{ transform: "translateY(110%)" }, { transform: "translateY(0%)" }],
-          { duration: 760, delay: 30 + lineIndex * 80, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
-        );
+        line.animate([{ transform: "translateY(110%)" }, { transform: "translateY(0%)" }], {
+          duration: 760,
+          delay: 30 + lineIndex * 80,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          fill: "forwards",
+        });
       });
       fades.forEach((fade, fadeIndex) => {
         fade.getAnimations().forEach((animation) => animation.cancel());
@@ -389,7 +430,7 @@ function SwipeHero() {
             { transform: "translateY(18px)", opacity: 0 },
             { transform: "translateY(0px)", opacity: 1 },
           ],
-          { duration: 640, delay: 160 + fadeIndex * 60, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+          { duration: 640, delay: 200 + fadeIndex * 70, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
         );
       });
     }
@@ -418,8 +459,17 @@ function SwipeHero() {
 
     function loop(now: number) {
       if (!running) return;
-      mx += (tx - mx) * 0.06;
-      if (!busy && !reduced() && seen) place(scenes[current], now);
+      if (!reduced() && seen && !busy) {
+        if (now - lastInput > 700) {
+          targetX = 0;
+          targetY = 0;
+        }
+        velX = velX * 0.72 + (targetX - tiltX) * 0.085;
+        velY = velY * 0.72 + (targetY - tiltY) * 0.085;
+        tiltX = clamp(tiltX + velX, -MAX_TILT, MAX_TILT);
+        tiltY = clamp(tiltY + velY, -MAX_TILT, MAX_TILT);
+        place(scenes[current], now);
+      }
       frame = window.requestAnimationFrame(loop);
     }
 
@@ -429,43 +479,55 @@ function SwipeHero() {
         return;
       }
       const first = scenes[0];
-      const deviceAnim = first.device.animate(
+      const anim = first.tilt.animate(
         [
-          { transform: transform(first.deviceX, first.deviceY + 28, 0, 0.985), opacity: 0 },
-          { transform: transform(first.deviceX, first.deviceY), opacity: 1 },
+          { transform: "translate3d(0, 24px, 0) scale(0.985)", opacity: 0 },
+          { transform: "translate3d(0, 0, 0) scale(1)", opacity: 1 },
         ],
         { duration: 1000, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
       );
-      deviceAnim.finished.then(() => commit(first.device, transform(first.deviceX, first.deviceY))).catch(() => {});
-      first.parts.forEach((part, partIndex) => {
-        const partAnim = part.el.animate(
+      anim.finished.then(() => settleTilt(first.tilt)).catch(() => {});
+      first.cards.forEach((card, cardIndex) => {
+        const cardAnim = card.el.animate(
           [
-            { transform: transform(part.baseX, part.baseY + 22, part.spec.rot + 8, 0.94), opacity: 0 },
-            { transform: transform(part.baseX, part.baseY, part.spec.rot), opacity: 1 },
+            { transform: `translate3d(${card.baseX}px, ${card.baseY + 14}px, 0)`, opacity: 0 },
+            { transform: `translate3d(${card.baseX}px, ${card.baseY}px, 0)`, opacity: 1 },
           ],
-          { duration: 1000, delay: 120 + partIndex * 110, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
+          { duration: 800, delay: 180 + cardIndex * 120, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
         );
-        partAnim.finished.then(() => commit(part.el, transform(part.baseX, part.baseY, part.spec.rot))).catch(() => {});
+        cardAnim.finished.then(() => {
+          card.el.getAnimations().forEach((animation) => animation.cancel());
+          card.el.style.opacity = "1";
+        }).catch(() => {});
       });
       showCopy(0);
     }
 
     goRef.current = go;
     const unbind = bindSwipeGo((index) => go(index));
-    hydrateParts(scenes[0].scene);
     show(0);
     layout();
     intro();
-    later(() => hydrateParts(scenes[1].scene), 500);
     frame = window.requestAnimationFrame(loop);
 
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch" || reduced()) return;
-      tx = event.clientX / window.innerWidth - 0.5;
+      if (event.pointerType === "touch" || reduced() || !seen) return;
+      const box = root.getBoundingClientRect();
+      const nx = (event.clientX - box.left) / box.width - 0.5;
+      const ny = (event.clientY - box.top) / box.height - 0.5;
+      targetY = clamp(nx * 14, -MAX_TILT, MAX_TILT);
+      targetX = clamp(-ny * 12, -MAX_TILT, MAX_TILT);
+      lastInput = performance.now();
     };
     const onOrient = (event: DeviceOrientationEvent) => {
-      if (!mobile() || reduced() || event.gamma == null) return;
-      tx = Math.max(-0.5, Math.min(0.5, event.gamma / 45));
+      if (!mobile() || reduced() || !seen) return;
+      if (event.beta == null && event.gamma == null) return;
+      if (beta0 == null && event.beta != null) beta0 = event.beta;
+      const gamma = event.gamma ?? 0;
+      const beta = (event.beta ?? beta0 ?? 0) - (beta0 ?? 0);
+      targetY = clamp(gamma / 18, -1, 1) * MAX_TILT;
+      targetX = clamp(beta / 22, -1, 1) * MAX_TILT;
+      lastInput = performance.now();
     };
     let start: { x: number; y: number; t: number } | null = null;
     const onPointerDown = (event: PointerEvent) => {
@@ -477,11 +539,9 @@ function SwipeHero() {
       const dx = event.clientX - start.x;
       const dy = event.clientY - start.y;
       const dt = performance.now() - start.t;
-      const box = root.getBoundingClientRect();
-      const origin = { x: event.clientX - box.left, y: event.clientY - box.top };
       start = null;
       if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.2 && dt < 900) {
-        go(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, origin);
+        go(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
       }
     };
     const onKey = (event: KeyboardEvent) => {
@@ -505,10 +565,13 @@ function SwipeHero() {
       go(current + (event.deltaX > 0 ? 1 : -1), event.deltaX > 0 ? 1 : -1);
     };
     const onResize = () => layout();
-    const visibility = new IntersectionObserver(([entry]) => {
-      seen = entry.isIntersecting;
-      document.documentElement.dataset.hero = seen ? "open" : "closed";
-    }, { threshold: 0.15 });
+    const visibility = new IntersectionObserver(
+      ([entry]) => {
+        seen = entry.isIntersecting;
+        document.documentElement.dataset.hero = seen ? "open" : "closed";
+      },
+      { threshold: 0.15 },
+    );
     visibility.observe(root);
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("deviceorientation", onOrient);
@@ -573,18 +636,29 @@ function SwipeHero() {
             data-scene={index}
             aria-hidden={index === 0 ? undefined : true}
           >
-            <div className="swipe-device" data-device>
-              <StudioShot name={slide.hero.src} eager={index === 0} />
+            <div className="swipe-word" data-word aria-hidden="true">
+              <div className="swipe-word-track">
+                {Array.from({ length: 8 }, (_, copy) => (
+                  <span key={copy}>{slide.word}</span>
+                ))}
+              </div>
             </div>
-            {slide.parts.map((item) => (
-              <div
-                key={`${slide.id}-${item.src}-${item.rot}`}
-                className={item.behind ? "swipe-part is-behind" : "swipe-part"}
-                data-part
+            <div className="swipe-device" data-device>
+              <div className="swipe-tilt" data-tilt>
+                <StudioShot name={slide.hero.src} eager={index === 0} />
+                <div className="swipe-glare" data-glare />
+              </div>
+            </div>
+            {slide.cards.map((item) => (
+              <p
+                key={`${slide.id}-${item.text}`}
+                className="swipe-card"
+                data-card
                 data-desktop={item.desktop ? "" : undefined}
               >
-                <PartShot name={item.src} width={item.width} height={item.height} eager={index === 0} />
-              </div>
+                <CardIcon name={item.icon} />
+                <span>{item.text}</span>
+              </p>
             ))}
           </div>
         ))}
@@ -630,11 +704,7 @@ function SwipeHero() {
           type="button"
           className="swipe-arrow"
           aria-label="Previous slide"
-          onClick={(event) => {
-            const rect = event.currentTarget.getBoundingClientRect();
-            const box = rootRef.current?.getBoundingClientRect();
-            goRef.current(indexRef.current - 1, -1, box ? { x: rect.left + rect.width / 2 - box.left, y: rect.top + rect.height / 2 - box.top } : undefined);
-          }}
+          onClick={() => goRef.current(indexRef.current - 1, -1)}
         >
           <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" />
@@ -644,11 +714,7 @@ function SwipeHero() {
           type="button"
           className="swipe-arrow"
           aria-label="Next slide"
-          onClick={(event) => {
-            const rect = event.currentTarget.getBoundingClientRect();
-            const box = rootRef.current?.getBoundingClientRect();
-            goRef.current(indexRef.current + 1, 1, box ? { x: rect.left + rect.width / 2 - box.left, y: rect.top + rect.height / 2 - box.top } : undefined);
-          }}
+          onClick={() => goRef.current(indexRef.current + 1, 1)}
         >
           <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M9 5l7 7-7 7" />
@@ -665,11 +731,7 @@ function SwipeHero() {
             role="tab"
             aria-selected={index === 0}
             aria-label={slide.nav}
-            onClick={(event) => {
-              const rect = event.currentTarget.getBoundingClientRect();
-              const box = rootRef.current?.getBoundingClientRect();
-              goRef.current(index, undefined, box ? { x: rect.left + rect.width / 2 - box.left, y: rect.top + rect.height / 2 - box.top } : undefined);
-            }}
+            onClick={() => goRef.current(index)}
           />
         ))}
       </div>
