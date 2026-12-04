@@ -201,16 +201,12 @@ function SwipeHero() {
         const aspect = hero.w / hero.h;
         let boxH = narrow ? svh * 0.4 : heroH * 0.58;
         let boxW = boxH * aspect;
-        const rightEdge = narrow ? stageLeft + stageW : heroBox.width - 28;
-        const leftEdge = narrow ? stageLeft : Math.max(stageLeft, ink + 28);
-        const cap = Math.max(160, rightEdge - leftEdge);
+        const cap = Math.max(160, stageW - (narrow ? 0 : 16));
         if (boxW > cap) {
           boxW = cap;
           boxH = boxW / aspect;
         }
-        const left = narrow || boxW <= stageW
-          ? (stageW - boxW) / 2
-          : Math.max(leftEdge - stageLeft, rightEdge - stageLeft - boxW);
+        const left = (stageW - boxW) / 2;
         scene.device.style.left = `${left}px`;
         scene.device.style.width = `${boxW}px`;
         scene.device.style.height = `${boxH}px`;
@@ -232,12 +228,13 @@ function SwipeHero() {
           const anchorR = left + (corners ? corners.trx : 1) * boxW;
           const anchorT = top + (corners ? corners.try : 0) * boxH;
           const blW = bl.offsetWidth || 148;
-          const minLeft = ink + 14 - stageLeft;
-          bl.style.left = `${Math.max(anchorL - (blW - 24), minLeft)}px`;
+          const trW = tr.offsetWidth || 160;
+          const minLeft = Math.max(4, ink + 14 - stageLeft);
+          bl.style.left = `${Math.min(stageW - blW - 4, Math.max(anchorL - (blW - 24), minLeft))}px`;
           bl.style.top = `${anchorB - 24}px`;
           bl.style.opacity = "1";
-          tr.style.left = `${anchorR - 16}px`;
-          tr.style.top = `${anchorT - 16}px`;
+          tr.style.left = `${Math.max(4, Math.min(anchorR - 16, stageW - trW - 4))}px`;
+          tr.style.top = `${Math.max(0, anchorT - 16)}px`;
           tr.style.opacity = "1";
         }
       });
@@ -732,7 +729,7 @@ function SwipeHero() {
           <span className="swipe-foot-address-short">
             {SITE.street}, {SITE.locality}
           </span>
-          <span aria-hidden="true"> · </span>
+          <span className="swipe-foot-sep" aria-hidden="true" />
           <span>
             {HERO_HOURS.split(", Sat ")[0]}
             <span className="swipe-foot-hours-sat">
@@ -740,12 +737,12 @@ function SwipeHero() {
             </span>
             <span className="swipe-foot-sun">, Sun Closed</span>
           </span>
-          <span aria-hidden="true"> · </span>
+          <span className="swipe-foot-sep" aria-hidden="true" />
           <a href={SITE.whatsappHref} target="_blank" rel="noopener">
             WhatsApp {SITE.whatsappDisplay}
           </a>
           <span className="swipe-foot-mail">
-            <span aria-hidden="true"> · </span>
+            <span className="swipe-foot-sep" aria-hidden="true" />
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </span>
         </p>

@@ -566,14 +566,20 @@ h1.display-l {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.home-continue {
+  position: relative;
+  padding-top: 64px;
+  padding-bottom: 36px;
+}
 .stage-families {
-  position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: static;
   display: flex;
-  gap: 26px;
+  flex-wrap: wrap;
+  gap: 22px 28px;
   align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 28px 0 0;
 }
 .stage-families a {
   display: inline-flex;
