@@ -5,6 +5,7 @@
 
 import { CONSOLE_FAULTS } from './console-faults';
 import { EXTRA_HUBS, EXTRA_SERVICES } from './extra-repairs';
+import { LAPTOP_HUB, LAPTOP_SERVICES } from './laptop-repairs';
 
 export interface PriceRow {
   model: string;
@@ -692,7 +693,7 @@ export const SERVICES: Service[] = [
     name: 'Screen replacement',
     title: 'Laptop screen replacement in Whitton (Dell, HP, Lenovo)',
     metaDescription:
-      "Windows laptop screen replacement — Dell, HP, Lenovo, ASUS, Acer. Most panels sourced next day, fitted in an hour., Whitton High Street. 3-month warranty.",
+      "Windows laptop screen replacement for Dell, HP, Lenovo, ASUS, Acer and MSI. Most panels are sourced next working day and fitted in about an hour.",
     fromPrice: "Quote",
     turnaround: 'Next day most models',
     faultLooksLike: [
@@ -719,8 +720,14 @@ export const SERVICES: Service[] = [
     faqs: [
       { q: 'How much is a laptop screen replacement?', a: "Prices are confirmed in store after we inspect your device. Touchscreens and OLED panels cost more — send us the model sticker and we quote exactly." },
       { q: 'How long will I be without it?', a: 'The panel usually arrives next working day and fitting takes an hour. Common panels are sometimes on the shelf for same-day.' },
-      { q: 'Do you fix Dell/HP/Lenovo specifically?', a: 'Yes — those three are the bulk of what we see, along with ASUS, Acer and Microsoft Surface (Surface screens are a different job; ask us first).' },
+      { q: 'Do you fix Dell, HP and Lenovo specifically?', a: 'Yes. Those three are the bulk of what we see, along with ASUS, Acer and MSI. We order the panel from the part number on the back of the screen.' },
       { q: 'Can you match my exact screen?', a: 'Yes. We order by the part number printed on your panel, so resolution, connector and brightness match the original.' },
+    ],
+    related: [
+      { href: '/repairs/laptop/', label: 'All Windows laptop repairs' },
+      { href: '/repairs/laptop/battery-replacement/', label: 'Laptop battery replacement' },
+      { href: '/repairs/laptop/hinge-repair/', label: 'Laptop hinge and casing repair' },
+      { href: '/blog/laptop-screen-cracked-hp-dell-lenovo-twickenham/', label: 'HP, Dell and Lenovo cracked screens' },
     ],
   },
   {
@@ -756,8 +763,14 @@ export const SERVICES: Service[] = [
     faqs: [
       { q: 'My laptop lid is cracking at the corner when I open it. Urgent?', a: 'Yes. Every open twists the screen a little more. Stop using the lid where you can and bring it in — the mount rebuild is cheap, the screen it will eventually crack is not.' },
       { q: 'Can you fix it without replacing the whole lid?', a: 'Usually. We rebuild the broken plastic mounts with brass inserts — stronger than the original. Only shattered casings need a replacement part.' },
-      { q: 'Which brands do you see most?', a: 'HP and Lenovo consumer models are the repeat offenders, but the repair is the same across Dell, ASUS and Acer.' },
+      { q: 'Which brands do you see most?', a: 'HP and Lenovo consumer models are the repeat offenders, but the repair is the same across Dell, ASUS, Acer and MSI.' },
       { q: 'How long does it take?', a: 'One to three days — the epoxy needs a proper cure, and we will not rush that.' },
+    ],
+    related: [
+      { href: '/repairs/laptop/', label: 'All Windows laptop repairs' },
+      { href: '/repairs/laptop/screen-replacement/', label: 'Laptop screen replacement' },
+      { href: '/repairs/laptop/keyboard-replacement/', label: 'Laptop keyboard replacement' },
+      { href: '/repairs/laptop/battery-replacement/', label: 'Laptop battery replacement' },
     ],
   },
   {
@@ -796,8 +809,15 @@ export const SERVICES: Service[] = [
       { q: 'I gave a caller remote access. What should I do?', a: 'Bring the laptop in, and from a different device change your banking and email passwords. We will remove what they installed and check for anything left running.' },
       { q: 'Why is my laptop suddenly so slow?', a: 'Often junkware and a startup list grown out of control rather than a virus — the tune-up fixes both, and you get the machine back the same day in most cases.' },
     ],
+    related: [
+      { href: '/repairs/laptop/windows-reinstall/', label: 'Windows reinstall' },
+      { href: '/repairs/laptop/ssd-upgrade/', label: 'Laptop SSD upgrade' },
+      { href: '/repairs/laptop/overheating-fan-cleaning/', label: 'Laptop fan cleaning' },
+      { href: '/blog/laptop-slow-or-overheating-windows-laptop-servicing-whitton/', label: 'Slow or overheating Windows laptops' },
+    ],
   },
   ...EXTRA_SERVICES,
+  ...LAPTOP_SERVICES,
   ...CONSOLE_FAULTS,
 ];
 
@@ -845,41 +865,7 @@ export const DEVICE_HUBS: DeviceHub[] = [
       },
     ],
   },
-  {
-    slug: 'laptop',
-    label: 'Windows laptops',
-    blurb: 'Screens, hinges, SSD upgrades, data recovery and tune-ups for Dell, HP, Lenovo, ASUS and Acer.',
-    title: 'Laptop repair in Whitton, Twickenham',
-    h1: 'Laptop repair in Whitton, Twickenham',
-    metaDescription:
-      "Laptop repair in Whitton and Twickenham. Windows laptop screens, SSD upgrades, hinges and data recovery. Free diagnosis at 23 High Street. Call 020 8847 4747 or 07918 440326.",
-    faqs: [
-      {
-        q: 'How much is a Windows laptop screen replacement?',
-        a: "Prices are confirmed in store after we inspect your device. We repair Dell, HP, Lenovo, ASUS, Acer and other common makes. Diagnosis is free, and we quote before fitting the screen. There is a written 3-month warranty on the part and the fitting.",
-      },
-      {
-        q: 'How long will I be without my laptop?',
-        a: 'Most laptop screens are sourced next day and fitted in about an hour once the panel is in. SSD upgrades are often finished the same day after we clone your drive. Timing is confirmed after we see the machine and the part.',
-      },
-      {
-        q: 'Do I need to book?',
-        a: 'No. Walk in at 23 High Street, Whitton, Twickenham TW2 7LB, Monday to Friday 9am–6pm or Saturday 10:30am–5pm. A message with the make, model and a photo of the fault helps us check the panel before you travel.',
-      },
-      {
-        q: 'Will I lose my files?',
-        a: 'A screen replacement does not touch your storage. For an SSD upgrade we clone the old drive and check that the clone boots before the old drive comes out. If the drive itself has failed, that becomes a data-recovery job, and if we cannot recover the files you need, you pay nothing.',
-      },
-      {
-        q: 'Do you also repair MacBooks?',
-        a: "Prices are confirmed in store after we inspect your device. Yes. Apple silicon MacBooks cannot have storage upgraded.",
-      },
-      {
-        q: 'What warranty do you give?',
-        a: 'A written 3-month warranty on the repair. Full terms are on the warranty page.',
-      },
-    ],
-  },
+  LAPTOP_HUB,
   ...EXTRA_HUBS,
   { slug: 'iphone', label: 'iPhone', blurb: 'Screens, batteries, charge ports and back glass — most while you wait.' },
   { slug: 'samsung', label: 'Samsung Galaxy', blurb: 'Service-pack screen assemblies for S and A series, same day.' },

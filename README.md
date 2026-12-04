@@ -14,7 +14,7 @@ npm run check:site
 npm run preview
 ```
 
-The build renders 110 routes into HTML before deployment, including lazy-loaded page content. Search engines and visitors receive the page heading, copy, links, canonical URL, metadata and JSON-LD without waiting for client rendering. There is a separate noindex 404 page. The sitemap contains 109 indexable URLs; repair status is a noindex customer utility.
+The build renders 124 routes into HTML before deployment, including lazy-loaded page content. Search engines and visitors receive the page heading, copy, links, canonical URL, metadata and JSON-LD without waiting for client rendering. There is a separate noindex 404 page. The sitemap contains 123 indexable URLs; repair status is a noindex customer utility.
 
 `check:site` validates every generated HTML page, internal link and local asset, fragment targets, unique titles and descriptions, H1s, canonical URLs, social metadata, JSON-LD and sitemap exclusions. Unit tests cover range-price parsing and quote-only repair estimates.
 

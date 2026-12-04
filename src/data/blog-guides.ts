@@ -405,6 +405,8 @@ export const LOCAL_GUIDES: BlogPost[] = [
     related: [
       { to: "/repairs/macbook/ssd-upgrade/", label: "MacBook SSD and RAM upgrades" },
       { to: "/repairs/laptop/ssd-upgrade/", label: "Windows laptop SSD upgrade" },
+      { to: "/repairs/laptop/ram-upgrade/", label: "Laptop RAM upgrade" },
+      { to: "/blog/laptop-slow-or-overheating-windows-laptop-servicing-whitton/", label: "Slow or overheating Windows laptops" },
       { to: "/repairs/macbook/data-recovery/", label: "MacBook data recovery" },
       { to: "/repairs/laptop/data-recovery/", label: "Laptop data recovery" },
       { to: "/shop/", label: "Refurbished Macs in the shop" },
@@ -531,6 +533,7 @@ export const LOCAL_GUIDES: BlogPost[] = [
     coverImage: "/images/laptop-screen-replacement.webp",
     related: [
       { to: "/repairs/laptop/screen-replacement/", label: "Windows laptop screen replacement" },
+      { to: "/blog/laptop-screen-cracked-hp-dell-lenovo-twickenham/", label: "HP, Dell and Lenovo screen replacement" },
       { to: "/repairs/macbook/screen-replacement/", label: "MacBook screen replacement" },
       { to: "/repairs/laptop/hinge-repair/", label: "Laptop hinge and casing repair" },
       { to: "/repairs/laptop/", label: "Windows laptop repairs" },
@@ -587,7 +590,9 @@ export const LOCAL_GUIDES: BlogPost[] = [
         text: [
           "Windows laptops vary enormously, so we identify the exact panel by the part number on the back of yours, never by guesswork. That is why the quote takes one photo of the sticker, or a short look on the bench. ",
           link("Laptop screen replacement", "/repairs/laptop/screen-replacement/"),
-          " for Dell, HP, Lenovo, ASUS and Acer is the bulk of this work. Microsoft Surface screens are a different job. Ask us before you assume a Surface lid is the same afternoon as a standard 15.6-inch panel.",
+          " for Dell, HP, Lenovo, ASUS, Acer and MSI is the bulk of this work. HP, Dell and Lenovo panels, touch screens and what to send us are covered in ",
+          link("this note on cracked HP, Dell and Lenovo screens", "/blog/laptop-screen-cracked-hp-dell-lenovo-twickenham/"),
+          ".",
         ],
       },
       {
@@ -639,6 +644,258 @@ export const LOCAL_GUIDES: BlogPost[] = [
           "Bring it to My Gadgets Whitton, 23 High Street, Whitton, Twickenham TW2 7LB. The shop has been here since January 2013. People come from Isleworth, Teddington and Richmond with the same cracked lids. Hours are Monday to Friday 9am–6pm, Saturday 10:30am–5pm, Sunday closed. Call 020 8847 4747, WhatsApp 07918 440326, or email contact@mygadgets.uk. Use the ",
           contact,
           " if you want to send a photo of the sticker or the crack before you travel. Walk in if you are already nearby. We would rather spend the diagnosis on the cable, the hinge or the panel than have you replace a computer that only needed a screen.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "laptop-screen-cracked-hp-dell-lenovo-twickenham",
+    title: "Laptop screen cracked? HP, Dell & Lenovo screen replacement in Twickenham",
+    metaDescription:
+      "Cracked HP, Dell or Lenovo screen in Twickenham? How to tell a panel from a cable or graphics fault, and what to send the Whitton shop.",
+    date: "2026-12-04",
+    author: "The bench",
+    excerpt:
+      "A cracked HP, Dell or Lenovo panel is not always the panel. Here is how we separate the screen, the cable and a graphics fault, and what to send before you travel.",
+    coverShot: "A cracked laptop screen beside a clear panel on the repair mat",
+    coverImage: "/images/laptop-screen-replacement.webp",
+    related: [
+      { to: "/blog/cracked-or-flickering-laptop-screen/", label: "Cracked or flickering laptop screen" },
+      { to: "/repairs/laptop/screen-replacement/", label: "Laptop screen replacement" },
+      { to: "/repairs/laptop/hinge-repair/", label: "Laptop hinge and casing repair" },
+      { to: "/repairs/laptop/battery-replacement/", label: "Laptop battery replacement" },
+      { to: "/repairs/laptop/", label: "Windows laptop repair in Whitton" },
+      { to: "/book/", label: "Book a repair visit" },
+    ],
+    blocks: [
+      {
+        type: "p",
+        text: [
+          "A cracked HP, Dell or Lenovo screen is one of the repairs people bring to 23 High Street from Twickenham and Whitton. The picture may still be there, behind the glass, or it may have gone. Before anyone orders a panel, it is worth knowing whether you are looking at the panel, the cable in the hinge, or a graphics fault that only looks like a screen. The longer note on a ",
+          link("cracked or flickering laptop screen", "/blog/cracked-or-flickering-laptop-screen/"),
+          " covers that question across Windows laptops and MacBooks. This one stays with HP, Dell and Lenovo, and with what actually happens once the machine is on the bench.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Panel, cable, or graphics",
+      },
+      {
+        type: "p",
+        text: [
+          "A spider-web crack, a corner that has gone black, or ink-like blotches after something was shut in the lid are panel damage. So is a touch screen whose glass has crazed while the picture underneath is still even. Those are screen jobs. Lines that appear and vanish as you open the lid, or a picture that only holds at one angle, often mean the cable is being flexed. On a Pavilion or an IdeaPad the plastic around the hinge has usually cracked first, and the cable is the next thing to suffer. A new panel in a lid that still twists will crack again, which is why ",
+          link("hinge and casing repair", "/repairs/laptop/hinge-repair/"),
+          " belongs in the same conversation.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "A graphics fault is the one that fools people. If an external screen is just as garbled, the panel is not the only suspect. If an external screen is clean and the laptop screen is not, the computer is running and the fault is in the lid, the cable, or the backlight. That still does not prove which of those three it is. We check on the bench before a panel is ordered. Do not buy a screen from a forum post that matched the size on the box. HP, Dell and Lenovo use more than one panel in the same inch size, and the part number on the back of yours is the one that fits.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Touch and non-touch are different parts",
+      },
+      {
+        type: "p",
+        text: [
+          "A non-touch 15.6-inch panel on a Dell Inspiron, an HP Pavilion or a Lenovo IdeaPad is the screen we see most. A touch assembly is a different part, even when the laptop looks the same from across the room. Envy x360, some Dell 2-in-1s and Lenovo Yoga models fold, and the glass, the digitiser and the panel are often one unit. A cracked Yoga glass with a perfect picture is still that assembly, not a sheet of plastic you can peel off.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "ThinkPad, Latitude and XPS panels are not Pavilion or consumer Inspiron parts. The sticker underneath is the model we order. ",
+          link("Laptop screen replacement", "/repairs/laptop/screen-replacement/"),
+          " is quoted from that sticker. ASUS, Acer and MSI screens are ordered the same way. Most panels are sourced the next working day, and fitting takes about an hour once the panel is here.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "What to send us",
+      },
+      {
+        type: "p",
+        text: [
+          "Two photos are enough to start. One of the damage, in daylight, so we can see whether the picture is still there. One of the sticker on the underside. On a Dell that sticker carries the service tag. On an HP it is the product number. On a Lenovo it is the model and serial line, sometimes printed as an MTN. The name on the lid, such as Inspiron or Pavilion, is not specific enough.",
+        ],
+      },
+      {
+        type: "ul",
+        items: [
+          ["Send the photos by WhatsApp on 07918 440326, or bring the laptop straight in. You do not need an appointment."],
+          ["If the lid creaks, say so. A hinge that is already cracking changes the quote, because a panel alone will not hold."],
+          ["Say whether the screen is touch, and whether an external monitor still shows a normal desktop."],
+          ["Leave the laptop switched off if the battery is swollen or you can smell anything hot. That is no longer only a screen."],
+        ],
+      },
+      {
+        type: "h2",
+        text: "What happens in the shop",
+      },
+      {
+        type: "p",
+        text: [
+          "Diagnosis is free. We look at the crack, flex the lid, and decide whether the panel, the cable or something further in is the fault. If it is the panel, we quote that part before we order it. You can say no and take the laptop home. Touch and unusual panels can take longer to source, and we say so before you leave the machine.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "A screen replacement does not wipe Windows and does not touch your files. The written warranty is 3 months on the panel and the fitting. The shop is 23 High Street, Whitton, Twickenham TW2 7LB, Monday to Friday 9am–6pm and Saturday 10:30am–5pm. People come from Hounslow, Isleworth, Feltham, Teddington, Richmond and Hampton.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "When replacing the laptop makes more sense",
+      },
+      {
+        type: "p",
+        text: [
+          "Replace the screen when the rest of the computer still does its job. The keyboard works, the battery is not swollen, and the hinge still holds the lid. Have the other conversation when the lid is cracking, the battery is bulging and the screen is smashed, all on a machine that was already slow. Fitting a panel into that laptop spends the money on the least of the problems. We will say so. A ",
+          link("battery replacement", "/repairs/laptop/battery-replacement/"),
+          " and a hinge repair are separate quotes, and you do not have to do all of them.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "We do not promise a repair is always possible, and we do not pretend a new panel is always the sensible spend. If you only need the files, ",
+          link("laptop data recovery", "/repairs/laptop/data-recovery/"),
+          " is the job to name first. If we cannot recover the files you need, you pay nothing. That rule is for the recovery. It is not a promise that a smashed laptop will be rebuilt. The wider list of Windows laptop work, including HP, Dell, Lenovo and the other brands, is on the ",
+          link("laptop repair", "/repairs/laptop/"),
+          " page. To bring one in, ",
+          link("book a repair visit", "/book/"),
+          " or walk into the shop on Whitton High Street.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "laptop-slow-or-overheating-windows-laptop-servicing-whitton",
+    title: "Laptop slow or overheating? Windows laptop servicing in Whitton",
+    metaDescription:
+      "Laptop slow or overheating in Whitton? Fans, dust, an old hard drive, RAM and when a Windows reinstall helps. Free diagnosis at 23 High Street.",
+    date: "2026-12-04",
+    author: "The bench",
+    excerpt:
+      "A Windows laptop that roars, runs hot, or takes minutes to reach the desktop is usually one of a few faults. Here is how we tell them apart before anyone wipes Windows.",
+    coverShot: "My Gadgets Whitton at 23 High Street, Whitton",
+    coverImage: "/images/storefront.webp",
+    related: [
+      { to: "/repairs/laptop/overheating-fan-cleaning/", label: "Laptop overheating and fan cleaning" },
+      { to: "/repairs/laptop/ssd-upgrade/", label: "Laptop SSD upgrade" },
+      { to: "/repairs/laptop/ram-upgrade/", label: "Laptop RAM upgrade" },
+      { to: "/repairs/laptop/virus-removal/", label: "Virus removal and tune-up" },
+      { to: "/repairs/laptop/windows-reinstall/", label: "Windows reinstall" },
+      { to: "/repairs/laptop/", label: "Windows laptop repair in Whitton" },
+      { to: "/book/", label: "Book a repair visit" },
+    ],
+    blocks: [
+      {
+        type: "p",
+        text: [
+          "A Windows laptop that has become slow, loud or too hot to rest a hand on is a regular visitor at 23 High Street. People bring them from Whitton and Twickenham, and from Hounslow, Isleworth, Feltham and Teddington. The tempting fix is a reinstall, or a new computer. Often the machine is full of dust, still running a spinning hard drive, or simply starting twenty programs it does not need. Those are different jobs. This is how we separate them, and what servicing actually involves once the laptop is on the bench.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Dust, fans, and heat",
+      },
+      {
+        type: "p",
+        text: [
+          "Fans that roar at the desktop, a palm rest that burns, or a laptop that slows down after ten minutes and recovers when it cools, are heat. Dust packs the fan and the heatsink, especially if the machine lives on a sofa or a bed. A fan that rattles or has stopped spinning is a failed part, not a dirty one. ",
+          link("Fan cleaning", "/repairs/laptop/overheating-fan-cleaning/"),
+          " is the page for that work, on HP, Dell, Lenovo, ASUS, Acer and MSI.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "MSI gaming laptops, along with ASUS TUF, Acer Nitro and Lenovo Legion, collect dust quickly. A Katana that shuts down in a game is often a blocked heatsink. We clear the fan and test that it spins. Thermal paste is quoted only if the paste we find has dried. A clean will not fix a fault that is not heat.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Hard drive or SSD, and memory",
+      },
+      {
+        type: "p",
+        text: [
+          "A laptop that takes minutes to reach the desktop, or grinds when a folder opens, is often still on a spinning hard drive. An SSD removes that wait. It does not make an old processor new, and it cannot be fitted where the storage is soldered. We check the model before we quote a drive. The longer answer, including which MacBooks can and cannot be upgraded, is in ",
+          link("upgrading an old laptop or MacBook to an SSD", "/blog/ssd-upgrade-old-laptop-or-macbook/"),
+          ". The Windows side of that work is ",
+          link("laptop SSD upgrade", "/repairs/laptop/ssd-upgrade/"),
+          ". If the old drive is clicking, the first job is getting the files off, not cloning a disc that is already dying.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "Memory is the other half of a slow machine that still has a decent drive. Windows struggling as soon as a browser and one other program are open can be 4 GB or 8 GB running out of room. Some Latitude, ThinkPad, ProBook and MSI models have a slot. Many thin VivoBooks, Swifts and newer ultrabooks do not, because the memory is soldered. Soldered memory cannot be upgraded. ",
+          link("A RAM upgrade", "/repairs/laptop/ram-upgrade/"),
+          " starts with that check, so you are not sold a module that will not fit. More RAM will not disguise a hard drive. We will not quote both unless the laptop actually needs both.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Startup programs, malware, and a reinstall",
+      },
+      {
+        type: "p",
+        text: [
+          "A laptop that was fine and then filled up with toolbars, pop-ups, or a homepage you did not choose is not a fan problem. ",
+          link("Virus removal", "/repairs/laptop/virus-removal/"),
+          " is a clean of what was installed, plus the startup list, and it keeps your files. Microsoft does not put a phone number in a pop-up. Do not call a number on the screen, and do not pay it. Bring the laptop in if anything was clicked.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "A Windows reinstall is the step after that, not the first step. We use it when Windows will not finish loading, an update has stuck, or a clean-up has not been enough and you have agreed to start again. We ask before we wipe anything. Programs have to be put back afterwards, and we say that before the drive is blank. If the disc itself is failing, a reinstall will not hold, and we stop. The detail is on the ",
+          link("Windows reinstall", "/repairs/laptop/windows-reinstall/"),
+          " page. We do not describe it as a same-day job. Timing is confirmed after diagnosis.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "When to stop using it",
+      },
+      {
+        type: "p",
+        text: [
+          "Stop if the laptop switches itself off, if you can smell something hot, or if the battery is swollen and the trackpad has lifted. Do not keep gaming on a machine that is already shutting down, and do not charge a swollen battery. Switch it off and bring it in.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "What servicing involves",
+      },
+      {
+        type: "p",
+        text: [
+          "Servicing here is not a package with a fixed list of parts. Diagnosis is free. We name the fault we can actually see: dust, a dead fan, a hard drive, a full startup, malware, or a copy of Windows that will not finish booting. You get a written quote before work starts, and you can take the laptop home. The written warranty is 3 months on the work we did. We are an independent shop. We are not a partner of HP, Dell, Lenovo, ASUS, Acer or MSI.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "Back up before you come, if the laptop still boots. Copy documents and photos to an external drive, or to a cloud account you can sign into from another device. Do not rely on the repair shop as your only copy. If the laptop will not boot, stop restarting it in the hope it will catch. Tell us the files matter. ",
+          link("Data recovery", "/repairs/laptop/data-recovery/"),
+          " is a separate job, and if we cannot recover the files you need, you pay nothing.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "The shop is 23 High Street, Whitton, Twickenham TW2 7LB. Monday to Friday 9am–6pm, Saturday 10:30am–5pm. Call 020 8847 4747 or WhatsApp 07918 440326. Richmond and Hampton use the same door. There is no second branch. ",
+          link("Book a repair visit", "/book/"),
+          " if you want the morning set aside, or walk in with the charger. The ",
+          link("Windows laptop repair", "/repairs/laptop/"),
+          " page lists the rest of the work, from screens and batteries to charging ports and liquid damage.",
         ],
       },
     ],
