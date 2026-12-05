@@ -71,7 +71,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "What if I only need the files off a dead laptop?",
-        a: "Prices are confirmed in store after we inspect your device. Tell us that first.",
+        a: "Tell us that first.",
       },
     ],
   },
@@ -107,7 +107,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Do you repair PlayStation and Xbox consoles for Twickenham customers?",
-        a: "Prices are confirmed in store after we inspect your device. Yes. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
+        a: "Yes. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
       },
       {
         q: "Can you recover data from a laptop that will not start?",
@@ -147,7 +147,7 @@ export const AREAS: Area[] = [
     faqs: [
       {
         q: "Do you repair Xbox consoles for customers in Hounslow?",
-        a: "Prices are confirmed in store after we inspect your device. Yes. Bring a Series X, Series S or Xbox One to 23 High Street, Whitton, Twickenham TW2 7LB. Overheating, shutdowns and no power are quoted after a free diagnosis. Xbox consoles cannot be posted.",
+        a: "Yes. Bring a Series X, Series S or Xbox One to 23 High Street, Whitton, Twickenham TW2 7LB. Overheating, shutdowns and no power are quoted after a free diagnosis. Xbox consoles cannot be posted.",
       },
       {
         q: "Can I come from Hounslow without an appointment?",
@@ -155,11 +155,11 @@ export const AREAS: Area[] = [
       },
       {
         q: "Do you repair MacBooks as well as laptops?",
-        a: "Prices are confirmed in store after we inspect your device. Yes.",
+        a: "Yes.",
       },
       {
         q: "Can I post a PS5 from Hounslow?",
-        a: "Prices are confirmed in store after we inspect your device. Yes, or you can walk in. Posted consoles are repaired the same day they arrive, and return postage is free. Send it to 23 High Street, Whitton, Twickenham TW2 7LB. Do not post an Xbox or a PS4.",
+        a: "Yes, or you can walk in. Posted consoles are repaired the same day they arrive, and return postage is free. Send it to 23 High Street, Whitton, Twickenham TW2 7LB. Do not post an Xbox or a PS4.",
       },
       {
         q: "What does a repair cost, and is there a warranty?",
@@ -315,7 +315,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Do you repair PlayStation and Xbox consoles for Richmond customers?",
-        a: "Prices are confirmed in store after we inspect your device. Yes. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
+        a: "Yes. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
       },
       {
         q: "Can you recover data from a laptop that will not start?",
