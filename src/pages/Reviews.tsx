@@ -15,8 +15,8 @@ export default function Reviews() {
   return (
     <Layout>
       <Seo
-        title={`Reviews of My Gadgets Whitton, Twickenham — ${score} from ${rating.count} Google reviews`}
-        description={`${score} stars from ${rating.count} Google reviews for ${SITE.name}. Read customer experiences of our local repair shop at 23 High Street, Whitton, Twickenham.`}
+        title={`${SITE.name} reviews: ${score} stars from ${rating.count} on Google`}
+        description={`Rated ${score} from ${rating.count} Google reviews. Read what customers say about repairs and refurbished MacBooks at 23 High Street, Whitton, Twickenham.`}
         path="/reviews/"
         schema={[
           breadcrumbSchema([

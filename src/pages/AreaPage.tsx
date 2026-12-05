@@ -20,7 +20,7 @@ export default function AreaPage() {
   return (
     <Layout>
       <Seo
-        title={`${area.headline} | ${SITE.name}`}
+        title={`${area.seoTitle ?? area.headline} | ${SITE.name}`}
         description={area.metaDescription}
         path={path}
         schema={[
