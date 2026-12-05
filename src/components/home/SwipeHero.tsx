@@ -170,7 +170,6 @@ function SwipeHero() {
     let returnStart = 0;
     let returnFromX = 0;
     let returnFromY = 0;
-    let pausedHover = false;
     let pausedFocus = false;
     let pausedTouch = false;
     let remain = 6500;
@@ -564,7 +563,9 @@ function SwipeHero() {
         }
       }
       // Reduced motion skips the clip in playClip. The slides still advance and crossfade.
-      const paused = pausedHover || pausedFocus || pausedTouch || !seen || busy || returning || pointing;
+      // Hovering only tilts the device; it never stops the slides. Keyboard focus
+      // and a finger held on a touch screen still pause, so the slide can be read.
+      const paused = pausedFocus || pausedTouch || !seen || busy;
       if (!paused) {
         remain -= dt;
         if (remain <= 0) {
@@ -612,13 +613,11 @@ function SwipeHero() {
     const onEnter = (event: PointerEvent) => {
       if (!allowTilt() || event.pointerType === "touch") return;
       pointing = true;
-      pausedHover = true;
       returning = false;
     };
     const onLeave = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
       pointing = false;
-      pausedHover = false;
       returning = true;
       returnStart = performance.now();
       returnFromX = tiltX;
@@ -643,8 +642,11 @@ function SwipeHero() {
         go(current + (dx < 0 ? 1 : -1));
       }
     };
-    const onFocusIn = () => {
-      pausedFocus = true;
+    const onFocusIn = (event: FocusEvent) => {
+      // Only keyboard focus pauses. A mouse click on an arrow or dot also focuses it,
+      // and that should not stop the slides.
+      const target = event.target as HTMLElement | null;
+      pausedFocus = Boolean(target?.matches?.(":focus-visible"));
     };
     const onFocusOut = (event: FocusEvent) => {
       if (!root.contains(event.relatedTarget as Node | null)) pausedFocus = false;
