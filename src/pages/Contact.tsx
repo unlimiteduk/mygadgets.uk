@@ -87,8 +87,8 @@ export default function Contact() {
   return (
     <Layout>
       <Seo
-        title={`Contact — Whitton High Street, TW2 | ${SITE.name}`}
-        description={`Landline ${SITE.landlineDisplay}. Mobile and WhatsApp ${SITE.mobileDisplay}. ${SITE.name}, 23 High Street, Whitton, Twickenham TW2 7LB. Mon–Fri 09:00–18:00, Sat 10:30–17:00.`}
+        title={`Contact ${SITE.name}: call, WhatsApp or visit`}
+        description={`Call ${SITE.landlineDisplay}, WhatsApp ${SITE.mobileDisplay} or walk in at 23 High Street, Whitton TW2 7LB. Open Mon–Fri 9–6, Sat 10:30–5. Free diagnosis.`}
         path="/contact/"
         schema={breadcrumbSchema([
           { name: "Home", path: "/" },

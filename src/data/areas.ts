@@ -5,6 +5,8 @@ export interface Area {
   name: string;
   postcode: string;
   headline: string;
+  /** Search-result title, when it should differ from the on-page headline. */
+  seoTitle?: string;
   metaDescription: string;
   intro: string;
   adviceHeading: string;
@@ -36,8 +38,9 @@ export const AREAS: Area[] = [
     name: "Whitton",
     postcode: "TW2",
     headline: "MacBook, laptop and console repair on Whitton High Street",
+    seoTitle: "Laptop & MacBook repair, Whitton TW2",
     metaDescription:
-      "The repair shop at 23 High Street, Whitton, Twickenham. MacBook and laptop screens, SSD upgrades, data recovery, and PS5 or Xbox HDMI port repair. Walk in, no appointment needed.",
+      "Walk-in repair shop at 23 High Street, Whitton: MacBook and laptop screens, batteries, data recovery and PS5 HDMI ports. Free diagnosis, no appointment.",
     intro:
       "Our workshop at 23 High Street repairs MacBooks, Windows laptops and games consoles in one place. Windows laptop work covers HP, Dell, Lenovo, ASUS, Acer and MSI. Walk in during shop hours, or send your model and fault before visiting.",
     adviceHeading: "Preparing for your visit",
@@ -80,8 +83,9 @@ export const AREAS: Area[] = [
     name: "Twickenham",
     postcode: "TW1",
     headline: "MacBook, laptop and console repair for Twickenham",
+    seoTitle: "Laptop & MacBook repair, Twickenham",
     metaDescription:
-      "MacBook, laptop and console repair for Twickenham at our shop in Whitton. Screens, SSD upgrades, data recovery and PS5 HDMI repair. Free diagnosis and a written quote.",
+      "Walk-in MacBook, laptop and PS5 repair for Twickenham at 23 High Street, Whitton: screens, batteries, SSDs and data recovery. Free diagnosis first.",
     intro:
       "For a MacBook, Windows laptop or games console problem in Twickenham, our workshop is at 23 High Street, Whitton. Windows laptops include HP, Dell, Lenovo, ASUS, Acer and MSI. We repair damaged displays, worn batteries, keyboards, charging ports, startup problems, SSD upgrades, data recovery and HDMI ports, after we have checked the machine.",
     adviceHeading: "Keep your work moving",
