@@ -11,6 +11,8 @@
   background: var(--paper);
   color: var(--ink);
   user-select: none;
+  /* Let a sideways finger-swipe reach the carousel. Vertical scrolling still works. */
+  touch-action: pan-y;
 }
 
 .swipe-bgs,
@@ -471,7 +473,17 @@
   }
 
   .swipe-copycol {
-    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+  }
+
+  /* Keep the existing arrows, dots and count in the first screen. Under the
+     buttons they sit below a phone viewport, so a short glance never sees them. */
+  .swipe-controls {
+    order: -1;
+    margin-top: 0;
+    margin-bottom: 18px;
   }
 
   .swipe-hero .swipe-title {
@@ -525,10 +537,6 @@
 
   .swipe-call-or {
     display: inline;
-  }
-
-  .swipe-controls {
-    margin-top: 22px;
   }
 
   .swipe-hero .swipe-foot p {

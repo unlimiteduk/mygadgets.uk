@@ -11,6 +11,8 @@ const SIZES = "(max-width: 860px) 78vw, 36vw";
 const MAX_TILT = 3;
 const EASE_IN = "cubic-bezier(0.22, 1, 0.36, 1)";
 const EASE_TINT = "cubic-bezier(0.4, 0, 0.2, 1)";
+/** How long a settled slide stays up before the next one starts. The first slide uses the same wait. */
+const SLIDE_DWELL_MS = 3000;
 /** Pixels this close to the frame's own backdrop become transparent. */
 const KEY_LO = 10;
 const KEY_HI = 22;
@@ -172,7 +174,7 @@ function SwipeHero() {
     let returnFromY = 0;
     let pausedFocus = false;
     let pausedTouch = false;
-    let remain = 6500;
+    let remain = SLIDE_DWELL_MS;
     let lastTick = performance.now();
 
     const reduced = () => motion.matches;
@@ -435,7 +437,7 @@ function SwipeHero() {
       if (next < 0) next += count;
       if (busy || next === current) return;
       indexRef.current = next;
-      remain = 6500;
+      remain = SLIDE_DWELL_MS;
       tiltX = 0;
       tiltY = 0;
       targetX = 0;
@@ -569,13 +571,13 @@ function SwipeHero() {
       if (!paused) {
         remain -= dt;
         if (remain <= 0) {
-          remain = 6500;
+          remain = SLIDE_DWELL_MS;
           go(current + 1);
         }
       }
       const bar = dots[current]?.querySelector("i");
       if (bar) {
-        const progress = clamp((6500 - remain) / 6500, 0, 1);
+        const progress = clamp((SLIDE_DWELL_MS - remain) / SLIDE_DWELL_MS, 0, 1);
         bar.style.transform = `scaleX(${progress.toFixed(4)})`;
       }
       frame = window.requestAnimationFrame(loop);
