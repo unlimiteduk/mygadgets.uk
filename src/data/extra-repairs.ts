@@ -604,10 +604,10 @@ export const EXTRA_HUBS: DeviceHub[] = [
     bookable: true,
     selectorTo: '/repairs/pc/',
     modelPlaceholder: 'e.g. Dell OptiPlex, HP Pavilion desktop…',
-    title: 'PC repair in Whitton, Twickenham',
+    title: 'Desktop PC repair, Whitton & Twickenham',
     h1: 'PC repair in Whitton, Twickenham',
     metaDescription:
-      'Desktop PC repair in Whitton and Twickenham. No power, no display, failing drives and SSD upgrades where the PC allows it. Free diagnosis. Call 020 8847 4747 or 07918 440326.',
+      "Desktop PC that won't power on, shows no picture or has slowed to a crawl? Repairs at 23 High Street, Whitton. Free diagnosis and a quote before any work.",
     intro: [
       'This page is for desktop PCs: towers, small-form machines and all-in-ones that are not iMacs. Laptops have their own pages, because a Dell tower and a Dell laptop do not fail the same way and should not be booked as the same job. We repair PCs at 23 High Street, Whitton. Prices are provided in store after a free diagnosis.',
       'The usual arrivals are a PC that does not switch on, a PC that switches on and never shows a picture, and a PC that has become too slow to use because the drive is failing or full. People also ask for an SSD. We will fit one when the machine has a bay or a slot for it, and we will say so when it does not.',
