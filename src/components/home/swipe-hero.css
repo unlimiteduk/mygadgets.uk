@@ -105,7 +105,7 @@
   content: "";
   width: 16px;
   height: 2px;
-  background: #ed1c24;
+  background: var(--green, #376148);
   flex: none;
 }
 
@@ -152,16 +152,22 @@
   transform: none;
 }
 
-.swipe-cta .mg-pill-solid {
-  background: var(--ink);
-  color: #f4f1ea;
+.swipe-cta .mg-pill-solid,
+.swipe-cta .mg-pill-solid:hover {
+  background: var(--cta, #e41924);
+  color: #ffffff;
+  border-color: transparent;
   box-shadow: none;
+}
+
+.swipe-cta .mg-pill-solid:hover {
+  background: var(--cta-hover, #c81018);
 }
 
 .swipe-cta .swipe-call {
   background: transparent;
-  color: var(--ink);
-  border: 1px solid rgba(36, 36, 33, 0.2);
+  color: var(--green, #376148);
+  border: 1px solid var(--green, #376148);
   box-shadow: none;
 }
 
