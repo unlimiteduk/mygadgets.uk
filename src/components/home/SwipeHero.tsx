@@ -246,7 +246,7 @@ function SwipeHero() {
       });
       const scene = scenes[index];
       const video = scene.video;
-      if (reduced()) return;
+      if (reduced() || mobile()) return;
       const next = scenes[(index + 1) % scenes.length].video;
       if (next.preload !== "auto") {
         next.preload = "auto";
@@ -783,14 +783,8 @@ function SwipeHero() {
                   {slide.lede}
                 </p>
                 <div className="swipe-cta" data-fade={index} data-stagger="3">
-                  <Link to={slide.primary.href} className="mg-pill mg-pill-solid">
-                    {slide.primary.label}
-                  </Link>
-                  <a href={SITE.landlineHref} className="mg-pill swipe-call">
-                    <span className="swipe-call-or">or call </span>
-                    <span className="swipe-call-word">Call </span>
-                    {SITE.landlineDisplay}
-                  </a>
+                  <a href={`${SITE.whatsappHref}?text=${encodeURIComponent("Hi, I am interested in " + slide.nav + ". Can you help?")}`} target="_blank" rel="noopener" className="mg-pill mg-pill-solid">WhatsApp us</a>
+                  <Link to={slide.primary.href} className="mg-pill swipe-call">{slide.primary.label}</Link>
                 </div>
               </article>
             ))}
