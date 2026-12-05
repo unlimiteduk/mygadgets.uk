@@ -1,9 +1,10 @@
 // Last-known Google summary, checked on the My Gadgets Whitton profile on
-// 2026-11-27. Keep these numbers in sync with FALLBACK_RATING in
-// src/lib/google-places.mjs. Selected review quotes were captured on
-// 2026-08-19; their old relative dates stay as source metadata and are not
-// shown as current review dates. Pages read readGoogleRating(), which uses a
-// Places API response when one was fetched and these figures otherwise.
+// 2026-12-05. Keep these numbers in sync with FALLBACK_RATING in
+// src/lib/google-places.mjs and the mg-rating snapshot in index.html.
+// Selected review quotes were captured on 2026-08-19; their old relative
+// dates stay as source metadata and are not shown as current review dates.
+// Pages read readGoogleRating(), which uses a Places API response when one
+// was fetched and these figures otherwise.
 
 export type GoogleRatingSource = "places" | "fallback";
 
@@ -17,8 +18,8 @@ export interface GoogleRating {
 
 export const GOOGLE_RATING: GoogleRating = {
   average: 5,
-  count: 108,
-  checkedOn: "27 November 2026",
+  count: 121,
+  checkedOn: "5 December 2026",
   source: "fallback",
   profileUrl:
     "https://www.google.com/maps/place/My+Gadgets+Whitton/@51.4523375,-0.3580194,17z/data=!4m15!1m8!3m7!1s0x487673ebfed63241:0x8349bb9059d2bc27!2sMy+Gadgets+Whitton!8m2!3d51.4523533!4d-0.3578779!10e5!16s%2Fg%2F11x2kkpzpj!3m5!1s0x487673ebfed63241:0x8349bb9059d2bc27!8m2!3d51.4523533!4d-0.3578779!16s%2Fg%2F11x2kkpzpj",

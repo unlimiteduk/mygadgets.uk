@@ -23,7 +23,7 @@ test("missing or impossible Places fields are rejected", () => {
 test("the fallback is the last checked summary, not a guess", () => {
   assert.deepEqual(
     { average: FALLBACK_RATING.average, count: FALLBACK_RATING.count, source: FALLBACK_RATING.source },
-    { average: 5, count: 108, source: "fallback" },
+    { average: 5, count: 121, source: "fallback" },
   );
-  assert.equal(FALLBACK_RATING.checkedOn, "27 November 2026");
+  assert.equal(FALLBACK_RATING.checkedOn, "5 December 2026");
 });

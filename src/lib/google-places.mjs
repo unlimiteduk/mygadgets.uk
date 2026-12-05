@@ -7,8 +7,8 @@
 
 export const FALLBACK_RATING = {
   average: 5,
-  count: 108,
-  checkedOn: "27 November 2026",
+  count: 121,
+  checkedOn: "5 December 2026",
   source: "fallback",
 };
 
