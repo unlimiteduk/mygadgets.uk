@@ -90,7 +90,7 @@ export const EXTRA_SERVICES: Service[] = [
       },
       {
         q: 'Is mail-in PS5 HDMI repair available across the UK?',
-        a: "Prices are confirmed in store after we inspect your device. Yes. Post it from anywhere in the UK to 23 High Street, Whitton, Twickenham TW2 7LB. Xbox, PS4 and any other fault are not a postal service.",
+        a: "Yes. Post it from anywhere in the UK to 23 High Street, Whitton, Twickenham TW2 7LB. Xbox, PS4 and any other fault are not a postal service.",
       },
       {
         q: 'Is a posted PS5 a same-day HDMI repair?',
@@ -98,7 +98,7 @@ export const EXTRA_SERVICES: Service[] = [
       },
       {
         q: 'PS4 or PS5 — do you do both?',
-        a: "Prices are confirmed in store after we inspect your device. Yes, in the shop. Original PS4, Slim, Pro and PS5. The PS4 boards are not the same, so those stay a quote, and we do not take a PS4 by post.",
+        a: "Yes, in the shop. Original PS4, Slim, Pro and PS5. The PS4 boards are not the same, so those stay a quote, and we do not take a PS4 by post.",
       },
       {
         q: 'Do I need an appointment, and what should I send if I post it?',
@@ -386,7 +386,7 @@ export const EXTRA_HUBS: DeviceHub[] = [
       },
       {
         q: 'My PS5 keeps turning off, or the Xbox will not power on. Is that HDMI?',
-        a: "Prices are confirmed in store after we inspect your device. No. HDMI leaves the console running and the television black. Overheating, a random restart, a console that shuts down and stays off, and a console that will not turn on each have their own page. Those are quoted after a free look. A PS5 can also be posted for that port repair, and return postage is free. Xbox cannot.",
+        a: "No. HDMI leaves the console running and the television black. Overheating, a random restart, a console that shuts down and stays off, and a console that will not turn on each have their own page. Those are quoted after a free look. A PS5 can also be posted for that port repair, and return postage is free. Xbox cannot.",
       },
       {
         q: 'Will I lose my games?',
@@ -452,7 +452,7 @@ export const EXTRA_HUBS: DeviceHub[] = [
       },
       {
         q: 'Can you fit a new HDMI port?',
-        a: "Prices are confirmed in store after we inspect your device. When the socket is the fault, yes. When the fault is further into the board, a new socket would not fix it, and we will not fit one for show. PS4, PS4 Slim and PS4 Pro port repairs are still quoted after we see the console.",
+        a: "When the socket is the fault, yes. When the fault is further into the board, a new socket would not fix it, and we will not fit one for show. PS4, PS4 Slim and PS4 Pro port repairs are still quoted after we see the console.",
       },
       {
         q: 'Do you wipe the console?',
@@ -517,7 +517,7 @@ export const EXTRA_HUBS: DeviceHub[] = [
       },
       {
         q: 'Is a Series S with no picture worth repairing?',
-        a: "Prices are confirmed in store after we inspect your device. Often, yes. It only has HDMI for video, so a port fault looks terminal. The socket and the HDMI chip are different repairs, so a chip fault is quoted after we look.",
+        a: "Often, yes. It only has HDMI for video, so a port fault looks terminal. The socket and the HDMI chip are different repairs, so a chip fault is quoted after we look.",
       },
       {
         q: 'Can you recover my game saves?',

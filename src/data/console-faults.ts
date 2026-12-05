@@ -111,7 +111,7 @@ export const CONSOLE_FAULTS: Service[] = [
       },
       {
         q: 'Is a PS5 that keeps turning off an HDMI fault?',
-        a: "Prices are confirmed in store after we inspect your device. Not if the console itself is going off. HDMI leaves the PS5 running and the television black. A shutdown is quoted separately.",
+        a: "Not if the console itself is going off. HDMI leaves the PS5 running and the television black. A shutdown is quoted separately.",
       },
       {
         q: 'Will I lose my saves?',
@@ -483,7 +483,7 @@ export const CONSOLE_FAULTS: Service[] = [
       },
       {
         q: 'The controller turns on a console I cannot see. Is that this page?',
-        a: "Prices are confirmed in store after we inspect your device. Probably not. That is often HDMI: the Xbox is running and the television has no picture. Series S has no other video output, so it looks fatal.",
+        a: "Probably not. That is often HDMI: the Xbox is running and the television has no picture. Series S has no other video output, so it looks fatal.",
       },
       {
         q: 'Do you repair Series X, Series S and Xbox One?',

@@ -213,7 +213,7 @@ export const SERVICES: Service[] = [
       { model: 'MacBook Pro 15" (A1990, 2019)', modelSlug: 'macbook-pro-15-a1990', part: 'Top case with keyboard', price: "Quote", turnaround: '1–2 days' },
     ],
     faqs: [
-      { q: 'Can you fix one stuck key, or is it the whole keyboard?', a: "Prices are confirmed in store after we inspect your device. Often one key. We only quote a full keyboard when the mechanism or cable is actually dead." },
+      { q: 'Can you fix one stuck key, or is it the whole keyboard?', a: "Often one key. We only quote a full keyboard when the mechanism or cable is actually dead." },
       { q: 'I spilled coffee on it yesterday. What now?', a: 'Switch it off, do not charge it, and bring it in as soon as you can. Corrosion starts within hours. The keyboard may be the least of it — we check the board first.' },
       { q: 'Is the butterfly keyboard a known problem?', a: 'Yes, 2016–2019 models. Apple ran a service programme that has now ended. We still repair them, and where possible we fit the revised-generation part.' },
       { q: 'How long will I be without the laptop?', a: 'Top-case jobs are same day when the part is on the shelf, one to two working days otherwise. We tell you which before you leave it.' },
@@ -227,7 +227,7 @@ export const SERVICES: Service[] = [
     name: 'Logic board repair',
     title: 'MacBook logic board repair in Whitton',
     metaDescription:
-      "Component-level MacBook logic board repair under the microscope — dead machines, no-backlight, USB-C faults., Whitton High Street. No fix, no fee.",
+      "Component-level MacBook logic board repair under the microscope — dead machines, no-backlight, USB-C faults. Whitton High Street. No fix, no fee.",
     fromPrice: "Quote",
     turnaround: '2–5 days',
     faultLooksLike: [
@@ -372,7 +372,7 @@ export const SERVICES: Service[] = [
       { q: 'Can my M1/M2/M3 MacBook get more storage?', a: 'No — storage and memory are soldered on Apple silicon. Anyone claiming otherwise is mistaken. We can move you to a refurb with more storage and take yours in part-exchange.' },
       { q: 'Which MacBooks can be upgraded?', a: 'Roughly 2012–2017 models, plus the 2018–2020 Intel Airs and Pros for SSD only. Bring the serial or the model identifier and we will tell you at the counter.' },
       { q: 'Will I lose anything in the swap?', a: 'No. We clone the old drive completely and verify the clone boots before the old drive comes out.' },
-      { q: 'Is it worth it on a 2015 machine?', a: "Prices are confirmed in store after we inspect your device. If the screen hinges and battery are also tired, we will tell you honestly and show you a refurb instead." },
+      { q: 'Is it worth it on a 2015 machine?', a: "If the screen hinges and battery are also tired, we will tell you honestly and show you a refurb instead." },
     ],
   },
   // ----------------------------------------------------------- iPhone
@@ -383,7 +383,7 @@ export const SERVICES: Service[] = [
     name: 'Screen replacement',
     title: 'iPhone screen replacement in Whitton',
     metaDescription:
-      "iPhone screen replacement while you wait on Whitton High Street. iPhone 11 to 16, OLED-quality panels, Face ID preserved., 30–60 minutes. 3-month warranty.",
+      "iPhone screen replacement while you wait on Whitton High Street. iPhone 11 to 16, OLED-quality panels, Face ID preserved, 30–60 minutes. 3-month warranty.",
     fromPrice: "Quote",
     turnaround: '30–60 mins',
     faultLooksLike: [
@@ -427,7 +427,7 @@ export const SERVICES: Service[] = [
     name: 'Battery replacement',
     title: 'iPhone battery replacement in Whitton',
     metaDescription:
-      "iPhone battery replacement while you wait —, 20–40 minutes, Whitton High Street. Health read in front of you before we quote. 3-month warranty.",
+      "iPhone battery replacement while you wait, 20–40 minutes, Whitton High Street. Health read in front of you before we quote. 3-month warranty.",
     fromPrice: "Quote",
     turnaround: '20–40 mins',
     faultLooksLike: [
@@ -454,7 +454,7 @@ export const SERVICES: Service[] = [
     faqs: [
       { q: 'How much is an iPhone battery replacement?', a: "Prices are confirmed in store after we inspect your device. The health reading is free and takes a minute." },
       { q: 'Will my phone say the battery is non-genuine?', a: 'On iPhone XR and later, iOS shows a parts notice for any battery fitted outside Apple. Function and health reporting are unaffected after pairing. We tell you upfront.' },
-      { q: 'At what health percentage should I replace it?', a: "Prices are confirmed in store after we inspect your device. Apple considers under 80% consumed." },
+      { q: 'At what health percentage should I replace it?', a: "Apple considers under 80% consumed." },
       { q: 'How long does it take?', a: 'Twenty to forty minutes. Book ahead and we start when you walk in.' },
     ],
   },
@@ -490,8 +490,8 @@ export const SERVICES: Service[] = [
       { model: 'Charging IC (board-level)', part: 'Component-level', price: "Quote", turnaround: '1–2 days' },
     ],
     faqs: [
-      { q: 'My iPhone stopped charging. Is it definitely the port?', a: "Prices are confirmed in store after we inspect your device. No — and the difference matters. We test in that order, cheapest first." },
-      { q: 'Can you really fix it for free?', a: "Prices are confirmed in store after we inspect your device. If it is lint, yes." },
+      { q: 'My iPhone stopped charging. Is it definitely the port?', a: "No — and the difference matters. We test in that order, cheapest first." },
+      { q: 'Can you really fix it for free?', a: "If it is lint, yes. Clearing it takes a couple of minutes and costs nothing." },
       { q: 'How long does a port replacement take?', a: 'Forty-five minutes to an hour. The part also carries the main microphone, so we test calls and voice notes before you leave.' },
       { q: 'Wireless charging works but the cable does not. Port?', a: 'Almost always, yes — wireless uses a different circuit. The free check will confirm it.' },
     ],
@@ -564,7 +564,7 @@ export const SERVICES: Service[] = [
       { model: 'Rear lens glass only (module tests OK)', part: 'Lens cover', price: "Quote", turnaround: '20–30 mins' },
     ],
     faqs: [
-      { q: 'My photos are blurry — is that the camera or the lens?', a: "Prices are confirmed in store after we inspect your device. Often just the glass over the lens, especially after a drop." },
+      { q: 'My photos are blurry — is that the camera or the lens?', a: "Often just the glass over the lens, especially after a drop." },
       { q: 'Will Face ID still work after a front camera swap?', a: 'Yes — the TrueDepth module is paired and Face ID tested before you leave with it.' },
       { q: 'Can you fix just the ultra-wide or telephoto lens?', a: 'Each rear module is tested and replaced individually, so if only one lens has failed, that is the only one we quote.' },
       { q: 'How long does a camera replacement take?', a: '45 to 60 minutes, same as a battery. Book ahead and the module is on the bench when you arrive.' },
@@ -578,7 +578,7 @@ export const SERVICES: Service[] = [
     name: 'Screen replacement',
     title: 'iPad screen replacement in Whitton',
     metaDescription:
-      "iPad screen and digitiser replacement on Whitton High Street — all generations, glass-only and full-assembly options., 3-month warranty.",
+      "iPad screen and digitiser replacement on Whitton High Street — all generations, glass-only and full-assembly options. 3-month warranty.",
     fromPrice: "Quote",
     turnaround: 'Same day – 2 days',
     faultLooksLike: [
@@ -607,7 +607,7 @@ export const SERVICES: Service[] = [
       { q: 'The glass is cracked but the picture is fine. What does that cost?', a: "Prices are confirmed in store after we inspect your device. On Airs and Pros the glass and display are one laminated part, which is why those cost more." },
       { q: 'Will Touch ID still work?', a: 'Yes — your original home button or Touch ID sensor is transferred to the new screen. It is paired to your iPad and cannot be replaced with a new one.' },
       { q: 'How long does an iPad screen take?', a: 'Standard iPads same day; laminated models one to two days. We confirm when you book, because it depends on the part being on the shelf.' },
-      { q: 'Is it worth repairing an older iPad?', a: "Prices are confirmed in store after we inspect your device. We will say honestly if a model is past saving." },
+      { q: 'Is it worth repairing an older iPad?', a: "We will say honestly if a model is past saving." },
     ],
   },
   // ---------------------------------------------------------- Samsung
@@ -618,7 +618,7 @@ export const SERVICES: Service[] = [
     name: 'Screen replacement',
     title: 'Samsung Galaxy screen replacement in Whitton',
     metaDescription:
-      "Samsung Galaxy screen replacement on Whitton High Street — S and A series, genuine-service-pack displays with frame., same day. 3-month warranty.",
+      "Samsung Galaxy screen replacement on Whitton High Street — S and A series, genuine-service-pack displays with frame, same day. 3-month warranty.",
     fromPrice: "Quote",
     turnaround: 'Same day',
     faultLooksLike: [
@@ -655,7 +655,7 @@ export const SERVICES: Service[] = [
     name: 'Camera replacement',
     title: 'Samsung Galaxy camera replacement in Whitton',
     metaDescription:
-      "Samsung Galaxy rear or front camera module replaced on Whitton High Street — S and A series., same day. 3-month warranty.",
+      "Samsung Galaxy rear or front camera module replaced on Whitton High Street — S and A series, same day. 3-month warranty.",
     fromPrice: "Quote",
     turnaround: 'Same day',
     faultLooksLike: [
@@ -737,7 +737,7 @@ export const SERVICES: Service[] = [
     name: 'Hinge & casing repair',
     title: 'Laptop hinge and casing repair in Whitton',
     metaDescription:
-      "Broken laptop hinge? We rebuild mounting points and re-case rather than quoting a new lid. Dell, HP, Lenovo., Whitton High Street.",
+      "Broken laptop hinge? We rebuild mounting points and re-case rather than quoting a new lid. Dell, HP, Lenovo. Whitton High Street.",
     fromPrice: "Quote",
     turnaround: '1–3 days',
     faultLooksLike: [
@@ -841,7 +841,7 @@ export const DEVICE_HUBS: DeviceHub[] = [
       },
       {
         q: 'How long does a MacBook screen replacement take?',
-        a: "Prices are confirmed in store after we inspect your device. Most are a 2–4 hour, same-day job if you are in before midday and the assembly is on the shelf. Rarer lids can take one working day to source.",
+        a: "Most are a 2–4 hour, same-day job if you are in before midday and the assembly is on the shelf. Rarer lids can take one working day to source.",
       },
       {
         q: 'Do I need an appointment?',
@@ -861,7 +861,7 @@ export const DEVICE_HUBS: DeviceHub[] = [
       },
       {
         q: 'Do you repair liquid-damaged MacBooks?',
-        a: "Prices are confirmed in store after we inspect your device. Yes. Switch the machine off, do not charge it, and bring it in as it is. We ultrasonic-clean the board and inspect it under the microscope, then quote the repair. If it is not worth repairing, we will say so.",
+        a: "Yes. Switch the machine off, do not charge it, and bring it in as it is. We ultrasonic-clean the board and inspect it under the microscope, then quote the repair. If it is not worth repairing, we will say so.",
       },
     ],
   },
