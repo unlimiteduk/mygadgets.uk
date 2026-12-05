@@ -102,7 +102,7 @@ export const MODELS: Model[] = [
     ],
     partGrades: 'Soft-OLED aftermarket premium', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
-      { q: 'iPhone 14 Pro screen with Dynamic Island — repairable?', a: "Prices are confirmed in store after we inspect your device. The Dynamic Island is software, not a separate part; the whole display is replaced as one assembly." },
+      { q: 'iPhone 14 Pro screen with Dynamic Island — repairable?', a: "The Dynamic Island is software, not a separate part; the whole display is replaced as one assembly." },
     ],
   },
   {
@@ -219,7 +219,7 @@ export const MODELS: Model[] = [
     faqs: [
       { q: 'MacBook Air M1 screen replacement price?', a: "Prices are confirmed in store after we inspect your device. Back the same day if you are in before 12." },
       { q: 'MacBook Air M1 battery replacement cost?', a: "Prices are confirmed in store after we inspect your device. We show you the cycle count before and after." },
-      { q: 'Is an M1 Air still worth repairing?', a: "Prices are confirmed in store after we inspect your device. Yes." },
+      { q: 'Is an M1 Air still worth repairing?', a: "Yes." },
     ],
   },
   {
@@ -244,7 +244,7 @@ export const MODELS: Model[] = [
     ],
     partGrades: 'OEM-pull display assemblies, graded A', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
-      { q: 'MacBook Air M3 screen replacement?', a: "Prices are confirmed in store after we inspect your device. Midnight-finish lids show fingerprints — we clean and inspect the whole lid while it is on the bench." },
+      { q: 'MacBook Air M3 screen replacement?', a: "Midnight-finish lids show fingerprints — we clean and inspect the whole lid while it is on the bench." },
     ],
   },
   {
@@ -256,7 +256,7 @@ export const MODELS: Model[] = [
     ],
     partGrades: 'Aftermarket premium panels; named-brand NVMe drives', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
-      { q: 'Is a 2017 MacBook Air worth fixing?', a: "Prices are confirmed in store after we inspect your device. We will tell you honestly if your money is better spent on a refurb M1." },
+      { q: 'Is a 2017 MacBook Air worth fixing?', a: "We will tell you honestly if your money is better spent on a refurb M1." },
     ],
   },
   {
@@ -356,7 +356,7 @@ export const MODELS: Model[] = [
     ],
     partGrades: 'OEM-pull display assemblies, graded A', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
-      { q: 'M1 Max 16-inch screen replacement?', a: "Prices are confirmed in store after we inspect your device. We stock-check before you travel — call or WhatsApp and we will confirm the part." },
+      { q: 'M1 Max 16-inch screen replacement?', a: "We stock-check before you travel — call or WhatsApp and we will confirm the part." },
     ],
   },
   // ----------------------------------------------------------- iPad
@@ -392,7 +392,7 @@ export const MODELS: Model[] = [
     ],
     partGrades: 'Laminated assemblies, original-quality glass', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
-      { q: 'iPad Air 5 screen replacement?', a: "Prices are confirmed in store after we inspect your device. The Air display is laminated — glass and panel are one part — which is why it costs more than a standard iPad digitiser." },
+      { q: 'iPad Air 5 screen replacement?', a: "The Air display is laminated — glass and panel are one part — which is why it costs more than a standard iPad digitiser." },
     ],
   },
   {
@@ -425,7 +425,7 @@ export const MODELS: Model[] = [
     ],
     partGrades: 'Laminated assemblies', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
-      { q: 'iPad mini 6 screen replacement?', a: "Prices are confirmed in store after we inspect your device. The mini's jelly-scroll trait is normal, not damage — we will show you the difference." },
+      { q: 'iPad mini 6 screen replacement?', a: "The mini's jelly-scroll trait is normal, not damage — we will show you the difference." },
     ],
   },
   // ---------------------------------------------------------- Galaxy
@@ -522,7 +522,7 @@ export const MODELS: Model[] = [
     ],
     partGrades: 'Matched-spec assembly', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
-      { q: 'Is a Galaxy A13 worth a new screen?', a: "Prices are confirmed in store after we inspect your device. We check the rest of the phone over and tell you straight." },
+      { q: 'Is a Galaxy A13 worth a new screen?', a: "We check the rest of the phone over and tell you straight." },
     ],
   },
 ];
