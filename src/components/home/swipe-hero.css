@@ -1,0 +1,580 @@
+.swipe-hero {
+  --paper: #f1ece7;
+  --ink: #242421;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: min(860px, max(680px, 100svh));
+  min-height: 680px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  user-select: none;
+  /* Let a sideways finger-swipe reach the carousel. Vertical scrolling still works. */
+  touch-action: pan-y;
+}
+
+.swipe-bgs,
+.swipe-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.swipe-bg {
+  background: var(--c);
+  z-index: 0;
+  opacity: 0;
+}
+
+.swipe-bg.is-on {
+  z-index: 1;
+  opacity: 1;
+}
+
+.swipe-word {
+  position: absolute;
+  z-index: 1;
+  left: max(72px, calc((100% - 1280px) / 2 + 72px));
+  right: 0;
+  font-weight: 800;
+  font-size: 29vw;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  color: rgba(36, 36, 33, 0.045);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.swipe-word.is-on {
+  opacity: 1;
+}
+
+.swipe-frame {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 0 72px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+}
+
+.swipe-copycol {
+  grid-column: 1 / 6;
+  align-self: center;
+  position: relative;
+  z-index: 5;
+  min-width: 0;
+}
+
+.swipe-copies {
+  display: grid;
+}
+
+.swipe-copy {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.swipe-copy.is-on {
+  visibility: visible;
+  opacity: 1;
+}
+
+.swipe-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: rgba(36, 36, 33, 0.55);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.swipe-kicker::before {
+  content: "";
+  width: 16px;
+  height: 2px;
+  background: #ed1c24;
+  flex: none;
+}
+
+.swipe-hero .swipe-title {
+  margin: 14px 0 0;
+  color: var(--ink);
+  font-size: clamp(48px, calc(7.4vw - 20px), 88px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.swipe-title span {
+  display: block;
+}
+
+.swipe-hero .swipe-lede {
+  margin: 26px 0 0;
+  max-width: 36ch;
+  color: rgba(36, 36, 33, 0.68);
+  font-size: 19px;
+  font-weight: 450;
+  line-height: 1.5;
+}
+
+.swipe-mobile-pill {
+  display: none;
+}
+
+.swipe-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.swipe-cta .mg-pill {
+  box-shadow: none;
+  min-height: 48px;
+}
+
+.swipe-cta .mg-pill:hover {
+  transform: none;
+}
+
+.swipe-cta .mg-pill-solid {
+  background: var(--ink);
+  color: #f4f1ea;
+  box-shadow: none;
+}
+
+.swipe-cta .swipe-call {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(36, 36, 33, 0.2);
+  box-shadow: none;
+}
+
+.swipe-call-or {
+  display: none;
+}
+
+.swipe-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.swipe-arrow {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(36, 36, 33, 0.16);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.swipe-arrow svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+}
+
+.swipe-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.swipe-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(36, 36, 33, 0.22);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.swipe-dot i {
+  display: none;
+}
+
+.swipe-dot.is-on {
+  width: 42px;
+  background: rgba(36, 36, 33, 0.14);
+}
+
+.swipe-dot.is-on i {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.swipe-count {
+  margin: 0 0 0 4px;
+  color: rgba(36, 36, 33, 0.55);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.swipe-stage {
+  grid-column: 6 / 13;
+  align-self: center;
+  position: relative;
+  height: 60%;
+  min-width: 0;
+}
+
+.swipe-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.swipe-scene.is-on {
+  visibility: visible;
+}
+
+.swipe-shadow {
+  position: absolute;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.09);
+  filter: blur(24px);
+  pointer-events: none;
+  transition: opacity 380ms ease;
+}
+
+.swipe-scene:has(.swipe-matte.is-on) .swipe-shadow {
+  opacity: 0;
+}
+
+.swipe-clip {
+  position: absolute;
+  z-index: 0;
+  max-width: none;
+  pointer-events: none;
+  object-fit: fill;
+  opacity: 0;
+}
+
+.swipe-matte {
+  position: absolute;
+  z-index: 1;
+  max-width: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 380ms ease;
+}
+
+.swipe-matte.is-on {
+  opacity: 1;
+}
+
+.swipe-device {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 96.6%;
+  transform: translateX(-50%);
+  perspective: 1200px;
+}
+
+.swipe-tilt {
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.swipe-tilt picture,
+.swipe-tilt img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.swipe-tilt picture {
+  transition: opacity 380ms ease;
+}
+
+.swipe-scene:has(.swipe-matte.is-on) .swipe-tilt picture {
+  opacity: 0;
+}
+
+.swipe-glare {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: var(--cut);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-mode: alpha;
+  -webkit-mask-image: var(--cut);
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.swipe-glare i {
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(115deg, transparent 38%, #fff 50%, transparent 62%);
+}
+
+.swipe-pill {
+  position: absolute;
+  z-index: 3;
+  height: 32px;
+  margin: 0;
+  padding: 0 12px 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.swipe-pill svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.swipe-foot {
+  position: relative;
+  z-index: 3;
+  background: transparent;
+  border-top: 1px solid rgba(36, 36, 33, 0.12);
+  color: rgba(36, 36, 33, 0.68);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.swipe-hero .swipe-foot p {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  max-width: none;
+  margin: 0 auto;
+  padding: 14px 32px;
+  font-size: clamp(11.5px, 1.05vw, 13px);
+  white-space: nowrap;
+}
+
+.swipe-foot a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.swipe-foot a:hover {
+  color: var(--ink);
+}
+
+.swipe-foot-address-short {
+  display: none;
+}
+
+.swipe-foot-sep {
+  width: 3px;
+  height: 3px;
+  margin-inline: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.swipe-foot-mail {
+  display: inline-flex;
+  align-items: center;
+}
+
+.swipe-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (max-width: 860px) {
+  .swipe-hero {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .swipe-word {
+    display: none;
+  }
+
+  .swipe-frame {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    width: 100%;
+    padding: 0 20px 4px;
+  }
+
+  .swipe-stage {
+    order: -1;
+    width: 100%;
+    /* Match the first slide's fitted height so the copy does not jump when script measures the photo. */
+    height: min(40svh, calc((100vw - 40px) / 1.523));
+    margin-top: calc(78px + 16px);
+  }
+
+  .swipe-foot-mail,
+  .swipe-foot-sun,
+  .swipe-foot-address,
+  .swipe-foot-hours-sat {
+    display: none;
+  }
+
+  .swipe-foot-address-short {
+    display: inline;
+  }
+
+  .swipe-copycol {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+  }
+
+  /* Keep the existing arrows, dots and count in the first screen. Under the
+     buttons they sit below a phone viewport, so a short glance never sees them. */
+  .swipe-controls {
+    order: -1;
+    margin-top: 0;
+    margin-bottom: 18px;
+  }
+
+  .swipe-hero .swipe-title {
+    font-size: clamp(44px, 12vw, 64px);
+  }
+
+  .swipe-hero .swipe-lede {
+    font-size: 17px;
+  }
+
+  .swipe-pill {
+    display: none;
+  }
+
+  .swipe-mobile-pill {
+    display: inline-flex;
+    position: static;
+    opacity: 1;
+    margin-top: 14px;
+  }
+
+  .swipe-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .swipe-cta .mg-pill-solid {
+    width: 100%;
+    height: 52px;
+    min-height: 52px;
+  }
+
+  .swipe-cta .swipe-call {
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    justify-content: center;
+  }
+
+  .swipe-call-word {
+    display: none;
+  }
+
+  .swipe-call-or {
+    display: inline;
+  }
+
+  .swipe-hero .swipe-foot p {
+    flex-wrap: nowrap;
+    justify-content: center;
+    padding: 12px 12px 14px;
+    font-size: 11px;
+    letter-spacing: -0.011em;
+    white-space: nowrap;
+  }
+
+  .swipe-foot-sep {
+    margin-inline: 5px;
+  }
+}
+
+@media (max-width: 767px) {
+  .swipe-stage {
+    margin-top: calc(62px + 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-word,
+  .swipe-tilt,
+  .swipe-glare,
+  .swipe-copy,
+  .swipe-pill,
+  .swipe-clip,
+  .swipe-matte,
+  .swipe-shadow,
+  .swipe-tilt picture {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .swipe-clip,
+  .swipe-matte {
+    display: none;
+  }
+}

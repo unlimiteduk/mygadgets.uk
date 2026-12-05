@@ -1,5 +1,8 @@
 import { Link } from 'react-router';
-import Seo, { breadcrumbSchema } from '@/components/Seo';
+import DeviceDirectory from "@/components/DeviceDirectory";
+import RepairFinder from "@/components/RepairFinder";
+import Seo from '@/components/Seo';
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from '@/components/Layout';
 import Reveal from '@/components/Reveal';
 import Docket from '@/components/Docket';
@@ -12,21 +15,23 @@ export default function RepairsHub() {
     <Layout>
       <Seo
         title={`Computer, MacBook, laptop and console repairs | ${SITE.name}`}
-        description="MacBook, laptop, PlayStation, Xbox, iMac and PC repairs on Whitton High Street. PS5 and Xbox HDMI port repair is £70. Free diagnosis before any work."
+        description="MacBook, laptop, PlayStation, Xbox, iMac and PC repairs on Whitton High Street. Prices are provided in store after inspection. Free diagnosis before any work."
         path="/repairs/"
         schema={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Repairs', path: '/repairs/' }])}
       />
       <section className="container-12 section-pad">
         <Crumbs items={[{ name: 'Home', path: '/' }, { name: 'Repairs' }]} />
-        <div className="grid-12" style={{ marginBottom: 64 }}>
-          <div className="col-span-12 lg:col-span-8">
-            <h1 className="display-l" style={{ margin: 0, color: 'var(--bench-ink)' }}>Repairs, priced before we start</h1>
-            <p className="body-copy text-muted" style={{ fontSize: '1.125rem', marginTop: 20 }}>
-              Where a price is printed, that is the fitted price. PS5 and Xbox HDMI port repair is £70. A PS5 HDMI port can also be posted, repaired the same day it arrives, with free return postage. Overheating, random restarts, shutting down and no power are quoted after a free diagnosis, as are iMac, PC and some laptop jobs. If we cannot fix it, you pay nothing.
-            </p>
-          </div>
+        <div className="repair-directory-head">
+          <h1 className="display-l">Find your repair</h1>
+          <RepairFinder />
         </div>
-
+        <DeviceDirectory />
+        <section className="repair-directory-details">
+          <h2 className="h2">Repair services in Whitton</h2>
+            <p className="body-copy text-muted" style={{ fontSize: '1.125rem', marginTop: 20 }}>
+              We inspect the device and provide the price in store before work starts. A PS5 HDMI port can also be posted, repaired the same day it arrives, with free return postage. Overheating, random restarts, shutting down and no power are quoted after a free diagnosis, as are iMac, PC and some laptop jobs. If we cannot fix it, you pay nothing.
+            </p>
+        </section>
         {DEVICE_HUBS.map((d) => {
           const services = servicesByDevice(d.slug);
           return (
@@ -45,11 +50,12 @@ export default function RepairsHub() {
                   {services.map((s) => (
                     <div key={s.slug} className="col-span-12 md:col-span-6 lg:col-span-4">
                       <Docket
+                        image={s.photoImage}
                         id={s.slug.split('/').pop()!.slice(0, 6).toUpperCase()}
                         title={`${d.label} ${s.name.toLowerCase()}`}
                         href={`/repairs/${s.slug}/`}
                         rows={s.quoteOnly ? [
-                          { k: 'QUOTE', v: 'At the bench' },
+                          { k: 'QUOTE', v: 'Provided in store' },
                           { k: 'DIAGNOSIS', v: 'Free' },
                           { k: 'WARRANTY', v: SITE.repairsWarranty },
                         ] : [
@@ -79,10 +85,10 @@ export default function RepairsHub() {
         <Reveal>
           <div className="panel" style={{ padding: 32, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 20 }}>
             <div>
-              <h3 className="h3" style={{ margin: '0 0 6px', color: 'var(--bench-ink)' }}>Just want the numbers?</h3>
-              <p className="text-muted" style={{ margin: 0 }}>The full price list, filterable by device, on one page.</p>
+              <h3 className="h3" style={{ margin: '0 0 6px', color: 'var(--bench-ink)' }}>Bring your device in</h3>
+              <p className="text-muted" style={{ margin: 0 }}>We inspect the fault and provide the price in store before work starts.</p>
             </div>
-            <Link to="/repairs/prices/" className="btn btn-signal">Full price list →</Link>
+            <Link to="/repairs/prices/" className="btn btn-signal">Plan your repair visit →</Link>
           </div>
         </Reveal>
       </section>

@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router';
-import Seo, { breadcrumbSchema } from '@/components/Seo';
+import Seo from '@/components/Seo';
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from '@/components/Layout';
 import { DEVICE_HUBS } from '@/data/services';
 import ProgressBar from '@/components/booking/ProgressBar';
@@ -11,6 +12,7 @@ import PriceSummaryPanel from '@/components/booking/PriceSummaryPanel';
 import ConfirmationScreen from '@/components/booking/ConfirmationScreen';
 import type { BookingState } from '@/components/booking/types';
 import { SITE } from '@/data/site';
+import { useHydrated } from '@/hooks/use-hydrated';
 
 const EMPTY_STATE: BookingState = {
   deviceSlug: '',
@@ -39,15 +41,14 @@ function stateForPrefill(devicePrefill: string | null): BookingState {
 
 export default function Book() {
   const [params] = useSearchParams();
-  const devicePrefill = params.get('device');
+  const hydrated = useHydrated();
+  const devicePrefill = hydrated ? params.get('device') : null;
+  return <BookingFlow key={devicePrefill ?? ''} devicePrefill={devicePrefill} />;
+}
+
+function BookingFlow({ devicePrefill }: { devicePrefill: string | null }) {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
-  // The initial browser render must match the static /book/ HTML even
-  // when a visitor arrives through a URL containing ?device=... .
-  const [state, setState] = useState<BookingState>(EMPTY_STATE);
-  useEffect(() => {
-    setStep(1);
-    setState(stateForPrefill(devicePrefill));
-  }, [devicePrefill]);
+  const [state, setState] = useState<BookingState>(() => stateForPrefill(devicePrefill));
 
   const update = (patch: Partial<BookingState>) => setState((s) => ({ ...s, ...patch }));
 
@@ -66,7 +67,7 @@ export default function Book() {
     <Layout>
       <Seo
         title={`Book a repair — Whitton High Street | ${SITE.name}`}
-        description={`Book a repair at ${SITE.name}, Whitton High Street. Free diagnosis, fixed quote before any work, most repairs same day. Or WhatsApp us — same bench, same prices.`}
+        description={`Arrange a repair at ${SITE.name}, Whitton High Street. Free diagnosis, with prices provided in store after inspection and before work starts.`}
         path="/book/"
         schema={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Book', path: '/book/' }])}
       />
@@ -93,7 +94,7 @@ export default function Book() {
             <div style={{ position: 'sticky', top: 96 }}>
               <PriceSummaryPanel state={state} />
               <p className="small" style={{ marginTop: 14, color: '#6B7280' }}>
-                Rather WhatsApp? Send a photo of the damage and your model number and we'll come back with a price.
+                Rather WhatsApp? Send a photo of the damage and your model number to arrange a visit. We provide the price in store after inspection.
               </p>
             </div>
           </div>

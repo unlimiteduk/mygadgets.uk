@@ -19,6 +19,9 @@ interface DocketProps {
 }
 
 export default function Docket({ id, title, rows, href, className = '', image, imageAlt }: DocketProps) {
+  // Callers cut slugs to a fixed length, which can leave a dangling hyphen
+  // ("logic-board-repair" -> "LOGIC-"). Trim it so the ID reads cleanly.
+  const docketId = id.replace(/-+$/, '');
   const body = (
     <>
       {image && (
@@ -26,7 +29,7 @@ export default function Docket({ id, title, rows, href, className = '', image, i
           <img src={image} alt={imageAlt ?? ''} width={800} height={500} loading="lazy" decoding="async" />
         </figure>
       )}
-      <div className="docket-id">MG-{id}</div>
+      <div className="docket-id">MG-{docketId}</div>
       <div className="docket-body">
         <div className="docket-title">{title}</div>
         {rows.map((r) => (

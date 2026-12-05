@@ -1,11 +1,11 @@
 // ------------------------------------------------------------------
 // Repair services. Structured data, not page copy — the "CMS" layer.
-// Prices are realistic market figures; replace with the client's
-// signed-off price list before launch (brief §8, blocking item 3).
+// Repair prices are provided in store after inspection.
 // ------------------------------------------------------------------
 
 import { CONSOLE_FAULTS } from './console-faults';
 import { EXTRA_HUBS, EXTRA_SERVICES } from './extra-repairs';
+import { LAPTOP_HUB, LAPTOP_SERVICES } from './laptop-repairs';
 
 export interface PriceRow {
   model: string;
@@ -102,8 +102,8 @@ export const SERVICES: Service[] = [
     name: 'Screen replacement',
     title: 'MacBook screen replacement in Whitton',
     metaDescription:
-      'Cracked MacBook screen replaced on Whitton High Street, TW2. OEM-pull and premium aftermarket assemblies, most models back the same day. From £129.',
-    fromPrice: '£129',
+      "Cracked MacBook screen replaced on Whitton High Street, TW2. OEM-pull and premium aftermarket assemblies, most models back the same day.",
+    fromPrice: "Quote",
     turnaround: '2–4 hrs, same day',
     faultLooksLike: [
       'Cracked glass or a shattered corner, with or without image',
@@ -123,17 +123,17 @@ export const SERVICES: Service[] = [
     photoShot: 'Before / after — cracked MacBook lid next to the same machine with a fresh display, same angle',
     photoImage: '/images/macbook-screen-replacement.webp',
     priceTable: [
-      { model: 'MacBook Air 13" M1 (A2337)', modelSlug: 'macbook-air-m1-a2337', part: 'OEM-pull assembly', price: '£189', turnaround: '2–4 hrs' },
-      { model: 'MacBook Air 13" M2 (A2681)', modelSlug: 'macbook-air-m2-a2681', part: 'OEM-pull assembly', price: '£229', turnaround: 'Same day' },
-      { model: 'MacBook Pro 13" M1 (A2338)', modelSlug: 'macbook-pro-13-m1-a2338', part: 'OEM-pull assembly', price: '£219', turnaround: '2–4 hrs' },
-      { model: 'MacBook Pro 14" M3 (A2918)', modelSlug: 'macbook-pro-14-m3-a2918', part: 'OEM-pull assembly', price: '£389', turnaround: 'Same day' },
-      { model: 'MacBook Air 13" (A1466, 2017)', modelSlug: 'macbook-air-13-a1466', part: 'Aftermarket premium', price: '£129', turnaround: '2–4 hrs' },
+      { model: 'MacBook Air 13" M1 (A2337)', modelSlug: 'macbook-air-m1-a2337', part: 'OEM-pull assembly', price: "Quote", turnaround: '2–4 hrs' },
+      { model: 'MacBook Air 13" M2 (A2681)', modelSlug: 'macbook-air-m2-a2681', part: 'OEM-pull assembly', price: "Quote", turnaround: 'Same day' },
+      { model: 'MacBook Pro 13" M1 (A2338)', modelSlug: 'macbook-pro-13-m1-a2338', part: 'OEM-pull assembly', price: "Quote", turnaround: '2–4 hrs' },
+      { model: 'MacBook Pro 14" M3 (A2918)', modelSlug: 'macbook-pro-14-m3-a2918', part: 'OEM-pull assembly', price: "Quote", turnaround: 'Same day' },
+      { model: 'MacBook Air 13" (A1466, 2017)', modelSlug: 'macbook-air-13-a1466', part: 'Aftermarket premium', price: "Quote", turnaround: '2–4 hrs' },
     ],
     faqs: [
-      { q: 'How much is a MacBook Air M1 screen replacement?', a: '£189 with an OEM-pull assembly, fitted in two to four hours. That is the complete lid assembly — panel, glass, camera and hinges — not a bare panel swap.' },
+      { q: 'How much is a MacBook Air M1 screen replacement?', a: "Prices are confirmed in store after we inspect your device." },
       { q: 'Will I lose my data?', a: 'No. A screen replacement never touches the storage. Your Mac goes back exactly as it came in, down to the open tabs.' },
       { q: 'Do you keep True Tone working?', a: 'Yes, on models that support it. We transfer the display calibration data from your old assembly to the new one.' },
-      { q: 'Is it cheaper through Apple?', a: 'Rarely. Apple quotes for a full display assembly at their flat rate, which on an M1 Air typically runs well above £300. Our OEM-pull route is the same panel for less.' },
+      { q: 'Is it cheaper through Apple?', a: "Contact us to compare the repair options for your exact model before you decide. We explain the part options and confirm a quote before work starts." },
       { q: 'Can you fix it the same day?', a: 'If you are in before 12:00 and the assembly is on the shelf — it is for the common models — you collect the same afternoon. Rarer lids take one working day to source.' },
       { q: 'My screen flickers but has no crack. Is it the screen?', a: 'Sometimes it is the display cable, which is a cheaper fix. Diagnosis is free either way, and we quote before any work starts.' },
     ],
@@ -145,8 +145,8 @@ export const SERVICES: Service[] = [
     name: 'Battery replacement',
     title: 'MacBook battery replacement in Whitton',
     metaDescription:
-      'MacBook battery replacement from £89 on Whitton High Street. Cycle counts checked in front of you, genuine-spec cells, most models done in an hour. 3-month warranty.',
-    fromPrice: '£89',
+      "MacBook battery replacement on Whitton High Street. Cycle counts checked in front of you, genuine-spec cells, most models done in an hour. 3-month warranty.",
+    fromPrice: "Quote",
     turnaround: '60–90 mins',
     faultLooksLike: [
       '"Service Battery" or "Replace Soon" in the battery menu',
@@ -166,10 +166,10 @@ export const SERVICES: Service[] = [
     photoShot: 'Open MacBook bottom case — old swollen battery lifted free beside the new cell before fitting',
     photoImage: '/images/macbook-battery-replacement.webp',
     priceTable: [
-      { model: 'MacBook Air 13" M1 (A2337)', modelSlug: 'macbook-air-m1-a2337', part: 'Genuine-spec cell', price: '£99', turnaround: '60–90 mins' },
-      { model: 'MacBook Pro 13" M1 (A2338)', modelSlug: 'macbook-pro-13-m1-a2338', part: 'Genuine-spec cell', price: '£109', turnaround: '60–90 mins' },
-      { model: 'MacBook Pro 16" (A2141, 2019)', modelSlug: 'macbook-pro-16-a2141', part: 'Genuine-spec cell', price: '£149', turnaround: 'Same day' },
-      { model: 'MacBook Air 13" (A1466, 2017)', modelSlug: 'macbook-air-13-a1466', part: 'Genuine-spec cell', price: '£89', turnaround: '60 mins' },
+      { model: 'MacBook Air 13" M1 (A2337)', modelSlug: 'macbook-air-m1-a2337', part: 'Genuine-spec cell', price: "Quote", turnaround: '60–90 mins' },
+      { model: 'MacBook Pro 13" M1 (A2338)', modelSlug: 'macbook-pro-13-m1-a2338', part: 'Genuine-spec cell', price: "Quote", turnaround: '60–90 mins' },
+      { model: 'MacBook Pro 16" (A2141, 2019)', modelSlug: 'macbook-pro-16-a2141', part: 'Genuine-spec cell', price: "Quote", turnaround: 'Same day' },
+      { model: 'MacBook Air 13" (A1466, 2017)', modelSlug: 'macbook-air-13-a1466', part: 'Genuine-spec cell', price: "Quote", turnaround: '60 mins' },
     ],
     faqs: [
       { q: 'How do I know it is the battery and not the charger?', a: 'Bring both in. We test the charger, the port and the battery at the counter — free — and you only pay for what is actually faulty.' },
@@ -187,8 +187,8 @@ export const SERVICES: Service[] = [
     name: 'Keyboard replacement',
     title: 'MacBook keyboard replacement in Whitton',
     metaDescription:
-      'Sticky, dead or repeating MacBook keys? Keyboard and top-case replacement from £119, Whitton High Street. Butterfly and scissor mechanisms both repaired. 3-month warranty.',
-    fromPrice: '£119',
+      "Sticky, dead or repeating MacBook keys? Keyboard and top-case replacement, Whitton High Street. Butterfly and scissor mechanisms both repaired. 3-month warranty.",
+    fromPrice: "Quote",
     turnaround: 'Same day – 2 days',
     faultLooksLike: [
       'Keys repeating, missing letters, or needing a hard press',
@@ -208,12 +208,12 @@ export const SERVICES: Service[] = [
     photoShot: 'Top case swap — worn keyboard beside the replacement top case, keys macro',
     photoImage: '/images/macbook-keyboard-replacement.webp',
     priceTable: [
-      { model: 'MacBook Air 13" M1 (A2337)', modelSlug: 'macbook-air-m1-a2337', part: 'Top case with keyboard', price: '£159', turnaround: 'Same day' },
-      { model: 'MacBook Pro 13" (A1708, 2017)', modelSlug: 'macbook-pro-13-a1708', part: 'Keyboard, scissor', price: '£119', turnaround: '1–2 days' },
-      { model: 'MacBook Pro 15" (A1990, 2019)', modelSlug: 'macbook-pro-15-a1990', part: 'Top case with keyboard', price: '£189', turnaround: '1–2 days' },
+      { model: 'MacBook Air 13" M1 (A2337)', modelSlug: 'macbook-air-m1-a2337', part: 'Top case with keyboard', price: "Quote", turnaround: 'Same day' },
+      { model: 'MacBook Pro 13" (A1708, 2017)', modelSlug: 'macbook-pro-13-a1708', part: 'Keyboard, scissor', price: "Quote", turnaround: '1–2 days' },
+      { model: 'MacBook Pro 15" (A1990, 2019)', modelSlug: 'macbook-pro-15-a1990', part: 'Top case with keyboard', price: "Quote", turnaround: '1–2 days' },
     ],
     faqs: [
-      { q: 'Can you fix one stuck key, or is it the whole keyboard?', a: 'Often one key. Butterfly keys especially can be cleaned or re-capped for £25–£40. We only quote a full keyboard when the mechanism or cable is actually dead.' },
+      { q: 'Can you fix one stuck key, or is it the whole keyboard?', a: "Often one key. We only quote a full keyboard when the mechanism or cable is actually dead." },
       { q: 'I spilled coffee on it yesterday. What now?', a: 'Switch it off, do not charge it, and bring it in as soon as you can. Corrosion starts within hours. The keyboard may be the least of it — we check the board first.' },
       { q: 'Is the butterfly keyboard a known problem?', a: 'Yes, 2016–2019 models. Apple ran a service programme that has now ended. We still repair them, and where possible we fit the revised-generation part.' },
       { q: 'How long will I be without the laptop?', a: 'Top-case jobs are same day when the part is on the shelf, one to two working days otherwise. We tell you which before you leave it.' },
@@ -227,8 +227,8 @@ export const SERVICES: Service[] = [
     name: 'Logic board repair',
     title: 'MacBook logic board repair in Whitton',
     metaDescription:
-      'Component-level MacBook logic board repair under the microscope — dead machines, no-backlight, USB-C faults. From £149, Whitton High Street. No fix, no fee.',
-    fromPrice: '£149',
+      "Component-level MacBook logic board repair under the microscope — dead machines, no-backlight, USB-C faults. Whitton High Street. No fix, no fee.",
+    fromPrice: "Quote",
     turnaround: '2–5 days',
     faultLooksLike: [
       'Completely dead — no chime, no fan, no sign of life on any charger',
@@ -248,13 +248,13 @@ export const SERVICES: Service[] = [
     photoShot: 'Macro — logic board under the microscope, probing a suspect component',
     photoImage: '/images/macbook-logic-board-repair.webp',
     priceTable: [
-      { model: 'Backlight circuit repair', part: 'Component-level', price: '£149', turnaround: '2–3 days' },
-      { model: 'USB-C / charging fault', part: 'Component-level', price: '£169', turnaround: '2–3 days' },
-      { model: 'Dead board, no power', part: 'Component-level', price: '£189–£249', turnaround: '3–5 days' },
-      { model: 'Liquid-damaged board', part: 'Component-level', price: 'From £199', turnaround: '3–5 days' },
+      { model: 'Backlight circuit repair', part: 'Component-level', price: "Quote", turnaround: '2–3 days' },
+      { model: 'USB-C / charging fault', part: 'Component-level', price: "Quote", turnaround: '2–3 days' },
+      { model: 'Dead board, no power', part: 'Component-level', price: "Quote", turnaround: '3–5 days' },
+      { model: 'Liquid-damaged board', part: 'Component-level', price: "Quote", turnaround: '3–5 days' },
     ],
     faqs: [
-      { q: 'Apple told me the board needs replacing for £600+. Can you do better?', a: 'Usually, yes. Apple replaces boards; we repair them. Most "dead board" faults are a handful of components. The diagnosis is free, so the worst case is you know for certain.' },
+      { q: "Can you repair the board instead of replacing it?", a: 'Usually, yes. Apple replaces boards; we repair them. Most "dead board" faults are a handful of components. The diagnosis is free, so the worst case is you know for certain.' },
       { q: 'What is component-level repair?', a: 'Identifying the exact failed chip or component on the board and replacing just that part under a microscope, rather than swapping the whole logic board.' },
       { q: 'Will my data survive?', a: 'On modern MacBooks the storage is on the board, so repairing your board is usually the only route to your data. That is exactly why we repair rather than replace.' },
       { q: 'How long does board repair take?', a: 'Two to five working days depending on the fault. We give you a firm quote after the bench diagnosis, usually within 24 hours of drop-off.' },
@@ -268,8 +268,8 @@ export const SERVICES: Service[] = [
     name: 'Liquid damage',
     title: 'MacBook liquid damage repair in Whitton',
     metaDescription:
-      'Spilled on your MacBook? Switch it off and bring it to Whitton High Street. Ultrasonic cleaning, microscope board repair, from £99 assessment applied to the repair. No fix, no fee.',
-    fromPrice: '£99',
+      "Spilled on your MacBook? Switch it off and bring it to Whitton High Street. Ultrasonic cleaning and microscope board repair, with a quote before work begins.",
+    fromPrice: "Quote",
     turnaround: '2–5 days',
     faultLooksLike: [
       'Spill just happened — machine on or off, wet or apparently dry',
@@ -284,14 +284,14 @@ export const SERVICES: Service[] = [
       'Keyboard, battery and trackpad are inspected as well as the board — liquid rarely stops at one component.',
     ],
     parts:
-      'Whatever the liquid actually damaged — from a £2 fuse to a keyboard or a display cable. We replace only what fails inspection, and show you the corrosion photos.',
+      "Whatever the liquid actually damaged — from a fuse to a keyboard or a display cable. We replace only what fails inspection, and show you the corrosion photos.",
     warranty: '3 months on the repaired circuits. Because liquid damage can have delayed effects, the warranty covers the specific circuits we repaired.',
     photoShot: 'Macro — corrosion being cleaned from a logic board with isopropyl and a brush',
     photoImage: '/images/macbook-liquid-damage.webp',
     priceTable: [
-      { model: 'Assessment + ultrasonic clean', part: 'Bench service', price: '£99', turnaround: '24–48 hrs' },
-      { model: 'Board-level repair after spill', part: 'Component-level', price: 'From £199', turnaround: '3–5 days' },
-      { model: 'Keyboard/top case after spill', part: 'Matched part', price: 'From £119', turnaround: '1–2 days' },
+      { model: 'Assessment + ultrasonic clean', part: 'Bench service', price: "Quote", turnaround: '24–48 hrs' },
+      { model: 'Board-level repair after spill', part: 'Component-level', price: "Quote", turnaround: '3–5 days' },
+      { model: 'Keyboard/top case after spill', part: 'Matched part', price: "Quote", turnaround: '1–2 days' },
     ],
     faqs: [
       { q: 'I just spilled something. What do I do right now?', a: 'Power off, unplug, do not charge it, do not put it in rice. Bring it in as soon as possible — same day if you can. Speed is the single biggest factor in the outcome.' },
@@ -308,8 +308,8 @@ export const SERVICES: Service[] = [
     name: 'Data recovery',
     title: 'MacBook data recovery in Whitton',
     metaDescription:
-      'Data recovery from dead and liquid-damaged MacBooks on Whitton High Street. Board-level work, your files back on a drive. No data, no fee. From £129.',
-    fromPrice: '£129',
+      "Data recovery from dead and liquid-damaged MacBooks on Whitton High Street. Board-level work, your files back on a drive. No data, no fee.",
+    fromPrice: "Quote",
     turnaround: '2–7 days',
     faultLooksLike: [
       'MacBook dead or damaged and the only copy of something lives on it',
@@ -327,9 +327,9 @@ export const SERVICES: Service[] = [
     photoShot: 'Failed drive connected to the recovery dock, progress bar mid-read',
     photoImage: '/images/macbook-data-recovery.webp',
     priceTable: [
-      { model: 'Logical recovery (drive mounts)', part: 'Bench service', price: '£129', turnaround: '2–3 days' },
-      { model: 'Board-level recovery (dead machine)', part: 'Component-level', price: '£249–£399', turnaround: '3–7 days' },
-      { model: 'Liquid-damaged machine', part: 'Component-level', price: 'From £299', turnaround: '3–7 days' },
+      { model: 'Logical recovery (drive mounts)', part: 'Bench service', price: "Quote", turnaround: '2–3 days' },
+      { model: 'Board-level recovery (dead machine)', part: 'Component-level', price: "Quote", turnaround: '3–7 days' },
+      { model: 'Liquid-damaged machine', part: 'Component-level', price: "Quote", turnaround: '3–7 days' },
     ],
     faqs: [
       { q: 'Can you get data off a completely dead MacBook?', a: 'Usually, yes. Because the storage is encrypted to the logic board, we repair the board far enough to boot and image it. Success rates are high when the machine has not been through a failed repair attempt first.' },
@@ -346,8 +346,8 @@ export const SERVICES: Service[] = [
     name: 'SSD & RAM upgrades',
     title: 'MacBook SSD and RAM upgrades in Whitton',
     metaDescription:
-      'Speed up an older MacBook: SSD upgrades, RAM upgrades on serviceable models, macOS migration included. Whitton High Street, from £79 fitted. 3-month warranty.',
-    fromPrice: '£79',
+      "Speed up an older MacBook: SSD upgrades, RAM upgrades on serviceable models, macOS migration included. Whitton High Street. 3-month warranty.",
+    fromPrice: "Quote",
     turnaround: 'Same day',
     faultLooksLike: [
       'Beachballing on every click, minutes to boot',
@@ -364,15 +364,15 @@ export const SERVICES: Service[] = [
     photoShot: 'New SSD module being seated into the logic board slot, macro',
     photoImage: '/images/macbook-ssd-upgrade.webp',
     priceTable: [
-      { model: '512GB SSD, cloned + fitted', part: 'Named-brand NVMe', price: '£129', turnaround: 'Same day' },
-      { model: '1TB SSD, cloned + fitted', part: 'Named-brand NVMe', price: '£179', turnaround: 'Same day' },
-      { model: 'RAM 8GB → 16GB (serviceable models)', part: 'Matched SODIMM', price: '£79', turnaround: 'Same day' },
+      { model: '512GB SSD, cloned + fitted', part: 'Named-brand NVMe', price: "Quote", turnaround: 'Same day' },
+      { model: '1TB SSD, cloned + fitted', part: 'Named-brand NVMe', price: "Quote", turnaround: 'Same day' },
+      { model: 'RAM 8GB → 16GB (serviceable models)', part: 'Matched SODIMM', price: "Quote", turnaround: 'Same day' },
     ],
     faqs: [
       { q: 'Can my M1/M2/M3 MacBook get more storage?', a: 'No — storage and memory are soldered on Apple silicon. Anyone claiming otherwise is mistaken. We can move you to a refurb with more storage and take yours in part-exchange.' },
       { q: 'Which MacBooks can be upgraded?', a: 'Roughly 2012–2017 models, plus the 2018–2020 Intel Airs and Pros for SSD only. Bring the serial or the model identifier and we will tell you at the counter.' },
       { q: 'Will I lose anything in the swap?', a: 'No. We clone the old drive completely and verify the clone boots before the old drive comes out.' },
-      { q: 'Is it worth it on a 2015 machine?', a: 'If the machine otherwise does what you need, an SSD is the best £129 you can spend on it. If the screen hinges and battery are also tired, we will tell you honestly and show you a refurb instead.' },
+      { q: 'Is it worth it on a 2015 machine?', a: "If the screen hinges and battery are also tired, we will tell you honestly and show you a refurb instead." },
     ],
   },
   // ----------------------------------------------------------- iPhone
@@ -383,8 +383,8 @@ export const SERVICES: Service[] = [
     name: 'Screen replacement',
     title: 'iPhone screen replacement in Whitton',
     metaDescription:
-      'iPhone screen replacement while you wait on Whitton High Street. iPhone 11 to 16, OLED-quality panels, Face ID preserved. From £59, 30–60 minutes. 3-month warranty.',
-    fromPrice: '£59',
+      "iPhone screen replacement while you wait on Whitton High Street. iPhone 11 to 16, OLED-quality panels, Face ID preserved, 30–60 minutes. 3-month warranty.",
+    fromPrice: "Quote",
     turnaround: '30–60 mins',
     faultLooksLike: [
       'Cracked glass, touch still working — or not',
@@ -403,16 +403,16 @@ export const SERVICES: Service[] = [
     warranty: '3 months on the display and fitting. New drops are not covered — we can fit a case and glass while you wait.',
     photoImage: '/images/phone-screen-repair.webp',
     priceTable: [
-      { model: 'iPhone 16 / 16 Pro', modelSlug: 'iphone-16', part: 'Soft OLED', price: 'From £149', turnaround: '45–60 mins' },
-      { model: 'iPhone 15 / 15 Pro', modelSlug: 'iphone-15', part: 'Soft OLED', price: 'From £139', turnaround: '45–60 mins' },
-      { model: 'iPhone 14', modelSlug: 'iphone-14', part: 'Soft OLED', price: '£119', turnaround: '30–45 mins' },
-      { model: 'iPhone 13', modelSlug: 'iphone-13', part: 'Soft OLED', price: '£99', turnaround: '30–45 mins' },
-      { model: 'iPhone 12', modelSlug: 'iphone-12', part: 'Soft OLED', price: '£89', turnaround: '30–45 mins' },
-      { model: 'iPhone 11', modelSlug: 'iphone-11', part: 'LCD premium', price: '£59', turnaround: '30 mins' },
-      { model: 'iPhone XR', modelSlug: 'iphone-xr', part: 'LCD premium', price: '£59', turnaround: '30 mins' },
+      { model: 'iPhone 16 / 16 Pro', modelSlug: 'iphone-16', part: 'Soft OLED', price: "Quote", turnaround: '45–60 mins' },
+      { model: 'iPhone 15 / 15 Pro', modelSlug: 'iphone-15', part: 'Soft OLED', price: "Quote", turnaround: '45–60 mins' },
+      { model: 'iPhone 14', modelSlug: 'iphone-14', part: 'Soft OLED', price: "Quote", turnaround: '30–45 mins' },
+      { model: 'iPhone 13', modelSlug: 'iphone-13', part: 'Soft OLED', price: "Quote", turnaround: '30–45 mins' },
+      { model: 'iPhone 12', modelSlug: 'iphone-12', part: 'Soft OLED', price: "Quote", turnaround: '30–45 mins' },
+      { model: 'iPhone 11', modelSlug: 'iphone-11', part: 'LCD premium', price: "Quote", turnaround: '30 mins' },
+      { model: 'iPhone XR', modelSlug: 'iphone-xr', part: 'LCD premium', price: "Quote", turnaround: '30 mins' },
     ],
     faqs: [
-      { q: 'How much is an iPhone 13 screen replacement?', a: '£99 with a soft-OLED panel, fitted in about 40 minutes. iPhone 12 is £89, iPhone 11 is £59.' },
+      { q: 'How much is an iPhone 13 screen replacement?', a: "Prices are confirmed in store after we inspect your device." },
       { q: 'Will Face ID still work?', a: 'Yes. Your original Face ID components are transferred to the new screen. That pairing is why we do not rush the job.' },
       { q: 'Will I get a "non-genuine part" warning?', a: 'On iPhone 11 and later, iOS shows a parts notification for any non-Apple display — including ones fitted by excellent independent shops. It does not affect function and disappears from the lock screen after a few days. We tell you this before you book, not after.' },
       { q: 'Genuine Apple screen or aftermarket?', a: 'We explain both. Apple-sourced displays cost substantially more; our soft-OLED panels match the original closely at a much lower price. You choose, and the docket records what was fitted.' },
@@ -427,8 +427,8 @@ export const SERVICES: Service[] = [
     name: 'Battery replacement',
     title: 'iPhone battery replacement in Whitton',
     metaDescription:
-      'iPhone battery replacement while you wait — from £39, 20–40 minutes, Whitton High Street. Health read in front of you before we quote. 3-month warranty.',
-    fromPrice: '£39',
+      "iPhone battery replacement while you wait, 20–40 minutes, Whitton High Street. Health read in front of you before we quote. 3-month warranty.",
+    fromPrice: "Quote",
     turnaround: '20–40 mins',
     faultLooksLike: [
       'Battery health under 85% in Settings → Battery',
@@ -446,15 +446,15 @@ export const SERVICES: Service[] = [
     photoShot: 'Old swollen iPhone battery lifted free beside the new cell, adhesive tabs visible',
     photoImage: '/images/iphone-battery-replacement.webp',
     priceTable: [
-      { model: 'iPhone 15 / 16 series', modelSlug: 'iphone-15', part: 'Spec cell', price: '£59', turnaround: '30–40 mins' },
-      { model: 'iPhone 13 / 14 series', modelSlug: 'iphone-13', part: 'Spec cell', price: '£49', turnaround: '30 mins' },
-      { model: 'iPhone 11 / 12 series', modelSlug: 'iphone-11', part: 'Spec cell', price: '£45', turnaround: '20–30 mins' },
-      { model: 'iPhone XR / XS', modelSlug: 'iphone-xr', part: 'Spec cell', price: '£39', turnaround: '20–30 mins' },
+      { model: 'iPhone 15 / 16 series', modelSlug: 'iphone-15', part: 'Spec cell', price: "Quote", turnaround: '30–40 mins' },
+      { model: 'iPhone 13 / 14 series', modelSlug: 'iphone-13', part: 'Spec cell', price: "Quote", turnaround: '30 mins' },
+      { model: 'iPhone 11 / 12 series', modelSlug: 'iphone-11', part: 'Spec cell', price: "Quote", turnaround: '20–30 mins' },
+      { model: 'iPhone XR / XS', modelSlug: 'iphone-xr', part: 'Spec cell', price: "Quote", turnaround: '20–30 mins' },
     ],
     faqs: [
-      { q: 'How much is an iPhone battery replacement?', a: 'From £39 for older models, £49–£59 for recent ones, fitted while you wait. The health reading is free and takes a minute.' },
+      { q: 'How much is an iPhone battery replacement?', a: "Prices are confirmed in store after we inspect your device. The health reading is free and takes a minute." },
       { q: 'Will my phone say the battery is non-genuine?', a: 'On iPhone XR and later, iOS shows a parts notice for any battery fitted outside Apple. Function and health reporting are unaffected after pairing. We tell you upfront.' },
-      { q: 'At what health percentage should I replace it?', a: 'Apple considers under 80% consumed. In practice, if the runtime is annoying you, it is time — a £45 battery beats a £900 phone.' },
+      { q: 'At what health percentage should I replace it?', a: "Apple considers under 80% consumed." },
       { q: 'How long does it take?', a: 'Twenty to forty minutes. Book ahead and we start when you walk in.' },
     ],
   },
@@ -465,8 +465,8 @@ export const SERVICES: Service[] = [
     name: 'Charging port repair',
     title: 'iPhone charging port repair in Whitton',
     metaDescription:
-      'iPhone not charging? Port cleaned or replaced while you wait on Whitton High Street. Free cable-and-lint check first — half of them need nothing else. From £39.',
-    fromPrice: '£39',
+      "iPhone not charging? Port cleaned or replaced while you wait on Whitton High Street. Free cable-and-lint check first — half of them need nothing else.",
+    fromPrice: "Quote",
     turnaround: '30–60 mins',
     faultLooksLike: [
       'Cable only charges at a certain angle',
@@ -485,13 +485,13 @@ export const SERVICES: Service[] = [
     photoImage: '/images/iphone-charging-port-repair.webp',
     priceTable: [
       { model: 'Port clean + test', part: 'Bench service', price: 'Free', turnaround: '5 mins' },
-      { model: 'iPhone 11–13 charge port flex', modelSlug: 'iphone-13', part: 'OEM-spec flex', price: '£49', turnaround: '45–60 mins' },
-      { model: 'iPhone 14–16 charge port flex', modelSlug: 'iphone-14', part: 'OEM-spec flex', price: '£59', turnaround: '45–60 mins' },
-      { model: 'Charging IC (board-level)', part: 'Component-level', price: 'From £89', turnaround: '1–2 days' },
+      { model: 'iPhone 11–13 charge port flex', modelSlug: 'iphone-13', part: 'OEM-spec flex', price: "Quote", turnaround: '45–60 mins' },
+      { model: 'iPhone 14–16 charge port flex', modelSlug: 'iphone-14', part: 'OEM-spec flex', price: "Quote", turnaround: '45–60 mins' },
+      { model: 'Charging IC (board-level)', part: 'Component-level', price: "Quote", turnaround: '1–2 days' },
     ],
     faqs: [
-      { q: 'My iPhone stopped charging. Is it definitely the port?', a: 'No — and the difference matters. Lint is free to fix, a port is £49–£59, a charging IC is board work. We test in that order, cheapest first.' },
-      { q: 'Can you really fix it for free?', a: 'If it is lint, yes. We would rather you tell three people the shop fixed your phone for nothing than charge you £39 for two minutes with a pick.' },
+      { q: 'My iPhone stopped charging. Is it definitely the port?', a: "No — and the difference matters. We test in that order, cheapest first." },
+      { q: 'Can you really fix it for free?', a: "If it is lint, yes. Clearing it takes a couple of minutes and costs nothing." },
       { q: 'How long does a port replacement take?', a: 'Forty-five minutes to an hour. The part also carries the main microphone, so we test calls and voice notes before you leave.' },
       { q: 'Wireless charging works but the cable does not. Port?', a: 'Almost always, yes — wireless uses a different circuit. The free check will confirm it.' },
     ],
@@ -503,8 +503,8 @@ export const SERVICES: Service[] = [
     name: 'Back glass replacement',
     title: 'iPhone back glass replacement in Whitton',
     metaDescription:
-      'Shattered iPhone back glass replaced properly — laser-separated, not chiselled. Whitton High Street, from £59, same day. 3-month warranty.',
-    fromPrice: '£59',
+      "Shattered iPhone back glass replaced properly — laser-separated, not chiselled. Whitton High Street, same day. 3-month warranty.",
+    fromPrice: "Quote",
     turnaround: 'Same day',
     faultLooksLike: [
       'Shattered back panel, camera lenses exposed or at risk',
@@ -521,9 +521,9 @@ export const SERVICES: Service[] = [
     photoShot: 'Before / after — cracked iPhone back glass beside the same phone with a fresh panel',
     photoImage: '/images/iphone-back-glass-replacement.webp',
     priceTable: [
-      { model: 'iPhone 11 / 12', modelSlug: 'iphone-12', part: 'Back glass, laser-separated', price: '£59', turnaround: 'Same day' },
-      { model: 'iPhone 13 / 14', modelSlug: 'iphone-13', part: 'Back glass, laser-separated', price: '£69', turnaround: 'Same day' },
-      { model: 'iPhone 15 / 16', modelSlug: 'iphone-15', part: 'Back glass, laser-separated', price: '£89', turnaround: 'Same day' },
+      { model: 'iPhone 11 / 12', modelSlug: 'iphone-12', part: 'Back glass, laser-separated', price: "Quote", turnaround: 'Same day' },
+      { model: 'iPhone 13 / 14', modelSlug: 'iphone-13', part: 'Back glass, laser-separated', price: "Quote", turnaround: 'Same day' },
+      { model: 'iPhone 15 / 16', modelSlug: 'iphone-15', part: 'Back glass, laser-separated', price: "Quote", turnaround: 'Same day' },
     ],
     faqs: [
       { q: 'Is back glass worth fixing?', a: 'Yes, and sooner rather than later — cracks let dust and moisture straight onto the wireless coil and camera. It is also the difference between a phone you can trade in and one you cannot.' },
@@ -539,8 +539,8 @@ export const SERVICES: Service[] = [
     name: 'Camera replacement',
     title: 'iPhone camera replacement in Whitton',
     metaDescription:
-      'iPhone rear or front camera replaced on Whitton High Street — blurry, black, or cracked lens fixed same day. From £69. 3-month warranty.',
-    fromPrice: '£69',
+      "iPhone rear or front camera replaced on Whitton High Street — blurry, black, or cracked lens fixed same day. 3-month warranty.",
+    fromPrice: "Quote",
     turnaround: '45–60 mins',
     faultLooksLike: [
       'Blurry, foggy, or completely black photos',
@@ -558,13 +558,13 @@ export const SERVICES: Service[] = [
     photoShot: 'Macro — camera module being seated back into the iPhone housing',
     photoImage: '/images/iphone-camera-replacement.webp',
     priceTable: [
-      { model: 'iPhone 11–13 rear camera', modelSlug: 'iphone-13', part: 'OEM-pull module', price: '£69', turnaround: '45–60 mins' },
-      { model: 'iPhone 14–16 rear camera', modelSlug: 'iphone-14', part: 'OEM-pull module', price: '£89', turnaround: '45–60 mins' },
-      { model: 'Front (TrueDepth/Face ID) camera', modelSlug: 'iphone-13', part: 'OEM-pull module', price: '£79', turnaround: '45–60 mins' },
-      { model: 'Rear lens glass only (module tests OK)', part: 'Lens cover', price: '£29', turnaround: '20–30 mins' },
+      { model: 'iPhone 11–13 rear camera', modelSlug: 'iphone-13', part: 'OEM-pull module', price: "Quote", turnaround: '45–60 mins' },
+      { model: 'iPhone 14–16 rear camera', modelSlug: 'iphone-14', part: 'OEM-pull module', price: "Quote", turnaround: '45–60 mins' },
+      { model: 'Front (TrueDepth/Face ID) camera', modelSlug: 'iphone-13', part: 'OEM-pull module', price: "Quote", turnaround: '45–60 mins' },
+      { model: 'Rear lens glass only (module tests OK)', part: 'Lens cover', price: "Quote", turnaround: '20–30 mins' },
     ],
     faqs: [
-      { q: 'My photos are blurry — is that the camera or the lens?', a: 'Often just the glass over the lens, especially after a drop. We test the module first; if it is only the cover glass, that is £29, not a full £69–£89 module.' },
+      { q: 'My photos are blurry — is that the camera or the lens?', a: "Often just the glass over the lens, especially after a drop." },
       { q: 'Will Face ID still work after a front camera swap?', a: 'Yes — the TrueDepth module is paired and Face ID tested before you leave with it.' },
       { q: 'Can you fix just the ultra-wide or telephoto lens?', a: 'Each rear module is tested and replaced individually, so if only one lens has failed, that is the only one we quote.' },
       { q: 'How long does a camera replacement take?', a: '45 to 60 minutes, same as a battery. Book ahead and the module is on the bench when you arrive.' },
@@ -578,8 +578,8 @@ export const SERVICES: Service[] = [
     name: 'Screen replacement',
     title: 'iPad screen replacement in Whitton',
     metaDescription:
-      'iPad screen and digitiser replacement on Whitton High Street — all generations, glass-only and full-assembly options. From £69, 3-month warranty.',
-    fromPrice: '£69',
+      "iPad screen and digitiser replacement on Whitton High Street — all generations, glass-only and full-assembly options. 3-month warranty.",
+    fromPrice: "Quote",
     turnaround: 'Same day – 2 days',
     faultLooksLike: [
       'Cracked glass but the picture is fine — a digitiser-only job on most iPads',
@@ -597,17 +597,17 @@ export const SERVICES: Service[] = [
     photoShot: 'Before / after — cracked iPad digitiser beside the same iPad with a fresh screen',
     photoImage: '/images/ipad-screen-replacement.webp',
     priceTable: [
-      { model: 'iPad 9th / 10th gen (digitiser)', modelSlug: 'ipad-10', part: 'Digitiser glass', price: '£79', turnaround: 'Same day' },
-      { model: 'iPad 7th / 8th gen (digitiser)', modelSlug: 'ipad-9', part: 'Digitiser glass', price: '£69', turnaround: 'Same day' },
-      { model: 'iPad Air 4 / 5 (laminated)', modelSlug: 'ipad-air-5', part: 'Laminated assembly', price: '£149', turnaround: '1–2 days' },
-      { model: 'iPad Pro 11" (laminated)', modelSlug: 'ipad-pro-11', part: 'Laminated assembly', price: '£189', turnaround: '1–2 days' },
-      { model: 'iPad mini 6 (laminated)', modelSlug: 'ipad-mini-6', part: 'Laminated assembly', price: '£139', turnaround: '1–2 days' },
+      { model: 'iPad 9th / 10th gen (digitiser)', modelSlug: 'ipad-10', part: 'Digitiser glass', price: "Quote", turnaround: 'Same day' },
+      { model: 'iPad 7th / 8th gen (digitiser)', modelSlug: 'ipad-9', part: 'Digitiser glass', price: "Quote", turnaround: 'Same day' },
+      { model: 'iPad Air 4 / 5 (laminated)', modelSlug: 'ipad-air-5', part: 'Laminated assembly', price: "Quote", turnaround: '1–2 days' },
+      { model: 'iPad Pro 11" (laminated)', modelSlug: 'ipad-pro-11', part: 'Laminated assembly', price: "Quote", turnaround: '1–2 days' },
+      { model: 'iPad mini 6 (laminated)', modelSlug: 'ipad-mini-6', part: 'Laminated assembly', price: "Quote", turnaround: '1–2 days' },
     ],
     faqs: [
-      { q: 'The glass is cracked but the picture is fine. What does that cost?', a: 'On standard iPads, that is a digitiser-only job — £69–£79. On Airs and Pros the glass and display are one laminated part, which is why those cost more.' },
+      { q: 'The glass is cracked but the picture is fine. What does that cost?', a: "Prices are confirmed in store after we inspect your device. On Airs and Pros the glass and display are one laminated part, which is why those cost more." },
       { q: 'Will Touch ID still work?', a: 'Yes — your original home button or Touch ID sensor is transferred to the new screen. It is paired to your iPad and cannot be replaced with a new one.' },
       { q: 'How long does an iPad screen take?', a: 'Standard iPads same day; laminated models one to two days. We confirm when you book, because it depends on the part being on the shelf.' },
-      { q: 'Is it worth repairing an older iPad?', a: 'A £69 digitiser on an iPad 8 that does everything the family needs is money well spent. We will say honestly if a model is past saving.' },
+      { q: 'Is it worth repairing an older iPad?', a: "We will say honestly if a model is past saving." },
     ],
   },
   // ---------------------------------------------------------- Samsung
@@ -618,8 +618,8 @@ export const SERVICES: Service[] = [
     name: 'Screen replacement',
     title: 'Samsung Galaxy screen replacement in Whitton',
     metaDescription:
-      'Samsung Galaxy screen replacement on Whitton High Street — S and A series, genuine-service-pack displays with frame. From £69, same day. 3-month warranty.',
-    fromPrice: '£69',
+      "Samsung Galaxy screen replacement on Whitton High Street — S and A series, genuine-service-pack displays with frame, same day. 3-month warranty.",
+    fromPrice: "Quote",
     turnaround: 'Same day',
     faultLooksLike: [
       'Cracked glass with or without display damage',
@@ -636,10 +636,10 @@ export const SERVICES: Service[] = [
     warranty: '3 months on display and fitting.',
     photoImage: '/images/phone-screen-repair.webp',
     priceTable: [
-      { model: 'Galaxy S23 / S24', modelSlug: 'galaxy-s23', part: 'Service pack with frame', price: '£189', turnaround: 'Same day' },
-      { model: 'Galaxy S21 / S22', modelSlug: 'galaxy-s22', part: 'Service pack with frame', price: '£159', turnaround: 'Same day' },
-      { model: 'Galaxy A54 / A55', modelSlug: 'galaxy-a54', part: 'Matched assembly', price: '£89', turnaround: 'Same day' },
-      { model: 'Galaxy A13 / A14', modelSlug: 'galaxy-a14', part: 'Matched assembly', price: '£69', turnaround: 'Same day' },
+      { model: 'Galaxy S23 / S24', modelSlug: 'galaxy-s23', part: 'Service pack with frame', price: "Quote", turnaround: 'Same day' },
+      { model: 'Galaxy S21 / S22', modelSlug: 'galaxy-s22', part: 'Service pack with frame', price: "Quote", turnaround: 'Same day' },
+      { model: 'Galaxy A54 / A55', modelSlug: 'galaxy-a54', part: 'Matched assembly', price: "Quote", turnaround: 'Same day' },
+      { model: 'Galaxy A13 / A14', modelSlug: 'galaxy-a14', part: 'Matched assembly', price: "Quote", turnaround: 'Same day' },
     ],
     faqs: [
       { q: 'Why is a Samsung screen more than an iPhone one?', a: 'Because we fit Samsung service-pack assemblies — the genuine display with a new frame. The part itself costs more; the result is factory-standard. Cheaper bare-panel options exist and we will quote them if you ask.' },
@@ -655,8 +655,8 @@ export const SERVICES: Service[] = [
     name: 'Camera replacement',
     title: 'Samsung Galaxy camera replacement in Whitton',
     metaDescription:
-      'Samsung Galaxy rear or front camera module replaced on Whitton High Street — S and A series. From £79, same day. 3-month warranty.',
-    fromPrice: '£79',
+      "Samsung Galaxy rear or front camera module replaced on Whitton High Street — S and A series, same day. 3-month warranty.",
+    fromPrice: "Quote",
     turnaround: 'Same day',
     faultLooksLike: [
       'Blurry, dark, or completely black camera preview',
@@ -673,13 +673,13 @@ export const SERVICES: Service[] = [
     warranty: '3 months on the module and fitting.',
     photoShot: 'Macro — camera module being seated into a Samsung Galaxy housing',
     priceTable: [
-      { model: 'Galaxy S23 / S24 rear module', modelSlug: 'galaxy-s23', part: 'Matched module', price: '£99', turnaround: 'Same day' },
-      { model: 'Galaxy S21 / S22 rear module', modelSlug: 'galaxy-s22', part: 'Matched module', price: '£89', turnaround: 'Same day' },
-      { model: 'Galaxy A-series rear module', modelSlug: 'galaxy-a54', part: 'Matched module', price: '£79', turnaround: 'Same day' },
-      { model: 'Front camera, any series', part: 'Matched module', price: '£69', turnaround: 'Same day' },
+      { model: 'Galaxy S23 / S24 rear module', modelSlug: 'galaxy-s23', part: 'Matched module', price: "Quote", turnaround: 'Same day' },
+      { model: 'Galaxy S21 / S22 rear module', modelSlug: 'galaxy-s22', part: 'Matched module', price: "Quote", turnaround: 'Same day' },
+      { model: 'Galaxy A-series rear module', modelSlug: 'galaxy-a54', part: 'Matched module', price: "Quote", turnaround: 'Same day' },
+      { model: 'Front camera, any series', part: 'Matched module', price: "Quote", turnaround: 'Same day' },
     ],
     faqs: [
-      { q: 'How much is a Samsung camera repair?', a: 'From £79 for A-series, £89–£99 for S-series rear modules, £69 for a front camera — same day when the part is on the shelf.' },
+      { q: 'How much is a Samsung camera repair?', a: "Prices are confirmed in store after we inspect your device." },
       { q: 'Is it always the whole camera module?', a: 'Not always. If the sensor tests fine and it is only the lens glass cracked, we quote the cheaper lens-only fix where the phone allows it.' },
       { q: 'Will autofocus and stabilisation still work?', a: 'Yes — autofocus and OIS are tested against a chart before the phone leaves the bench.' },
       { q: 'Do you fix water-damaged cameras?', a: 'Often, if caught early. Bring it in for a free diagnosis — corrosion on the sensor connector is common and sometimes cleanable rather than needing a new module.' },
@@ -693,8 +693,8 @@ export const SERVICES: Service[] = [
     name: 'Screen replacement',
     title: 'Laptop screen replacement in Whitton (Dell, HP, Lenovo)',
     metaDescription:
-      'Windows laptop screen replacement — Dell, HP, Lenovo, ASUS, Acer. Most panels sourced next day, fitted in an hour. From £79, Whitton High Street. 3-month warranty.',
-    fromPrice: '£79',
+      "Windows laptop screen replacement for Dell, HP, Lenovo, ASUS, Acer and MSI. Most panels are sourced next working day and fitted in about an hour.",
+    fromPrice: "Quote",
     turnaround: 'Next day most models',
     faultLooksLike: [
       'Cracked or shattered panel',
@@ -712,16 +712,22 @@ export const SERVICES: Service[] = [
     photoShot: 'Before / after — cracked laptop screen beside the same machine with a fresh panel',
     photoImage: '/images/laptop-screen-replacement.webp',
     priceTable: [
-      { model: 'Standard 15.6" FHD non-touch', part: 'Matched panel', price: '£79', turnaround: 'Next day' },
-      { model: '14" FHD (Dell/HP/Lenovo)', part: 'Matched panel', price: '£85', turnaround: 'Next day' },
-      { model: 'Touchscreen assembly', part: 'Matched assembly', price: 'From £119', turnaround: '1–2 days' },
+      { model: 'Standard 15.6" FHD non-touch', part: 'Matched panel', price: "Quote", turnaround: 'Next day' },
+      { model: '14" FHD (Dell/HP/Lenovo)', part: 'Matched panel', price: "Quote", turnaround: 'Next day' },
+      { model: 'Touchscreen assembly', part: 'Matched assembly', price: "Quote", turnaround: '1–2 days' },
       { model: 'High-refresh / OLED panels', part: 'Matched panel', price: 'Quoted on part no.', turnaround: '1–3 days' },
     ],
     faqs: [
-      { q: 'How much is a laptop screen replacement?', a: 'Most standard 15.6-inch non-touch panels are £79 fitted. Touchscreens and OLED panels cost more — send us the model sticker and we quote exactly.' },
+      { q: 'How much is a laptop screen replacement?', a: "Prices are confirmed in store after we inspect your device. Touchscreens and OLED panels cost more — send us the model sticker and we quote exactly." },
       { q: 'How long will I be without it?', a: 'The panel usually arrives next working day and fitting takes an hour. Common panels are sometimes on the shelf for same-day.' },
-      { q: 'Do you fix Dell/HP/Lenovo specifically?', a: 'Yes — those three are the bulk of what we see, along with ASUS, Acer and Microsoft Surface (Surface screens are a different job; ask us first).' },
+      { q: 'Do you fix Dell, HP and Lenovo specifically?', a: 'Yes. Those three are the bulk of what we see, along with ASUS, Acer and MSI. We order the panel from the part number on the back of the screen.' },
       { q: 'Can you match my exact screen?', a: 'Yes. We order by the part number printed on your panel, so resolution, connector and brightness match the original.' },
+    ],
+    related: [
+      { href: '/repairs/laptop/', label: 'All Windows laptop repairs' },
+      { href: '/repairs/laptop/battery-replacement/', label: 'Laptop battery replacement' },
+      { href: '/repairs/laptop/hinge-repair/', label: 'Laptop hinge and casing repair' },
+      { href: '/blog/laptop-screen-cracked-hp-dell-lenovo-twickenham/', label: 'HP, Dell and Lenovo cracked screens' },
     ],
   },
   {
@@ -731,8 +737,8 @@ export const SERVICES: Service[] = [
     name: 'Hinge & casing repair',
     title: 'Laptop hinge and casing repair in Whitton',
     metaDescription:
-      'Broken laptop hinge? We rebuild mounting points and re-case rather than quoting a new lid. Dell, HP, Lenovo. From £69, Whitton High Street.',
-    fromPrice: '£69',
+      "Broken laptop hinge? We rebuild mounting points and re-case rather than quoting a new lid. Dell, HP, Lenovo. Whitton High Street.",
+    fromPrice: "Quote",
     turnaround: '1–3 days',
     faultLooksLike: [
       'Lid creaks, cracks or separates when you open it',
@@ -743,22 +749,28 @@ export const SERVICES: Service[] = [
     whatWeDo: [
       'Nine times out of ten the hinge is fine — the plastic mounting points in the lid or base have sheared. We rebuild the mounts with structural epoxy and brass inserts, which is stronger than the original moulding.',
       'Where the casing itself is too far gone, we source a replacement lid or palm-rest and transfer everything over.',
-      'Catching it early matters: a £69 mount rebuild becomes a screen replacement once the twisting lid cracks the panel.',
+      "Catching it early matters: a mount rebuild becomes a screen replacement once the twisting lid cracks the panel.",
     ],
     parts: 'Brass thread inserts, structural epoxy, and replacement casings where needed — quoted separately and honestly.',
     warranty: '3 months on the repair.',
     photoShot: 'Macro — a laptop hinge mechanism open, old hinge beside the replacement',
     photoImage: '/images/laptop-hinge-repair.webp',
     priceTable: [
-      { model: 'Mount-point rebuild (one side)', part: 'Brass inserts + epoxy', price: '£69', turnaround: '1–2 days' },
-      { model: 'Mount-point rebuild (both sides)', part: 'Brass inserts + epoxy', price: '£89', turnaround: '1–2 days' },
-      { model: 'Replacement lid / palm-rest', part: 'Replacement casing', price: 'From £99', turnaround: '2–3 days' },
+      { model: 'Mount-point rebuild (one side)', part: 'Brass inserts + epoxy', price: "Quote", turnaround: '1–2 days' },
+      { model: 'Mount-point rebuild (both sides)', part: 'Brass inserts + epoxy', price: "Quote", turnaround: '1–2 days' },
+      { model: 'Replacement lid / palm-rest', part: 'Replacement casing', price: "Quote", turnaround: '2–3 days' },
     ],
     faqs: [
       { q: 'My laptop lid is cracking at the corner when I open it. Urgent?', a: 'Yes. Every open twists the screen a little more. Stop using the lid where you can and bring it in — the mount rebuild is cheap, the screen it will eventually crack is not.' },
       { q: 'Can you fix it without replacing the whole lid?', a: 'Usually. We rebuild the broken plastic mounts with brass inserts — stronger than the original. Only shattered casings need a replacement part.' },
-      { q: 'Which brands do you see most?', a: 'HP and Lenovo consumer models are the repeat offenders, but the repair is the same across Dell, ASUS and Acer.' },
+      { q: 'Which brands do you see most?', a: 'HP and Lenovo consumer models are the repeat offenders, but the repair is the same across Dell, ASUS, Acer and MSI.' },
       { q: 'How long does it take?', a: 'One to three days — the epoxy needs a proper cure, and we will not rush that.' },
+    ],
+    related: [
+      { href: '/repairs/laptop/', label: 'All Windows laptop repairs' },
+      { href: '/repairs/laptop/screen-replacement/', label: 'Laptop screen replacement' },
+      { href: '/repairs/laptop/keyboard-replacement/', label: 'Laptop keyboard replacement' },
+      { href: '/repairs/laptop/battery-replacement/', label: 'Laptop battery replacement' },
     ],
   },
   {
@@ -768,8 +780,8 @@ export const SERVICES: Service[] = [
     name: 'Virus removal & tune-up',
     title: 'Virus removal and laptop tune-up in Whitton',
     metaDescription:
-      'Malware removal, scam pop-ups cleaned, slow laptops tuned up properly — not wiped unless it has to be. Whitton High Street, £59 flat. Data kept.',
-    fromPrice: '£59',
+      "Malware removal, scam pop-ups cleaned and slow laptops tuned up on Whitton High Street. Contact us for a quote. Your data is kept where possible.",
+    fromPrice: "Quote",
     turnaround: 'Same day – 24 hrs',
     faultLooksLike: [
       'Pop-ups claiming infection, or a browser that opens pages you never asked for',
@@ -787,9 +799,9 @@ export const SERVICES: Service[] = [
     photoShot: 'Laptop screen mid-scan, clean desktop visible, no personal content',
     photoImage: '/images/laptop-virus-removal.webp',
     priceTable: [
-      { model: 'Malware removal + tune-up', part: 'Bench service', price: '£59', turnaround: 'Same day' },
-      { model: 'Scam aftermath check + secure', part: 'Bench service', price: '£59', turnaround: 'Same day' },
-      { model: 'Full reinstall + data migration', part: 'Bench service', price: '£89', turnaround: '24 hrs' },
+      { model: 'Malware removal + tune-up', part: 'Bench service', price: "Quote", turnaround: 'Same day' },
+      { model: 'Scam aftermath check + secure', part: 'Bench service', price: "Quote", turnaround: 'Same day' },
+      { model: 'Full reinstall + data migration', part: 'Bench service', price: "Quote", turnaround: '24 hrs' },
     ],
     faqs: [
       { q: 'A pop-up says my computer is infected and to call Microsoft. Is it real?', a: 'No. Microsoft never shows a phone number in a pop-up. Do not call it, do not pay, close the browser and bring the laptop in if anything was clicked or installed.' },
@@ -797,8 +809,15 @@ export const SERVICES: Service[] = [
       { q: 'I gave a caller remote access. What should I do?', a: 'Bring the laptop in, and from a different device change your banking and email passwords. We will remove what they installed and check for anything left running.' },
       { q: 'Why is my laptop suddenly so slow?', a: 'Often junkware and a startup list grown out of control rather than a virus — the tune-up fixes both, and you get the machine back the same day in most cases.' },
     ],
+    related: [
+      { href: '/repairs/laptop/windows-reinstall/', label: 'Windows reinstall' },
+      { href: '/repairs/laptop/ssd-upgrade/', label: 'Laptop SSD upgrade' },
+      { href: '/repairs/laptop/overheating-fan-cleaning/', label: 'Laptop fan cleaning' },
+      { href: '/blog/laptop-slow-or-overheating-windows-laptop-servicing-whitton/', label: 'Slow or overheating Windows laptops' },
+    ],
   },
   ...EXTRA_SERVICES,
+  ...LAPTOP_SERVICES,
   ...CONSOLE_FAULTS,
 ];
 
@@ -814,15 +833,15 @@ export const DEVICE_HUBS: DeviceHub[] = [
     title: 'MacBook repair in Whitton, Twickenham',
     h1: 'MacBook repair in Whitton, Twickenham',
     metaDescription:
-      'MacBook repair at 23 High Street, Whitton, Twickenham. Screens from £129, often the same day, batteries from £89, SSD upgrades from £79, data recovery from £129. Free diagnosis and a 3-month warranty.',
+      "MacBook repair at 23 High Street, Whitton, Twickenham. Screens, batteries, SSD upgrades and data recovery. Free diagnosis and a written quote before work starts.",
     faqs: [
       {
         q: 'How much does MacBook repair cost in Twickenham?',
-        a: 'It depends on the job and the exact model. MacBook screen replacement starts from £129, battery replacement from £89, keyboard replacement from £119, logic-board repair from £149, liquid-damage assessment from £99, data recovery from £129, and SSD or RAM upgrades from £79. Diagnosis is free, and you get a written quote before we start.',
+        a: "Prices are confirmed in store after we inspect your device. It depends on the job and the exact model. Diagnosis is free, and you get a written quote before we start.",
       },
       {
         q: 'How long does a MacBook screen replacement take?',
-        a: 'Most are a 2–4 hour, same-day job if you are in before midday and the assembly is on the shelf. A MacBook Air M1 (A2337) with an OEM-pull assembly is £189. Rarer lids can take one working day to source.',
+        a: "Most are a 2–4 hour, same-day job if you are in before midday and the assembly is on the shelf. Rarer lids can take one working day to source.",
       },
       {
         q: 'Do I need an appointment?',
@@ -842,50 +861,19 @@ export const DEVICE_HUBS: DeviceHub[] = [
       },
       {
         q: 'Do you repair liquid-damaged MacBooks?',
-        a: 'Yes. Switch the machine off, do not charge it, and bring it in as it is. We ultrasonic-clean the board and inspect it under the microscope, then quote the repair. Assessment starts from £99, and that is applied to the repair if you go ahead. If it is not worth repairing, we will say so.',
+        a: "Yes. Switch the machine off, do not charge it, and bring it in as it is. We ultrasonic-clean the board and inspect it under the microscope, then quote the repair. If it is not worth repairing, we will say so.",
       },
     ],
   },
-  {
-    slug: 'laptop',
-    label: 'Windows laptops',
-    blurb: 'Screens, hinges, SSD upgrades, data recovery and tune-ups for Dell, HP, Lenovo, ASUS and Acer.',
-    title: 'Laptop repair in Whitton, Twickenham',
-    h1: 'Laptop repair in Whitton, Twickenham',
-    metaDescription:
-      'Laptop repair in Whitton and Twickenham. Windows laptop screens from £79, SSD upgrades, hinges and data recovery. Free diagnosis at 23 High Street. Call 020 8847 4747 or 07918 440326.',
-    faqs: [
-      {
-        q: 'How much is a Windows laptop screen replacement?',
-        a: 'From £79, depending on the exact panel. We repair Dell, HP, Lenovo, ASUS, Acer and other common makes. Diagnosis is free, and we quote before fitting the screen. There is a written 3-month warranty on the part and the fitting.',
-      },
-      {
-        q: 'How long will I be without my laptop?',
-        a: 'Most laptop screens are sourced next day and fitted in about an hour once the panel is in. SSD upgrades are often finished the same day after we clone your drive. Timing is confirmed after we see the machine and the part.',
-      },
-      {
-        q: 'Do I need to book?',
-        a: 'No. Walk in at 23 High Street, Whitton, Twickenham TW2 7LB, Monday to Friday 9am–6pm or Saturday 10:30am–5pm. A message with the make, model and a photo of the fault helps us check the panel before you travel.',
-      },
-      {
-        q: 'Will I lose my files?',
-        a: 'A screen replacement does not touch your storage. For an SSD upgrade we clone the old drive and check that the clone boots before the old drive comes out. If the drive itself has failed, that becomes a data-recovery job, and if we cannot recover the files you need, you pay nothing.',
-      },
-      {
-        q: 'Do you also repair MacBooks?',
-        a: 'Yes. MacBook repairs have their own pages, including screen replacement from £129 and SSD upgrades on serviceable Intel models. Apple silicon MacBooks cannot have storage upgraded.',
-      },
-      {
-        q: 'What warranty do you give?',
-        a: 'A written 3-month warranty on the repair. Full terms are on the warranty page.',
-      },
-    ],
-  },
+  LAPTOP_HUB,
+  ...EXTRA_HUBS,
   { slug: 'iphone', label: 'iPhone', blurb: 'Screens, batteries, charge ports and back glass — most while you wait.' },
   { slug: 'samsung', label: 'Samsung Galaxy', blurb: 'Service-pack screen assemblies for S and A series, same day.' },
   { slug: 'ipad', label: 'iPad', blurb: 'Digitiser and laminated screen replacement across all generations.' },
-  ...EXTRA_HUBS,
-];
+ ];
+
+// All repairs are quoted after diagnosis.
+SERVICES.forEach((service) => { service.quoteOnly = true; });
 
 export function servicesByDevice(device: string): Service[] {
   return SERVICES.filter((s) => s.device === device);

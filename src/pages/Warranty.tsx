@@ -1,4 +1,6 @@
-import Seo, { breadcrumbSchema } from '@/components/Seo';
+import { Link } from "react-router";
+import Seo from '@/components/Seo';
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from '@/components/Layout';
 import Reveal from '@/components/Reveal';
 import Docket from '@/components/Docket';
@@ -8,8 +10,8 @@ export default function Warranty() {
   return (
     <Layout>
       <Seo
-        title={`Warranty — repairs ${SITE.repairsWarranty}, refurbished ${SITE.refurbWarranty} | ${SITE.name}`}
-        description="Every repair carries a written 3-month warranty; every refurbished Mac carries 6 months. What is covered, what is not, and how a claim actually works."
+        title={`Warranty — ${SITE.repairsWarranty} on repairs and refurbished devices | ${SITE.name}`}
+        description={`Repairs and refurbished Macs both carry a written ${SITE.repairsWarranty} warranty. What is covered, what is not, and how a claim works.`}
         path="/warranty/"
         schema={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Warranty', path: '/warranty/' }])}
       />
@@ -22,8 +24,8 @@ export default function Warranty() {
             </p>
 
             {[
-              ['Repairs — 3 months', 'Covers the part we fitted and the work we did. If the same fault returns through a defect in the part or our fitting, we put it right free. It does not cover new physical damage, liquid damage after the repair, or unrelated faults — we will show you the difference if it ever matters.'],
-              ['Refurbished devices — 6 months', 'Covers hardware failure in normal use, including the battery holding within 10% of its listed health. It does not cover drops, spills or software you install. Batteries are consumables, but ours are bench-verified before sale and warranted like everything else.'],
+              [`Repairs — ${SITE.repairsWarranty}`, 'Covers the part we fitted and the work we did. If the same fault returns through a defect in the part or our fitting, we put it right free. It does not cover new physical damage, liquid damage after the repair, or unrelated faults — we will show you the difference if it ever matters.'],
+              [`Refurbished devices — ${SITE.refurbWarranty}`, 'Covers hardware failure in normal use, including the battery holding within 10% of its listed health. It does not cover drops, spills or software you install. Batteries are consumables, but ours are bench-verified before sale and warranted like everything else.'],
               ['Liquid-damage repairs', 'Covered for the specific circuits we repaired, for 3 months. Liquid can have delayed effects elsewhere, and we say that plainly rather than hiding it.'],
               ['How a claim works', 'Bring the device and the docket (or just your name — we keep the records). We test it on the bench while you wait where we can. If it is our part or our work, it is fixed free, prioritised over new work.'],
             ].map(([h, p]) => (
@@ -37,7 +39,7 @@ export default function Warranty() {
 
             <Reveal>
               <p className="small" style={{ color: '#6B7280', marginTop: 24 }}>
-                Your statutory rights under the Consumer Rights Act 2015 sit alongside all of this and are unaffected by it. Full written terms are provided with every docket and are available in the shop.
+                Your statutory rights under the Consumer Rights Act 2015 sit alongside all of this and are unaffected by it. Full written terms are provided with every docket and are available in the shop. See also the <Link to="/terms/">terms</Link> and the <Link to="/privacy-policy/">privacy policy</Link>.
               </p>
             </Reveal>
           </div>

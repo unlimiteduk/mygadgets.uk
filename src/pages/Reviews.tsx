@@ -1,44 +1,41 @@
 import { ArrowUpRight, Star } from "lucide-react";
 import { Link } from "react-router";
-import Seo, {
-  aggregateRatingSchema,
-  breadcrumbSchema,
-  visibleReviewSchema,
-} from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import GoogleReviewCard from "@/components/GoogleReviewCard";
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import { SITE } from "@/data/site";
-import { GOOGLE_RATING, GOOGLE_REVIEWS } from "@/data/reviews";
+import { GOOGLE_REVIEWS } from "@/data/reviews";
+import { useGoogleRating } from "@/components/useGoogleRating";
 
 export default function Reviews() {
+  const rating = useGoogleRating();
+  const score = rating.average.toFixed(1);
   return (
     <Layout>
       <Seo
-        title={`Reviews of My Gadgets Whitton, Twickenham — ${GOOGLE_RATING.average.toFixed(1)} from ${GOOGLE_RATING.count} Google reviews`}
-        description={`${GOOGLE_RATING.average.toFixed(1)} stars from ${GOOGLE_RATING.count} Google reviews for ${SITE.name}. Read customer experiences of our local repair shop at 23 High Street, Whitton, Twickenham.`}
+        title={`${SITE.name} reviews: ${score} stars from ${rating.count} on Google`}
+        description={`Rated ${score} from ${rating.count} Google reviews. Read what customers say about repairs and refurbished MacBooks at 23 High Street, Whitton, Twickenham.`}
         path="/reviews/"
         schema={[
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Reviews", path: "/reviews/" },
           ]),
-          aggregateRatingSchema(),
-          ...visibleReviewSchema(GOOGLE_REVIEWS),
         ]}
       />
       <section className="container-12 section-pad lg-reviews-page">
         <div className="lg-reviews-intro">
           <div>
-            <p className="lg-eyebrow">LOCAL PEOPLE. HAPPY DEVICES.</p>
             <h1 className="display-l">
               Kind words.
               <br />
               From our customers.
             </h1>
             <p className="lg-reviews-lede">
-              The {GOOGLE_RATING.average.toFixed(1)} rating from{" "}
-              {GOOGLE_RATING.count} reviews is Google’s rating for the shop at
+              The {score} rating from{" "}
+              {rating.count} reviews is Google’s rating for the shop at
               23 High Street, Whitton, Twickenham. See{" "}
               <Link to="/repairs/macbook/">MacBook repair</Link>,{" "}
               <Link to="/repairs/console/">console repair</Link> and the{" "}
@@ -51,10 +48,10 @@ export default function Reviews() {
               <span>My Gadgets Whitton</span>
             </div>
             <strong>
-              {GOOGLE_RATING.average.toFixed(1)}
+              {score}
               <span>/ 5</span>
             </strong>
-            <div className="lg-stars" aria-label="5 out of 5 stars">
+            <div className="lg-stars" aria-label={`${score} out of 5 stars`}>
               {Array.from({ length: 5 }, (_, i) => (
                 <Star
                   key={i}
@@ -64,16 +61,16 @@ export default function Reviews() {
                 />
               ))}
             </div>
-            <p>Based on {GOOGLE_RATING.count} Google reviews</p>
+            <p>Based on {rating.count} Google reviews</p>
             <a
-              href={GOOGLE_RATING.profileUrl}
+              href={rating.profileUrl}
               target="_blank"
               rel="noopener"
               className="lg-text-link"
             >
-              Read all {GOOGLE_RATING.count} reviews <ArrowUpRight size={17} />
+              Read all {rating.count} reviews <ArrowUpRight size={17} />
             </a>
-            <small>Rating checked {GOOGLE_RATING.checkedOn}</small>
+            <small>Rating checked {rating.checkedOn}</small>
           </div>
         </div>
         <div className="lg-reviews-heading">

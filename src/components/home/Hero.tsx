@@ -1,10 +1,11 @@
 import { Link } from 'react-router';
 import { ShieldCheck, Star } from 'lucide-react';
 import { SITE } from '@/data/site';
-import { GOOGLE_RATING } from '@/data/reviews';
+import { useGoogleRating } from '@/components/useGoogleRating';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 
 export default function Hero() {
+  const rating = useGoogleRating();
   return (
     <section className="container-12 hero">
       <div className="hero-grid">
@@ -14,7 +15,7 @@ export default function Hero() {
           </p>
           <h1 className="display-ll hero-title">MacBook, Laptop & Console Repair in Whitton, Twickenham</h1>
           <p className="hero-lede">
-            MacBook and Windows laptop repairs — screens, batteries, logic boards, SSD upgrades and data recovery — plus PlayStation and Xbox HDMI port repair. Most repairs are back the same day. Where a price is published on this site, that is the price, and every repair carries a written warranty.
+            MacBook and Windows laptop repairs — screens, batteries, logic boards, SSD upgrades and data recovery — plus PlayStation and Xbox HDMI port repair. Most repairs are back the same day. Prices are provided in store after inspection, and every repair carries a written warranty.
           </p>
 
           <div className="action-row">
@@ -40,15 +41,15 @@ export default function Hero() {
             <Link
               to="/reviews/"
               className="rating-inline"
-              aria-label={`${GOOGLE_RATING.average.toFixed(1)} out of 5 from ${GOOGLE_RATING.count} Google reviews`}
+              aria-label={`${rating.average.toFixed(1)} out of 5 from ${rating.count} Google reviews`}
             >
               <span className="stars" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} size={16} fill="currentColor" />
                 ))}
               </span>
-              {GOOGLE_RATING.average.toFixed(1)}
-              <span>· {GOOGLE_RATING.count} Google reviews</span>
+              {rating.average.toFixed(1)}
+              <span>· {rating.count} Google reviews</span>
             </Link>
             <address className="hero-address">
               {SITE.street}, {SITE.locality}, {SITE.region} {SITE.postcode}
@@ -67,9 +68,9 @@ export default function Hero() {
           <figure className="hero-figure">
             <img
               src="/images/storefront.webp"
-              alt="My Gadgets UK shop front on Whitton High Street"
-              width={1376}
-              height={774}
+              alt={`${SITE.name} shop front on Whitton High Street`}
+              width={1086}
+              height={1448}
               fetchPriority="high"
               decoding="async"
             />

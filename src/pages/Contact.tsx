@@ -3,7 +3,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Send } from "lucide-react";
-import Seo, { breadcrumbSchema } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import Reveal from "@/components/Reveal";
 import Map from "@/components/Map";
@@ -77,17 +78,17 @@ export default function Contact() {
   };
 
   const sendViaEmail = (v: FormValues) => {
-    const subject = encodeURIComponent(`${v.subject} — My Gadgets UK website`);
+    const subject = encodeURIComponent(`${v.subject} — ${SITE.name} website`);
     const body = encodeURIComponent(buildMessage(v));
-    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+    window.location.assign(`mailto:${SITE.email}?subject=${subject}&body=${body}`);
     setSentVia("email");
   };
 
   return (
     <Layout>
       <Seo
-        title={`Contact — Whitton High Street, TW2 | ${SITE.name}`}
-        description={`Landline ${SITE.landlineDisplay}. Mobile and WhatsApp ${SITE.mobileDisplay}. ${SITE.name}, 23 High Street, Whitton, Twickenham TW2 7LB. Mon–Fri 09:00–18:00, Sat 10:30–17:00.`}
+        title={`Contact ${SITE.name}: call, WhatsApp or visit`}
+        description={`Call ${SITE.landlineDisplay}, WhatsApp ${SITE.mobileDisplay} or walk in at 23 High Street, Whitton TW2 7LB. Open Mon–Fri 9–6, Sat 10:30–5. Free diagnosis.`}
         path="/contact/"
         schema={breadcrumbSchema([
           { name: "Home", path: "/" },
@@ -401,7 +402,7 @@ export default function Contact() {
               <figure
                 style={{
                   margin: "24px 0 0",
-                  aspectRatio: "16 / 10",
+                  aspectRatio: "4 / 5",
                   borderRadius: "var(--radius-card)",
                   overflow: "hidden",
                   border: "1px solid var(--bench-rule)",
@@ -409,9 +410,12 @@ export default function Contact() {
               >
                 <img
                   src="/images/storefront.webp"
-                  alt="My Gadgets UK shop front on Whitton High Street"
-                  width={1376}
-                  height={774}
+                  srcSet="/images/storefront-640.webp 640w, /images/storefront.webp 1086w"
+                  sizes="(max-width: 767px) 90vw, 540px"
+                  alt={`${SITE.name} shop front on Whitton High Street`}
+                  width={1086}
+                  height={1448}
+                  loading="lazy"
                   style={{
                     width: "100%",
                     height: "100%",

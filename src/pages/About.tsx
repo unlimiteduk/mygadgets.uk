@@ -1,4 +1,5 @@
-import Seo, { breadcrumbSchema } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import Reveal from "@/components/Reveal";
 import { Link } from "react-router";
@@ -8,8 +9,8 @@ export default function About() {
   return (
     <Layout>
       <Seo
-        title={`About — the workshop on Whitton High Street | ${SITE.name}`}
-        description={`${SITE.name} is an independent repair workshop on Whitton High Street: ESD mats, torque drivers, microscopes, and prices in writing. Visit our independent local repair shop.`}
+        title={`About ${SITE.name}: independent repair workshop`}
+        description={`An independent repair workshop at 23 High Street, Whitton, with ESD mats and microscopes. Free diagnosis, a written quote and a 3-month repair warranty.`}
         path="/about/"
         schema={breadcrumbSchema([
           { name: "Home", path: "/" },

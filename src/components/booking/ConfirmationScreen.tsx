@@ -2,11 +2,9 @@ import Docket from "@/components/Docket";
 import { SITE } from "@/data/site";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import type { BookingState } from "./types";
-import { faultsTotal } from "./types";
 
 export default function ConfirmationScreen({ state }: { state: BookingState }) {
   const ticket = state.ticket;
-  const total = faultsTotal(state.faults);
 
   const waText = encodeURIComponent(
     `Hi, I'd like a repair quote. My request reference is ${ticket}.\n` +
@@ -34,8 +32,8 @@ export default function ConfirmationScreen({ state }: { state: BookingState }) {
       </h1>
       <p style={{ color: "#4B5563", marginTop: 16, maxWidth: "58ch" }}>
         Your request is ready, but has not been sent to the shop. Send it on
-        WhatsApp below, or call us. We will confirm the time, parts and quote
-        before your repair is booked.
+        WhatsApp below, or call us. We will confirm your visit details and
+        provide the price in store after inspection, before work starts.
       </p>
 
       <div style={{ maxWidth: 460, marginTop: 28 }}>
@@ -50,13 +48,8 @@ export default function ConfirmationScreen({ state }: { state: BookingState }) {
                 : state.faults.map((f) => f.label).join(", "),
             },
             {
-              k: "ESTIMATE",
-              v: state.needsDiagnosis
-                ? "Free — quoted after diagnosis"
-                : total === null
-                  ? "Quoted after diagnosis"
-                  : `From £${total}`,
-              price: true,
+              k: "QUOTE",
+              v: "Provided in store after inspection, before work starts",
             },
             {
               k: "FULFILMENT",

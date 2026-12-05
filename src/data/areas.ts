@@ -5,6 +5,8 @@ export interface Area {
   name: string;
   postcode: string;
   headline: string;
+  /** Search-result title, when it should differ from the on-page headline. */
+  seoTitle?: string;
   metaDescription: string;
   intro: string;
   adviceHeading: string;
@@ -21,11 +23,11 @@ function areaFaqs(place: string) {
     },
     {
       q: `How much is PS5 or Xbox HDMI port repair if I am coming from ${place}?`,
-      a: "£70 when the socket is the fault. A PS5 can be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
+      a: "Prices are confirmed in store after we inspect your device. A PS5 can be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
     },
     {
       q: `What warranty do you give on a repair from ${place}?`,
-      a: "A written 3-month warranty on repairs, and 6 months on refurbished MacBooks. Diagnosis is free, and you approve a written quote before we start. If we cannot fix it, you pay nothing.",
+      a: "A written 3-month warranty on repairs and on refurbished MacBooks. Diagnosis is free, and you approve a written quote before we start. If we cannot fix it, you pay nothing.",
     },
   ];
 }
@@ -36,10 +38,11 @@ export const AREAS: Area[] = [
     name: "Whitton",
     postcode: "TW2",
     headline: "MacBook, laptop and console repair on Whitton High Street",
+    seoTitle: "Laptop & MacBook repair, Whitton TW2",
     metaDescription:
-      "The repair shop at 23 High Street, Whitton, Twickenham. MacBook and laptop screens, SSD upgrades, data recovery, and PS5 or Xbox HDMI port repair. Walk in, no appointment needed.",
+      "Walk-in repair shop at 23 High Street, Whitton: MacBook and laptop screens, batteries, data recovery and PS5 HDMI ports. Free diagnosis, no appointment.",
     intro:
-      "Our workshop at 23 High Street repairs MacBooks, Windows laptops and games consoles in one place. Walk in during shop hours, or send your model and fault before visiting.",
+      "Our workshop at 23 High Street repairs MacBooks, Windows laptops and games consoles in one place. Windows laptop work covers HP, Dell, Lenovo, ASUS, Acer and MSI. Walk in during shop hours, or send your model and fault before visiting.",
     adviceHeading: "Preparing for your visit",
     advice: [
       "Bring the device and describe when the fault started. For a laptop power problem, bring its charger too so we can check the full setup.",
@@ -48,6 +51,7 @@ export const AREAS: Area[] = [
     serviceSlugs: [
       "macbook/screen-replacement",
       "laptop/screen-replacement",
+      "laptop/battery-replacement",
       "playstation/hdmi-port-repair",
       "macbook/ssd-upgrade",
     ],
@@ -62,15 +66,15 @@ export const AREAS: Area[] = [
       },
       {
         q: "How much is PS5 or Xbox HDMI port repair?",
-        a: "£70 when the socket is the fault. A PS5 can be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 stay as shop jobs.",
+        a: "Prices are confirmed in store after we inspect your device. A PS5 can be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 stay as shop jobs.",
       },
       {
         q: "Do you sell refurbished MacBooks?",
-        a: "Yes, tested and graded, with a 6-month warranty. You can reserve a machine and inspect it in the shop before you pay.",
+        a: "Yes, tested and graded, with a 3-month warranty. You can reserve a machine and inspect it in the shop before you pay.",
       },
       {
         q: "What if I only need the files off a dead laptop?",
-        a: "Tell us that first. Data recovery starts from £129, and if we cannot recover the files you need, you pay nothing.",
+        a: "Tell us that first.",
       },
     ],
   },
@@ -79,10 +83,11 @@ export const AREAS: Area[] = [
     name: "Twickenham",
     postcode: "TW1",
     headline: "MacBook, laptop and console repair for Twickenham",
+    seoTitle: "Laptop & MacBook repair, Twickenham",
     metaDescription:
-      "MacBook, laptop and console repair for Twickenham at our shop in Whitton. Screens, SSD upgrades, data recovery and PS5 HDMI repair. Free diagnosis and a written quote.",
+      "Walk-in MacBook, laptop and PS5 repair for Twickenham at 23 High Street, Whitton: screens, batteries, SSDs and data recovery. Free diagnosis first.",
     intro:
-      "For a MacBook, Windows laptop or games console problem in Twickenham, our workshop is at 23 High Street, Whitton. We repair damaged displays, worn batteries, startup problems, SSD upgrades, data recovery and HDMI ports, after we have checked the machine.",
+      "For a MacBook, Windows laptop or games console problem in Twickenham, our workshop is at 23 High Street, Whitton. Windows laptops include HP, Dell, Lenovo, ASUS, Acer and MSI. We repair damaged displays, worn batteries, keyboards, charging ports, startup problems, SSD upgrades, data recovery and HDMI ports, after we have checked the machine.",
     adviceHeading: "Keep your work moving",
     advice: [
       "Send the model identifier from the underside of your MacBook, or the make and model of your Windows laptop. A photo of the fault can help us identify the part before your visit.",
@@ -91,6 +96,7 @@ export const AREAS: Area[] = [
     serviceSlugs: [
       "macbook/screen-replacement",
       "laptop/screen-replacement",
+      "laptop/keyboard-replacement",
       "playstation/hdmi-port-repair",
       "macbook/data-recovery",
     ],
@@ -101,11 +107,11 @@ export const AREAS: Area[] = [
       },
       {
         q: "How much is MacBook screen replacement?",
-        a: "From £129, depending on the model. A MacBook Air M1 (A2337) with an OEM-pull assembly is £189, usually fitted in 2–4 hours. We confirm the fault is the screen before quoting.",
+        a: "Prices are confirmed in store after we inspect your device. We confirm the fault is the screen before quoting.",
       },
       {
         q: "Do you repair PlayStation and Xbox consoles for Twickenham customers?",
-        a: "Yes. PS5 and Xbox HDMI port repair is £70 when the socket is the fault. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
+        a: "Yes. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
       },
       {
         q: "Can you recover data from a laptop that will not start?",
@@ -117,7 +123,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "What warranty do you give?",
-        a: "A written 3-month warranty on repairs, and 6 months on refurbished MacBooks.",
+        a: "A written 3-month warranty on repairs and on refurbished MacBooks.",
       },
     ],
   },
@@ -127,9 +133,9 @@ export const AREAS: Area[] = [
     postcode: "TW3",
     headline: "MacBook, laptop and Xbox repair for Hounslow",
     metaDescription:
-      "MacBook, laptop and Xbox repair for Hounslow at our workshop in Whitton. HDMI port repair is £70 when the socket is the fault. Free diagnosis and a written quote before we start.",
+      "MacBook, laptop and Xbox repair for Hounslow at our workshop in Whitton. HDMI port repair is quoted after diagnosis when the socket is the fault. Free diagnosis and a written quote before we start.",
     intro:
-      "Customers in Hounslow can bring MacBooks, Windows laptops, PlayStation and Xbox consoles to our workshop at 23 High Street, Whitton. We check the fault and confirm the price before any work starts.",
+      "Customers in Hounslow can bring MacBooks, Windows laptops, PlayStation and Xbox consoles to our workshop at 23 High Street, Whitton. HP, Dell, Lenovo, ASUS, Acer and MSI laptops are all diagnosed here. We check the fault and confirm the price before any work starts.",
     adviceHeading: "A useful first message",
     advice: [
       "Send the exact model and tell us whether the machine still starts, shows a picture, or only needs the files recovered. Different models need different parts.",
@@ -138,13 +144,14 @@ export const AREAS: Area[] = [
     serviceSlugs: [
       "macbook/screen-replacement",
       "laptop/screen-replacement",
+      "laptop/charging-port-repair",
       "xbox/hdmi-port-repair",
       "playstation/hdmi-port-repair",
     ],
     faqs: [
       {
         q: "Do you repair Xbox consoles for customers in Hounslow?",
-        a: "Yes. Bring a Series X, Series S or Xbox One to 23 High Street, Whitton, Twickenham TW2 7LB. HDMI port repair is £70 when the socket is the fault. Overheating, shutdowns and no power are quoted after a free diagnosis. Xbox consoles cannot be posted.",
+        a: "Yes. Bring a Series X, Series S or Xbox One to 23 High Street, Whitton, Twickenham TW2 7LB. Overheating, shutdowns and no power are quoted after a free diagnosis. Xbox consoles cannot be posted.",
       },
       {
         q: "Can I come from Hounslow without an appointment?",
@@ -152,11 +159,11 @@ export const AREAS: Area[] = [
       },
       {
         q: "Do you repair MacBooks as well as laptops?",
-        a: "Yes. MacBook screen replacement starts from £129, batteries from £89, and we also do logic-board repair, liquid damage, data recovery and SSD upgrades on serviceable models.",
+        a: "Yes.",
       },
       {
         q: "Can I post a PS5 from Hounslow?",
-        a: "Yes, or you can walk in. PS5 HDMI port repair is £70 when the socket is the fault. Posted consoles are repaired the same day they arrive, and return postage is free. Send it to 23 High Street, Whitton, Twickenham TW2 7LB. Do not post an Xbox or a PS4.",
+        a: "Yes, or you can walk in. Posted consoles are repaired the same day they arrive, and return postage is free. Send it to 23 High Street, Whitton, Twickenham TW2 7LB. Do not post an Xbox or a PS4.",
       },
       {
         q: "What does a repair cost, and is there a warranty?",
@@ -180,6 +187,7 @@ export const AREAS: Area[] = [
     ],
     serviceSlugs: [
       "laptop/screen-replacement",
+      "laptop/overheating-fan-cleaning",
       "macbook/battery-replacement",
       "playstation/hdmi-port-repair",
       "macbook/screen-replacement",
@@ -198,11 +206,12 @@ export const AREAS: Area[] = [
     adviceHeading: "Match the repair to your model",
     advice: [
       "For a MacBook, send the model identifier from the underside. Tell us about liquid exposure, damaged keys or any charging problems as well as the main fault.",
-      "For a console with no picture, say whether it still powers on and whether another HDMI cable has been tried. HDMI port repair is £70 when the socket is the fault.",
+      "For a console with no picture, say whether it still powers on and whether another HDMI cable has been tried. HDMI port repair is quoted after diagnosis when the socket is the fault.",
     ],
     serviceSlugs: [
       "macbook/screen-replacement",
       "laptop/screen-replacement",
+      "laptop/ram-upgrade",
       "playstation/hdmi-port-repair",
       "macbook/battery-replacement",
     ],
@@ -226,6 +235,7 @@ export const AREAS: Area[] = [
       "playstation/hdmi-port-repair",
       "xbox/hdmi-port-repair",
       "playstation/overheating-repair",
+      "laptop/battery-replacement",
       "xbox/no-power",
     ],
     faqs: areaFaqs("Hanworth"),
@@ -238,7 +248,7 @@ export const AREAS: Area[] = [
     metaDescription:
       "MacBook and laptop repair for Teddington. Visit My Gadgets at 23 High Street, Whitton, Twickenham. Free diagnosis, upfront quotes and a written repair warranty.",
     intro:
-      "We offer MacBook and Windows laptop repairs for customers coming from Teddington to our Whitton High Street shop. Ask about display, battery, keyboard, storage, data recovery and HDMI port repair.",
+      "We offer MacBook and Windows laptop repairs for customers coming from Teddington to our Whitton High Street shop. Ask about display, battery, keyboard, charging, fans, RAM, storage, data recovery and HDMI port repair on HP, Dell, Lenovo, ASUS, Acer and MSI.",
     adviceHeading: "Check repair and upgrade options",
     advice: [
       "Tell us the exact model, the work you use it for and what has become difficult. Some machines support storage upgrades; others need a different solution. We check compatibility first.",
@@ -246,6 +256,8 @@ export const AREAS: Area[] = [
     ],
     serviceSlugs: [
       "macbook/battery-replacement",
+      "laptop/battery-replacement",
+      "laptop/keyboard-replacement",
       "macbook/ssd-upgrade",
       "playstation/hdmi-port-repair",
       "macbook/data-recovery",
@@ -269,6 +281,7 @@ export const AREAS: Area[] = [
     serviceSlugs: [
       "macbook/screen-replacement",
       "laptop/screen-replacement",
+      "laptop/keyboard-replacement",
       "macbook/battery-replacement",
       "macbook/data-recovery",
     ],
@@ -292,6 +305,7 @@ export const AREAS: Area[] = [
       "macbook/logic-board-repair",
       "macbook/screen-replacement",
       "laptop/data-recovery",
+      "laptop/liquid-damage",
       "playstation/hdmi-port-repair",
     ],
     faqs: [
@@ -301,11 +315,11 @@ export const AREAS: Area[] = [
       },
       {
         q: "How much is MacBook screen replacement for a Richmond customer?",
-        a: "From £129, depending on the model. A MacBook Air M1 (A2337) with an OEM-pull assembly is £189, usually fitted in 2–4 hours. We confirm the fault is the screen before quoting.",
+        a: "Prices are confirmed in store after we inspect your device. We confirm the fault is the screen before quoting.",
       },
       {
         q: "Do you repair PlayStation and Xbox consoles for Richmond customers?",
-        a: "Yes. PS5 and Xbox HDMI port repair is £70 when the socket is the fault. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
+        a: "Yes. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
       },
       {
         q: "Can you recover data from a laptop that will not start?",
@@ -329,6 +343,7 @@ export const AREAS: Area[] = [
     ],
     serviceSlugs: [
       "laptop/screen-replacement",
+      "laptop/battery-replacement",
       "xbox/hdmi-port-repair",
       "macbook/screen-replacement",
       "playstation/hdmi-port-repair",
@@ -351,6 +366,7 @@ export const AREAS: Area[] = [
     ],
     serviceSlugs: [
       "laptop/screen-replacement",
+      "laptop/charging-port-repair",
       "macbook/screen-replacement",
       "playstation/hdmi-port-repair",
       "macbook/battery-replacement",

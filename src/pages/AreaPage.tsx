@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router";
 import { MapPin, Phone } from "lucide-react";
-import Seo, { breadcrumbSchema, faqSchema } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { breadcrumbSchema, faqSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import Crumbs from "@/components/Crumbs";
 import Docket from "@/components/Docket";
@@ -19,7 +20,7 @@ export default function AreaPage() {
   return (
     <Layout>
       <Seo
-        title={`${area.headline} | ${SITE.name}`}
+        title={`${area.seoTitle ?? area.headline} | ${SITE.name}`}
         description={area.metaDescription}
         path={path}
         schema={[

@@ -1,6 +1,19 @@
-// Sample blog content — plain paragraph arrays, no CMS/markdown tooling.
-// Swap or extend before launch; the shape is stable so more posts just
-// append to BLOG_POSTS.
+// Blog content — plain data, no CMS. Older notes stay as paragraph arrays.
+// Longer guides use blocks so headings, lists and internal links can render.
+
+import { LOCAL_GUIDES } from "./blog-guides";
+
+export type BlogInline = string | { text: string; to: string };
+
+export type BlogBlock =
+  | { type: "h2"; text: string }
+  | { type: "p"; text: BlogInline[] }
+  | { type: "ul"; items: BlogInline[][] };
+
+export interface BlogLink {
+  to: string;
+  label: string;
+}
 
 export interface BlogPost {
   slug: string;
@@ -11,10 +24,14 @@ export interface BlogPost {
   excerpt: string;
   coverShot: string;
   coverImage?: string;
-  bodyParagraphs: string[];
+  /** Short notes. Prefer `blocks` for anything with headings or links. */
+  bodyParagraphs?: string[];
+  blocks?: BlogBlock[];
+  related?: BlogLink[];
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...LOCAL_GUIDES,
   {
     slug: 'battery-or-charging-port',
     title: "Battery or charging port — how to tell which one's failing",
@@ -30,7 +47,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'The quickest test: plug in a cable you know works, and wiggle it gently at the connector while watching the charging icon. If charging starts and stops as you move the cable, that points to the port — often just pocket lint packed into the connector, which we clear for free before quoting anything else.',
       "If the phone charges fine overnight but is dead again by mid-afternoon on a day you used to get through easily, that's a battery health issue, not a port issue. Check Settings → Battery on iPhone, or Settings → Battery on Android, for a health percentage — under 80% and it's normally time.",
       'Swollen battery is the one to stop and act on immediately: if the screen is lifting slightly at one edge, or the back case bulges, stop charging it and bring it in. That is not a "wait and see" fault.',
-      "Both fixes are usually 20 to 60 minutes on the bench, and we always test which one it actually is before quoting — a £39-£59 port clean or replacement is a very different job to a battery swap, and we'd rather tell you that up front than guess.",
+      "Both fixes are usually 20 to 60 minutes on the bench, and we always test which one it actually is before quoting — a port clean or replacement is a very different job to a battery swap, and we'd rather tell you that up front than guess.",
     ],
   },
   {

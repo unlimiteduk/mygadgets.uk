@@ -47,7 +47,7 @@ export const LISTINGS: Listing[] = [
     grade: 'A',
     marks:
       'Two hairline marks on the lid near the Apple logo, visible only at an angle. One faint rub mark on the bottom case. Keyboard and palm rests clean, no shine. Screen flawless.',
-    inBox: ['MacBook Air', '30W USB-C charger (tested)', 'USB-C charge cable', '6-month warranty card'],
+    inBox: ['MacBook Air', '30W USB-C charger (tested)', 'USB-C charge cable', '3-month warranty card'],
     price: 449,
     status: 'in stock',
     summary: 'The best-value MacBook we sell. Silent, cool, and still faster than most new Windows laptops at twice the price.',
@@ -70,7 +70,7 @@ export const LISTINGS: Listing[] = [
     grade: 'A+',
     marks:
       'As close to new as a used machine gets. One microfibre-visible wipe mark on the lid. Midnight finish — we have de-fingerprinted it, and it will collect them again, as they all do.',
-    inBox: ['MacBook Air', '35W dual USB-C charger', 'MagSafe 3 cable', '6-month warranty card'],
+    inBox: ['MacBook Air', '35W dual USB-C charger', 'MagSafe 3 cable', '3-month warranty card'],
     price: 629,
     status: 'in stock',
     summary: 'Low-cycle M2 Air in midnight. MagSafe charging, the bigger screen, and the wedge gone.',
@@ -90,7 +90,7 @@ export const LISTINGS: Listing[] = [
     grade: 'A',
     marks:
       'Light scuff on the front-left corner edge, photographed. Small dent on the bottom case near the vent — cosmetic only, no flex. Screen and keyboard excellent.',
-    inBox: ['MacBook Pro', '67W USB-C charger', 'MagSafe 3 cable', '6-month warranty card'],
+    inBox: ['MacBook Pro', '67W USB-C charger', 'MagSafe 3 cable', '3-month warranty card'],
     price: 899,
     status: 'in stock',
     summary: 'The XDR screen and six-speaker machine. Proper ports back: HDMI, SD, MagSafe.',
@@ -110,7 +110,7 @@ export const LISTINGS: Listing[] = [
     grade: 'A',
     marks:
       'Keyboard shows light use — slight shine on space bar and E key. Casing unmarked. One tiny nick on the display bezel, top edge.',
-    inBox: ['MacBook Air', '30W USB-C charger (tested)', 'USB-C charge cable', '6-month warranty card'],
+    inBox: ['MacBook Air', '30W USB-C charger (tested)', 'USB-C charge cable', '3-month warranty card'],
     price: 529,
     status: 'reserved',
     summary: 'The rare one: 16GB and 512GB in an M1 Air. Multitasks like a Pro at an Air price.',
@@ -130,7 +130,7 @@ export const LISTINGS: Listing[] = [
     grade: 'B',
     marks:
       'Honest B grade: visible wear on the front edge where palms rest, a 4mm dent on the bottom case, and keyboard shine on the home row. Screen perfect. Priced for the wear.',
-    inBox: ['MacBook Pro', '61W USB-C charger', 'USB-C charge cable', '6-month warranty card'],
+    inBox: ['MacBook Pro', '61W USB-C charger', 'USB-C charge cable', '3-month warranty card'],
     price: 489,
     status: 'in stock',
     summary: 'Active cooling means it holds full speed for hours. Cosmetic wear, mechanical excellence.',
@@ -150,10 +150,10 @@ export const LISTINGS: Listing[] = [
     grade: 'A+',
     marks:
       'Effectively unmarked. The original owner traded up after four months — the cycle count tells the story.',
-    inBox: ['MacBook Air', '35W dual USB-C charger', 'MagSafe 3 cable', 'Original box', '6-month warranty card'],
+    inBox: ['MacBook Air', '35W dual USB-C charger', 'MagSafe 3 cable', 'Original box', '3-month warranty card'],
     price: 949,
     status: 'in stock',
-    summary: 'Forty-one cycles. Apple warranty ran out; ours runs six months from today.',
+    summary: 'Forty-one cycles. Apple warranty ran out; ours runs three months from today.',
   },
   {
     slug: 'imac-24-m1-a2438-blue-8-256',
@@ -170,7 +170,7 @@ export const LISTINGS: Listing[] = [
     grade: 'A',
     marks:
       'Stand shows two light scratches on the underside, invisible in use. Screen and chin immaculate. Keyboard and mouse in matching blue, both excellent.',
-    inBox: ['iMac 24"', 'Magic Keyboard with Touch ID', 'Magic Mouse', 'Power cable + Ethernet adapter', '6-month warranty card'],
+    inBox: ['iMac 24"', 'Magic Keyboard with Touch ID', 'Magic Mouse', 'Power cable + Ethernet adapter', '3-month warranty card'],
     price: 649,
     status: 'in stock',
     summary: 'The family-computer answer: one cable, a 4.5K screen, and nothing to maintain.',
@@ -190,7 +190,7 @@ export const LISTINGS: Listing[] = [
     grade: 'A',
     marks:
       'One faint pressure mark on the lid, a light scratch across the bottom case. New battery fitted by us 30 cycles ago — receipt on file.',
-    inBox: ['MacBook Pro', '96W USB-C charger', 'USB-C charge cable', '6-month warranty card'],
+    inBox: ['MacBook Pro', '96W USB-C charger', 'USB-C charge cable', '3-month warranty card'],
     price: 529,
     status: 'sold',
     summary: 'For anyone who still needs Intel or Boot Camp. New battery fitted in-house.',

@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container-12">
         <div className="lg-footer-grid">
           <div>
-            <Link to="/" aria-label="My Gadgets home">
+            <Link to="/" aria-label={`${SITE.name} — home`}>
               <Brand />
             </Link>
             <p>
@@ -29,7 +29,7 @@ export default function Footer() {
               ["/repairs/laptop/", "Laptop repairs"],
               ["/repairs/iphone/", "Phone repairs"],
               ["/repairs/console/", "Console repairs"],
-              ["/repairs/prices/", "Repair prices"],
+              ["/book/", "Arrange a repair visit"],
             ].map(([href, text]) => (
               <Link key={href} to={href}>
                 {text}
@@ -42,6 +42,8 @@ export default function Footer() {
               ["/shop/", "Refurbished tech"],
               ["/sell-your-device/", "Sell your device"],
               ["/warranty/", "Our warranty"],
+              ["/privacy-policy/", "Privacy policy"],
+              ["/terms/", "Terms"],
               ["/about/", "About the shop"],
               ["/reviews/", "Customer reviews"],
               ["/blog/", "Advice & guides"],
@@ -75,8 +77,9 @@ export default function Footer() {
             <Link to="/business/">For businesses</Link>
             <Link to="/track/">Track a repair</Link>
             <Link to="/contact/">Contact</Link>
-            <Link to="/privacy-policy/">Privacy policy</Link>
+            <Link to="/privacy-policy/">Privacy</Link>
             <Link to="/terms/">Terms</Link>
+            <Link to="/credits/">Credits</Link>
           </span>
         </div>
       </div>

@@ -6,10 +6,10 @@ export default function PricingPreview() {
   return (
     <section className="container-12 section-pad" style={{ paddingTop: 0 }}>
       <div style={{ marginBottom: 32 }}>
-        <p className="label" style={{ color: 'hsl(var(--primary))', marginBottom: 12 }}>Transparent pricing</p>
-        <h2 className="display-l" style={{ margin: 0, color: 'var(--bench-ink)' }}>No hidden charges, ever</h2>
+        <p className="label" style={{ color: 'hsl(var(--primary))', marginBottom: 12 }}>Repair assessments</p>
+        <h2 className="display-l" style={{ margin: 0, color: 'var(--bench-ink)' }}>A quote before work starts</h2>
         <p style={{ color: '#4B5563', marginTop: 12, maxWidth: '60ch' }}>
-          Every price on this site is what you pay — fitted, tested, warrantied. Pick a device to see the top repairs.
+          Prices are provided in store after inspection. Pick a device to see the top repairs.
         </p>
       </div>
 
@@ -31,7 +31,7 @@ export default function PricingPreview() {
                   <thead>
                     <tr>
                       <th>Repair</th>
-                      <th>From</th>
+                      <th>Quote</th>
                       <th>Turnaround</th>
                     </tr>
                   </thead>
@@ -39,7 +39,7 @@ export default function PricingPreview() {
                     {rows.map((s) => (
                       <tr key={s.slug}>
                         <td>{s.name}</td>
-                        <td className="num" style={{ color: 'hsl(var(--primary))', fontWeight: 600 }}>{s.fromPrice}</td>
+                        <td style={{ color: 'hsl(var(--primary))', fontWeight: 600 }}>Provided in store</td>
                         <td className="num">{s.turnaround}</td>
                       </tr>
                     ))}
@@ -52,7 +52,7 @@ export default function PricingPreview() {
       </Tabs>
 
       <div style={{ marginTop: 24 }}>
-        <Link to="/repairs/prices/" className="btn btn-ghost">See the full price list →</Link>
+        <Link to="/repairs/prices/" className="btn btn-ghost">Plan your repair visit →</Link>
       </div>
     </section>
   );

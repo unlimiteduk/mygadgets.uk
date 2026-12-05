@@ -1,10 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { fetchGoogleRating } from "../src/lib/google-places.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
 const ssrEntry = path.join(root, "dist-ssr", "entry-server.js");
+
+const rating = await fetchGoogleRating();
+globalThis.__MG_RATING__ = rating;
+console.log(
+  `Google rating: ${rating.average} from ${rating.count} reviews (${rating.source})`,
+);
 
 const { render, allIndexableRoutes, allPrerenderRoutes, SITE } = await import(
   pathToFileURL(ssrEntry).href
@@ -24,19 +31,24 @@ function headHtml(head) {
     `<title>${esc(head.title)}</title>`,
     `<meta name="description" content="${esc(head.description)}" />`,
     `<link rel="canonical" href="${esc(head.canonical)}" />`,
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${esc(head.ogType || "website")}" />`,
     `<meta property="og:locale" content="en_GB" />`,
     `<meta property="og:site_name" content="${esc(SITE.name)}" />`,
     `<meta property="og:title" content="${esc(head.title)}" />`,
     `<meta property="og:description" content="${esc(head.description)}" />`,
     `<meta property="og:url" content="${esc(head.canonical)}" />`,
-    `<meta property="og:image" content="${SITE.domain}/images/storefront.webp" />`,
-    `<meta property="og:image:alt" content="My Gadgets Whitton on Whitton High Street" />`,
+    `<meta property="og:image" content="${esc(head.image || `${SITE.domain}${SITE.brandImage}`)}" />`,
+    `<meta property="og:image:alt" content="${esc(head.imageAlt || SITE.name)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(head.title)}" />`,
     `<meta name="twitter:description" content="${esc(head.description)}" />`,
-    `<meta name="twitter:image" content="${SITE.domain}/images/storefront.webp" />`,
+    `<meta name="twitter:image" content="${esc(head.image || `${SITE.domain}${SITE.brandImage}`)}" />`,
   ];
+  if (head.publishedTime) {
+    tags.push(
+      `<meta property="article:published_time" content="${esc(head.publishedTime)}" />`,
+    );
+  }
   if (head.robots)
     tags.push(`<meta name="robots" content="${esc(head.robots)}" />`);
   tags.push(
@@ -49,6 +61,20 @@ let template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 template = template
   .replace(/<title\b[^>]*>[\s\S]*?<\/title>\s*/gi, "")
   .replace(/<meta\b[^>]*name=["']description["'][^>]*>\s*/gi, "");
+
+const ratingJson = JSON.stringify({
+  average: rating.average,
+  count: rating.count,
+  checkedOn: rating.checkedOn,
+  source: rating.source,
+}).replace(/</g, "\\u003c");
+if (!template.includes('id="mg-rating"')) {
+  throw new Error("Built index.html is missing the mg-rating snapshot");
+}
+template = template.replace(
+  /<script id="mg-rating" type="application\/json">[\s\S]*?<\/script>/,
+  `<script id="mg-rating" type="application/json">${ratingJson}</script>`,
+);
 
 if (!template.includes('<div id="root"></div>')) {
   throw new Error('Built index.html is missing <div id="root"></div>');
@@ -101,10 +127,13 @@ for (const route of routes) {
   fs.writeFileSync(file, html);
 }
 
-const bookingBase = await render('/book/');
-for (const device of ['laptop', 'macbook', 'invalid-device']) {
+const bookingBase = await render("/book/");
+for (const device of ["laptop", "macbook", "invalid-device"]) {
   const prefilled = await render(`/book/?device=${device}`);
-  if (prefilled.html !== bookingBase.html) throw new Error(`Booking query ${device} changes the static hydration markup`);
+  if (prefilled.html !== bookingBase.html)
+    throw new Error(
+      `Booking query ${device} changes the static hydration markup`,
+    );
 }
 
 const missing = await render("/this-page-does-not-exist/");
@@ -132,18 +161,15 @@ fs.writeFileSync(
 );
 
 const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-const expectedTitle =
-  "MacBook, laptop and console repair in Whitton, Twickenham | My Gadgets";
-if (!home.includes(`<title>${expectedTitle}</title>`)) {
+const expectedTitle = `MacBook, laptop and console repair in Whitton, Twickenham | ${SITE.name}`;
+if (!home.includes(`<title>${esc(expectedTitle)}</title>`)) {
   const found = home.match(/<title>[\s\S]*?<\/title>/)?.[0];
   throw new Error(`Homepage title mismatch: ${found}`);
 }
-if (
-  !home.includes('id="home-title"') ||
-  !home.includes("Back to life.") ||
-  !home.includes("Back to you.")
-) {
-  throw new Error("Homepage H1 text is missing from the raw HTML");
+const homeHeading = home.match(/<h1 id="home-title">([\s\S]*?)<\/h1>/)?.[1]
+  .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+if (homeHeading !== "Your tech, repaired. Here in Whitton.") {
+  throw new Error(`Unexpected prerendered homepage heading: ${homeHeading}`);
 }
 const description =
   home.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";

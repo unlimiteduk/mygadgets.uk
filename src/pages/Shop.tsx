@@ -1,147 +1,57 @@
-import { Link } from 'react-router';
-import Seo, { breadcrumbSchema, faqSchema } from '@/components/Seo';
-import Layout from '@/components/Layout';
-import Reveal from '@/components/Reveal';
-import Docket from '@/components/Docket';
-import Crumbs from '@/components/Crumbs';
-import { LISTINGS, SHOP_CATEGORIES } from '@/data/listings';
-import { SITE, canonical } from '@/data/site';
+import { Link } from "react-router";
+import Seo from "@/components/Seo";
+import { breadcrumbSchema, faqSchema } from "@/lib/seo-schema";
+import Layout from "@/components/Layout";
+import Crumbs from "@/components/Crumbs";
+import Docket from "@/components/Docket";
+import { SHOP_CATEGORIES } from "@/data/listings";
+import { SITE } from "@/data/site";
 
 const SHOP_FAQS = [
-  {
-    q: 'Do your refurbished MacBooks come with a warranty?',
-    a: 'Yes. Refurbished MacBooks and iMacs have a 6-month warranty. Repair work on a machine you already own has a 3-month warranty.',
-  },
-  {
-    q: 'Can I inspect the MacBook before I pay?',
-    a: 'Yes. You can reserve an in-stock machine and inspect it at the counter at 23 High Street, Whitton, before paying. The written mark description and cycle count are part of the sale.',
-  },
-  {
-    q: 'Is each listing the exact machine I will receive?',
-    a: 'Yes. Each listing is one exact machine, not a generic grade. The cycle count is shown and every mark is described in writing. Sold units stay listed so you can see what the grading looks like.',
-  },
-  {
-    q: 'What if I need more storage than my current MacBook has?',
-    a: 'Apple silicon MacBooks cannot be upgraded. If you need more storage or memory, choose a refurbished machine that already has it. We can also look at a part-exchange if you bring your current machine in.',
-  },
-  {
-    q: 'Do I need an appointment to view a machine?',
-    a: 'No. Walk in during opening hours, or reserve the machine first so it is held for you.',
-  },
+  { q: "Can I view a Mac before buying?", a: "Yes. Visit 23 High Street, Whitton, to inspect available Macs and discuss the specifications. Prices are provided in store." },
+  { q: "What warranty comes with a refurbished Mac?", a: "Refurbished Macs include a written 3-month warranty. Ask the team about the coverage when you visit." },
+  { q: "How do I check availability?", a: "Call or message the shop, or visit during opening hours. We can discuss available models and help you find a Mac for your needs." },
 ];
-
 export default function Shop() {
-  return (
-    <ShopGrid
-      title="Refurbished MacBooks in Whitton, Twickenham"
-      intro={`Every listing is one exact machine: the cycle count is shown, every mark is described in writing, and a ${SITE.refurbWarranty} warranty is in the box. What you read is the unit you inspect at the counter.`}
-      showFaqs
-    />
-  );
+  return <MacShowroom />;
 }
-
 export function ShopCategory({ categorySlug }: { categorySlug: string }) {
-  const cat = SHOP_CATEGORIES.find((c) => c.slug === categorySlug);
-  if (!cat) return <NotFoundShop />;
-  return (
-    <ShopGrid
-      title={`Refurbished ${cat.label}`}
-      intro={`Graded ${cat.label} stock, each unit one exact machine with its marks described and a ${SITE.refurbWarranty} warranty.`}
-      category={cat.slug}
-      crumbs={[{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop/' }, { name: cat.label }]}
-    />
-  );
+  return <MacShowroom category={categorySlug} />;
 }
-
-function NotFoundShop() {
-  return (
-    <Layout>
-      <div className="container-12 section-pad">
-        <h1 className="display-l" style={{ color: 'var(--bench-ink)' }}>Category not found</h1>
-        <Link to="/shop/" className="btn btn-signal" style={{ marginTop: 24 }}>Back to the shop</Link>
-      </div>
-    </Layout>
-  );
-}
-
-function ShopGrid({ title, intro, category, crumbs, showFaqs }: { title: string; intro: string; category?: string; crumbs?: { name: string; path?: string }[]; showFaqs?: boolean }) {
-  const items = LISTINGS.filter((l) => (!category || l.category === category));
-  const path = category ? `/shop/${category}/` : '/shop/';
-  const itemList = {
-    '@type': 'ItemList',
-    itemListElement: items.map((listing, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: `${listing.name} · ${listing.year}`,
-      url: canonical(`/shop/${listing.slug}/`),
-    })),
-  };
+function MacShowroom({ category }: { category?: string }) {
+  const family = SHOP_CATEGORIES.find((item) => item.slug === category);
+  const name = family?.label ?? "MacBooks";
+  const path = family ? "/shop/" + family.slug + "/" : "/shop/";
+  const crumbs = [{ name: "Home", path: "/" }, { name: "Mac showroom", path: "/shop/" }, ...(family ? [{ name: family.label, path }] : [])];
   return (
     <Layout>
       <Seo
-        title={`${title} | ${SITE.name}`}
-        description={intro}
+        title={"Refurbished " + name + " in Whitton | " + SITE.name}
+        description={"Refurbished " + name + " to view at My Gadgets, 23 High Street, Whitton. Compare models and get advice in the shop. Prices are provided in store."}
         path={path}
-        schema={[
-          breadcrumbSchema(crumbs ?? [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop/' }]),
-          ...(showFaqs ? [faqSchema(SHOP_FAQS), itemList] : []),
-        ]}
+        schema={[breadcrumbSchema(crumbs), faqSchema(SHOP_FAQS)]}
       />
       <section className="container-12 section-pad">
-        <Crumbs items={crumbs ?? [{ name: 'Home', path: '/' }, { name: 'Shop' }]} />
-        <div className="grid-12" style={{ marginBottom: 56 }}>
+        <Crumbs items={crumbs} />
+        <div className="showroom-intro">
           <div className="col-span-12 lg:col-span-8">
-            <h1 className="display-l" style={{ margin: 0, color: 'var(--bench-ink)' }}>{title}</h1>
-            <p className="body-copy text-muted" style={{ fontSize: '1.125rem', marginTop: 20 }}>{intro}</p>
-          </div>
-          <div className="col-span-12 lg:col-span-4 lg:col-start-9">
-            <div className="area-grid">
-              {SHOP_CATEGORIES.map((c) => (
-                <Link key={c.slug} to={`/shop/${c.slug}/`} className="area-chip">
-                  <span>{c.label}</span>
-                </Link>
-              ))}
+            <h1 className="display-l" style={{ margin: 0 }}>Refurbished {name} in Whitton</h1>
+            <p className="body-copy text-muted" style={{ fontSize: "1.125rem", marginTop: 24 }}>Visit the shop to compare Macs, discuss memory and storage, and inspect a machine before you buy. We’ll help you choose the right model for your work, study or everyday use.</p>
+            <p className="body-copy text-muted">Prices are provided in store. Refurbished Macs include a written {SITE.refurbWarranty} warranty. Call or WhatsApp to ask about current availability.</p>
+            <div className="action-row" style={{ marginTop: 24 }}>
+              <Link to="/contact/" className="btn btn-signal">Visit the shop</Link>
+              <a href={SITE.whatsappHref + "?text=" + encodeURIComponent("Hi, I am interested in refurbished " + name + ". What models are available to view in the Whitton shop?")} className="btn btn-ghost" target="_blank" rel="noopener">Ask about available Macs</a>
             </div>
           </div>
+          <img src="/images/macbook-air-m1-silver-hero.webp" alt="Silver MacBook Air" width="1200" height="896" />
         </div>
-
         <div className="grid-12">
-          {items.map((l) => (
-            <Reveal key={l.slug} className="col-span-12 md:col-span-6 lg:col-span-4">
-              <Docket
-                id={`STK-${l.identifier}`}
-                title={`${l.name} · ${l.year}`}
-                href={`/shop/${l.slug}/`}
-                image={l.photoHero}
-                imageAlt={l.photoHero ? `${l.name} ${l.year}, grade ${l.grade}` : undefined}
-                rows={[
-                  { k: 'SPEC', v: `${l.cpu.split(',')[0]} · ${l.ram} · ${l.ssd}` },
-                  { k: 'BATTERY', v: l.cycles > 0 ? `${l.cycles} cycles · ${l.batteryHealth}%` : 'Desktop unit' },
-                  { k: 'GRADE', v: l.grade },
-                  { k: 'STATUS', v: l.status.toUpperCase(), ok: l.status === 'in stock', warn: l.status === 'sold' },
-                  { k: 'PRICE', v: `£${l.price}`, price: true },
-                ]}
-              />
-            </Reveal>
-          ))}
+          {SHOP_CATEGORIES.map((item) => <div className="col-span-12 md:col-span-4" key={item.slug}><Docket id={item.slug.toUpperCase()} title={item.label} href={"/shop/" + item.slug + "/"} rows={[{ k: "VIEWING", v: "In the Whitton shop" }, { k: "ADVICE", v: "Choose your specifications" }, { k: "WARRANTY", v: SITE.refurbWarranty }]} /></div>)}
         </div>
-
-        <Reveal>
-          <p className="small text-muted" style={{ marginTop: 40, maxWidth: '64ch' }}>
-            Sold units stay listed so you can see what good grading looks like. Reserve any in-stock unit and inspect it at the counter before paying — the written mark description is part of the sale.
-          </p>
-        </Reveal>
-        {showFaqs && (
-          <div style={{ marginTop: 48, maxWidth: '72ch' }}>
-            <h2 className="h2">Questions about refurbished MacBooks</h2>
-            {SHOP_FAQS.map((faq) => (
-              <details key={faq.q} style={{ marginTop: 12 }}>
-                <summary>{faq.q}</summary>
-                <p className="body-copy text-muted">{faq.a}</p>
-              </details>
-            ))}
-          </div>
-        )}
+        <div style={{ marginTop: 56, maxWidth: "72ch" }}>
+          <h2 className="h2">Questions about buying a Mac</h2>
+          {SHOP_FAQS.map((faq) => <details className="faq-item" key={faq.q}><summary>{faq.q}<span className="faq-marker">+</span></summary><div className="faq-body">{faq.a}</div></details>)}
+        </div>
       </section>
     </Layout>
   );

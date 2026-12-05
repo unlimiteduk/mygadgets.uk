@@ -1,5 +1,5 @@
 // PS5 and Xbox faults other than HDMI. No printed prices: each is quoted
-// after a free diagnosis. HDMI port repair stays on its own pages at £70.
+// after a free diagnosis. HDMI port repair has its own service pages.
 
 import type { RepairLink, Service } from './services';
 import { SITE } from './site';
@@ -45,7 +45,7 @@ export const CONSOLE_FAULTS: Service[] = [
     faqs: [
       {
         q: 'How much does PS5 overheating repair cost in Twickenham?',
-        a: 'We do not print a price. Dust, a tired fan and liquid metal that no longer covers the APU are different jobs, and the quote follows a free look. You can say no and take the console home. PS5 HDMI port repair is a separate job, and that one is £70 when the socket is the fault.',
+        a: "Prices are confirmed in store after we inspect your device. We do not print a price. Dust, a tired fan and liquid metal that no longer covers the APU are different jobs, and the quote follows a free look. You can say no and take the console home.",
       },
       {
         q: 'Do you repair the original PS5 and the Slim?',
@@ -72,7 +72,7 @@ export const CONSOLE_FAULTS: Service[] = [
     related: links([
       { href: '/repairs/playstation/keeps-turning-off/', label: 'PS5 keeps turning off' },
       { href: '/repairs/playstation/no-power/', label: 'PS5 will not turn on' },
-      { href: '/repairs/playstation/hdmi-port-repair/', label: 'PS5 HDMI port repair', note: '£70' },
+      { href: '/repairs/playstation/hdmi-port-repair/', label: 'PS5 HDMI port repair', note: "Quote after diagnosis" },
       { href: '/repairs/xbox/overheating-repair/', label: 'Xbox overheating repair' },
     ]),
   },
@@ -111,7 +111,7 @@ export const CONSOLE_FAULTS: Service[] = [
       },
       {
         q: 'Is a PS5 that keeps turning off an HDMI fault?',
-        a: 'Not if the console itself is going off. HDMI leaves the PS5 running and the television black. That repair is £70 on a PS5 when the socket is the fault. A shutdown is quoted separately.',
+        a: "Not if the console itself is going off. HDMI leaves the PS5 running and the television black. A shutdown is quoted separately.",
       },
       {
         q: 'Will I lose my saves?',
@@ -219,7 +219,7 @@ export const CONSOLE_FAULTS: Service[] = [
       'It seems dead, but a second cable in another socket brings it back — the lead or the wall socket was the fault',
     ],
     whatWeDo: [
-      'No power is not a black screen. If you can hear the PS5 running and the pad connects, the television is the HDMI page, and a PS5 port repair is £70 when the socket is the fault. This page is the console that never starts.',
+      "No power is not a black screen. If you can hear the PS5 running and the pad connects, the television is the HDMI page, and a PS5 port repair is quoted after diagnosis when the socket is the fault. This page is the console that never starts.",
       'The first test is a known-good mains lead and a socket we know works. A surprising number of "dead" PS5s from Twickenham are the lead that lived behind the cabinet.',
       'If it still draws nothing, we open it. The power supply can fail on its own. So can a short on the board, including liquid metal that has bridged components and taken the console straight to dead. We do not condemn the PS5 until those have been separated, and we quote before parts are ordered.',
     ],
@@ -258,7 +258,7 @@ export const CONSOLE_FAULTS: Service[] = [
     related: links([
       { href: '/repairs/playstation/keeps-turning-off/', label: 'PS5 keeps turning off' },
       { href: '/repairs/playstation/overheating-repair/', label: 'PS5 overheating repair' },
-      { href: '/repairs/playstation/hdmi-port-repair/', label: 'PS5 HDMI port repair', note: '£70' },
+      { href: '/repairs/playstation/hdmi-port-repair/', label: 'PS5 HDMI port repair', note: "Quote after diagnosis" },
       { href: '/repairs/xbox/no-power/', label: 'Xbox won\'t turn on' },
     ]),
   },
@@ -281,7 +281,7 @@ export const CONSOLE_FAULTS: Service[] = [
       'A burning or dusty smell from the vent, with no picture fault at all',
     ],
     whatWeDo: [
-      'If the Xbox stays on and the screen says no signal, that is the HDMI page. Port repair there is £70. Overheating is the console that gets hotter until it protects itself.',
+      "If the Xbox stays on and the screen says no signal, that is the HDMI page. Port repair there is quoted after diagnosis. Overheating is the console that gets hotter until it protects itself.",
       'Series X, Series S and Xbox One do not cool the same way. A Series X uses liquid metal on the APU. Series S and the Xbox One models use thermal paste. Dust in the fan is common to all of them, and it is the first thing we check.',
       'We do not sell a clean as a cure-all. If the fan is packed and the console only fails when it is hot, the quote is for that. If the paste or the liquid metal has failed, or the fan no longer spins at the speed the board is asking for, the quote says so instead. You approve it or you take the Xbox home.',
     ],
@@ -293,7 +293,7 @@ export const CONSOLE_FAULTS: Service[] = [
     faqs: [
       {
         q: 'How much does Xbox overheating repair cost in Whitton?',
-        a: 'We do not print one. A dusty Series S and a Series X whose liquid metal has failed are not the same invoice. Diagnosis is free. Xbox HDMI port repair is the separate £70 job, and only when the socket is the fault.',
+        a: "Prices are confirmed in store after we inspect your device. We do not print one. A dusty Series S and a Series X whose liquid metal has failed are not the same invoice. Diagnosis is free.",
       },
       {
         q: 'Which Xbox models do you open for heat?',
@@ -320,7 +320,7 @@ export const CONSOLE_FAULTS: Service[] = [
     related: links([
       { href: '/repairs/xbox/keeps-turning-off/', label: 'Xbox keeps turning off' },
       { href: '/repairs/xbox/no-power/', label: 'Xbox won\'t turn on' },
-      { href: '/repairs/xbox/hdmi-port-repair/', label: 'Xbox HDMI port repair', note: '£70' },
+      { href: '/repairs/xbox/hdmi-port-repair/', label: 'Xbox HDMI port repair', note: "Quote after diagnosis" },
       { href: '/repairs/playstation/overheating-repair/', label: 'PS5 overheating repair' },
     ]),
   },
@@ -436,7 +436,7 @@ export const CONSOLE_FAULTS: Service[] = [
       {
         heading: 'What "a restarting fix" is not',
         paragraphs: [
-          'It is not a software ritual we run on every Series X, and it is not the HDMI repair. HDMI is £70 when the socket is the fault, and the console stays on while the screen stays black. A restart never gives you a picture to lose.',
+          "It is not a software ritual we run on every Series X, and it is not the HDMI repair. HDMI is quoted after diagnosis when the socket is the fault, and the console stays on while the screen stays black. A restart never gives you a picture to lose.",
           'Bring the console and, for an original Xbox One, the power brick. From Twickenham, Hounslow, Isleworth, Feltham or Teddington that is the whole kit. The address is 23 High Street, Whitton, Twickenham TW2 7LB.',
         ],
       },
@@ -467,7 +467,7 @@ export const CONSOLE_FAULTS: Service[] = [
       'The console is written off as dead, but the controller still thinks it is on — that is often HDMI, not power',
     ],
     whatWeDo: [
-      '"Won\'t turn on" from the sofa is sometimes a console that is on and producing no picture. If the controller connects and you can hear a disc or a fan, read the HDMI page before this one. That port repair is £70. This page is no life at all.',
+      "\"Won't turn on\" from the sofa is sometimes a console that is on and producing no picture. If the controller connects and you can hear a disc or a fan, read the HDMI page before this one. That port repair is quoted after diagnosis. This page is no life at all.",
       'Original Xbox One bricks die and take the blame with them. Bring the brick. Replacing a console that only needed a power supply is a bad outcome, and we will not do it. One S, One X, Series S and Series X have the supply inside the case.',
       'With the right supply ruled out, we open the machine and test whether the board is shorted or the internal supply has failed. A Series X that died after getting very hot may also have liquid-metal damage. We quote the repair that matches the inspection, and you can refuse it.',
     ],
@@ -483,7 +483,7 @@ export const CONSOLE_FAULTS: Service[] = [
       },
       {
         q: 'The controller turns on a console I cannot see. Is that this page?',
-        a: 'Probably not. That is often HDMI: the Xbox is running and the television has no picture. Series S has no other video output, so it looks fatal. The HDMI repair is £70 when the socket is the fault.',
+        a: "Probably not. That is often HDMI: the Xbox is running and the television has no picture. Series S has no other video output, so it looks fatal.",
       },
       {
         q: 'Do you repair Series X, Series S and Xbox One?',
@@ -504,7 +504,7 @@ export const CONSOLE_FAULTS: Service[] = [
       },
     ],
     related: links([
-      { href: '/repairs/xbox/hdmi-port-repair/', label: 'Xbox HDMI port repair', note: '£70' },
+      { href: '/repairs/xbox/hdmi-port-repair/', label: 'Xbox HDMI port repair', note: "Quote after diagnosis" },
       { href: '/repairs/xbox/keeps-turning-off/', label: 'Xbox keeps turning off' },
       { href: '/repairs/xbox/overheating-repair/', label: 'Xbox overheating repair' },
       { href: '/repairs/playstation/no-power/', label: 'PS5 won\'t turn on' },

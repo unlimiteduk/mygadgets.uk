@@ -1,15 +1,76 @@
-// Rating and count checked directly on the My Gadgets Whitton Google Maps
-// profile on 2026-11-27. Selected review quotes were originally captured
-// on 2026-08-19; their old relative dates are retained as source metadata
-// but are not displayed as current review dates. This is not a live feed.
+// Last-known Google summary, checked on the My Gadgets Whitton profile on
+// 2026-11-27. Keep these numbers in sync with FALLBACK_RATING in
+// src/lib/google-places.mjs. Selected review quotes were captured on
+// 2026-08-19; their old relative dates stay as source metadata and are not
+// shown as current review dates. Pages read readGoogleRating(), which uses a
+// Places API response when one was fetched and these figures otherwise.
 
-export const GOOGLE_RATING = {
-  average: 5.0,
+export type GoogleRatingSource = "places" | "fallback";
+
+export interface GoogleRating {
+  average: number;
+  count: number;
+  checkedOn: string;
+  source: GoogleRatingSource;
+  profileUrl: string;
+}
+
+export const GOOGLE_RATING: GoogleRating = {
+  average: 5,
   count: 108,
-  checkedOn: '27 November 2026',
+  checkedOn: "27 November 2026",
+  source: "fallback",
   profileUrl:
-    'https://www.google.com/maps/place/My+Gadgets+Whitton/@51.4523375,-0.3580194,17z/data=!4m15!1m8!3m7!1s0x487673ebfed63241:0x8349bb9059d2bc27!2sMy+Gadgets+Whitton!8m2!3d51.4523533!4d-0.3578779!10e5!16s%2Fg%2F11x2kkpzpj!3m5!1s0x487673ebfed63241:0x8349bb9059d2bc27!8m2!3d51.4523533!4d-0.3578779!16s%2Fg%2F11x2kkpzpj',
+    "https://www.google.com/maps/place/My+Gadgets+Whitton/@51.4523375,-0.3580194,17z/data=!4m15!1m8!3m7!1s0x487673ebfed63241:0x8349bb9059d2bc27!2sMy+Gadgets+Whitton!8m2!3d51.4523533!4d-0.3578779!10e5!16s%2Fg%2F11x2kkpzpj!3m5!1s0x487673ebfed63241:0x8349bb9059d2bc27!8m2!3d51.4523533!4d-0.3578779!16s%2Fg%2F11x2kkpzpj",
 };
+
+function isAverage(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 1 && value <= 5;
+}
+
+function isCount(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0;
+}
+
+/** Accept a Places or snapshot payload. Reject anything that is not a real rating. */
+export function acceptGoogleRating(input: unknown): GoogleRating | null {
+  if (!input || typeof input !== "object") return null;
+  const row = input as Record<string, unknown>;
+  const average = row.average ?? row.rating;
+  const count = row.count ?? row.userRatingCount;
+  if (!isAverage(average) || !isCount(count)) return null;
+  const checkedOn =
+    typeof row.checkedOn === "string" && row.checkedOn.trim()
+      ? row.checkedOn
+      : GOOGLE_RATING.checkedOn;
+  const source: GoogleRatingSource = row.source === "places" ? "places" : "fallback";
+  return {
+    average,
+    count,
+    checkedOn,
+    source,
+    profileUrl: GOOGLE_RATING.profileUrl,
+  };
+}
+
+/** Server prerender sets globalThis.__MG_RATING__. The browser reads the matching script. */
+export function readGoogleRating(): GoogleRating {
+  const injected = (globalThis as { __MG_RATING__?: unknown }).__MG_RATING__;
+  const fromServer = acceptGoogleRating(injected);
+  if (fromServer) return fromServer;
+  if (typeof document !== "undefined") {
+    const snapshot = document.getElementById("mg-rating")?.textContent;
+    if (snapshot) {
+      try {
+        const parsed = acceptGoogleRating(JSON.parse(snapshot));
+        if (parsed) return parsed;
+      } catch {
+        /* Keep the last-known summary. */
+      }
+    }
+  }
+  return GOOGLE_RATING;
+}
 
 export type GoogleReview = {
   name: string;

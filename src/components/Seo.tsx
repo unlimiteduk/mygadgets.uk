@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router";
 import { SITE, canonical } from "@/data/site";
-import { GOOGLE_RATING, type GoogleReview } from "@/data/reviews";
+import { localBusinessSchema } from "@/lib/seo-schema";
 import { registerPrerenderHead } from "@/prerender-status";
 
 interface SeoProps {
@@ -10,6 +10,10 @@ interface SeoProps {
   path: string; // canonical path, e.g. /repairs/macbook/screen-replacement/
   schema?: object | object[]; // page-specific JSON-LD
   robots?: string;
+  ogType?: "website" | "article";
+  image?: string;
+  imageAlt?: string;
+  publishedTime?: string;
 }
 
 function upsertMeta(
@@ -38,6 +42,10 @@ export default function Seo({
   path,
   schema,
   robots,
+  ogType = "website",
+  image,
+  imageAlt,
+  publishedTime,
 }: SeoProps) {
   const { pathname } = useLocation();
   const graph = [
@@ -49,6 +57,8 @@ export default function Seo({
     "@graph": graph,
   });
   const canonicalHref = canonical(path);
+  const socialImage = image ?? `${SITE.domain}${SITE.brandImage}`;
+  const socialAlt = imageAlt ?? SITE.name;
 
   registerPrerenderHead({
     title,
@@ -56,6 +66,10 @@ export default function Seo({
     canonical: canonicalHref,
     jsonLd,
     robots,
+    ogType,
+    image: socialImage,
+    imageAlt: socialAlt,
+    publishedTime,
   });
 
   useEffect(() => {
@@ -63,18 +77,19 @@ export default function Seo({
     upsertMeta("name", "description", description);
     upsertMeta("name", "robots", robots);
     const social = {
-      type: "website",
+      type: ogType,
       locale: "en_GB",
       site_name: SITE.name,
       title,
       description,
       url: canonicalHref,
-      image: `${SITE.domain}/images/storefront.webp`,
-      "image:alt": "My Gadgets Whitton on Whitton High Street",
+      image: socialImage,
+      "image:alt": socialAlt,
     };
     Object.entries(social).forEach(([key, value]) =>
       upsertMeta("property", `og:${key}`, value),
     );
+    upsertMeta("property", "article:published_time", publishedTime);
     Object.entries({
       card: "summary_large_image",
       title,
@@ -98,168 +113,18 @@ export default function Seo({
     script.type = "application/ld+json";
     script.textContent = jsonLd;
     document.head.appendChild(script);
-  }, [title, description, canonicalHref, jsonLd, robots, pathname]);
+  }, [
+    title,
+    description,
+    canonicalHref,
+    jsonLd,
+    robots,
+    pathname,
+    ogType,
+    socialImage,
+    socialAlt,
+    publishedTime,
+  ]);
 
   return null;
-}
-
-export function localBusinessSchema() {
-  return {
-    "@type": ["LocalBusiness", "ComputerStore"],
-    "@id": `${SITE.domain}/#business`,
-    name: SITE.name,
-    legalName: SITE.legalName,
-    url: canonical("/"),
-    image: `${SITE.domain}/images/storefront.webp`,
-    logo: `${SITE.domain}/logo.png`,
-    telephone: "+44 20 8847 4747",
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        telephone: "+44 20 8847 4747",
-        contactType: "customer service",
-        name: "Landline",
-        areaServed: "GB",
-        availableLanguage: "English",
-      },
-      {
-        "@type": "ContactPoint",
-        telephone: "+44 7918 440326",
-        contactType: "customer service",
-        name: "Mobile & WhatsApp",
-        areaServed: "GB",
-        availableLanguage: "English",
-      },
-    ],
-    email: SITE.email,
-    description:
-      "Computer repair shop in Whitton, Twickenham: MacBook and laptop screen repair, SSD upgrades, data recovery, PlayStation and Xbox HDMI port repair, iMac and PC repair, and refurbished MacBooks.",
-    knowsAbout: [
-      "Computer repair",
-      "Laptop repair",
-      "MacBook repair",
-      "MacBook screen repair",
-      "SSD upgrade",
-      "Data recovery",
-      "PlayStation repair",
-      "Xbox repair",
-      "HDMI port repair",
-      "iMac repair",
-      "PC repair",
-      "iPad repair",
-      "iPhone repair",
-      "Samsung Galaxy repair",
-      "Refurbished MacBooks",
-    ],
-    priceRange: "££",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: `${SITE.street}, ${SITE.locality}`,
-      addressLocality: SITE.region,
-      postalCode: SITE.postcode,
-      addressCountry: SITE.country,
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: SITE.geo.lat,
-      longitude: SITE.geo.lng,
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "09:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "10:30",
-        closes: "17:00",
-      },
-    ],
-    areaServed: [
-      "Whitton",
-      "Twickenham",
-      "Hounslow",
-      "Feltham",
-      "Isleworth",
-      "Hanworth",
-      "Teddington",
-      "St Margarets",
-      "Richmond",
-      "Bedfont",
-      "Heston",
-      "TW1",
-      "TW2",
-      "TW3",
-      "TW5",
-      "TW7",
-      "TW9",
-      "TW11",
-      "TW13",
-      "TW14",
-    ],
-    hasMap: SITE.socials.gbp,
-    sameAs: [
-      SITE.socials.gbp,
-      "https://www.facebook.com/mygadgets.uk",
-      SITE.socials.instagram,
-      SITE.socials.tiktok,
-    ],
-  };
-}
-
-export function breadcrumbSchema(items: { name: string; path?: string }[]) {
-  return {
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((it, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: it.name,
-      item: canonical(it.path ?? "/"),
-    })),
-  };
-}
-
-export function faqSchema(faqs: { q: string; a: string }[]) {
-  return {
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-}
-
-/** Only for pages that visibly show the Google rating. */
-export function aggregateRatingSchema() {
-  return {
-    "@type": "LocalBusiness",
-    "@id": `${SITE.domain}/#business`,
-    name: SITE.name,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: GOOGLE_RATING.average.toFixed(1),
-      reviewCount: String(GOOGLE_RATING.count),
-      bestRating: "5",
-      worstRating: "1",
-    },
-  };
-}
-
-export function visibleReviewSchema(reviews: GoogleReview[]) {
-  return reviews.map((review) => ({
-    "@type": "Review",
-    author: { "@type": "Person", name: review.name },
-    reviewBody: review.text,
-    reviewRating: {
-      "@type": "Rating",
-      ratingValue: String(review.rating),
-      bestRating: "5",
-      worstRating: "1",
-    },
-    itemReviewed: { "@id": `${SITE.domain}/#business` },
-  }));
 }

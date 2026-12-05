@@ -22,6 +22,10 @@ const decode = (s) =>
     .replaceAll("&#x27;", "'");
 for (const file of files) {
   const html = fs.readFileSync(file, "utf8");
+  assert.ok(
+    !/(?:£|&pound;|&#163;)\s*\d|\bGBP\s*\d/i.test(html),
+    file + ": published monetary amount",
+  );
   const relative = path.relative(root, file);
   const route =
     relative === "index.html"
@@ -63,11 +67,37 @@ for (const file of files) {
   ];
   assert.equal(graphs.length, 1, `${route}: JSON-LD count`);
   const graph = JSON.parse(graphs[0][1])["@graph"];
+  assert.ok(
+    !/"(?:price|lowPrice|highPrice|minPrice|maxPrice|priceCurrency|priceRange|priceSpecification)"\s*:/.test(JSON.stringify(graph)),
+    route + ": pricing in structured data",
+  );
   const business = graph.find((item) => item["@id"] === origin + "/#business");
   assert.equal(business.name, "My Gadgets Whitton", `${route}: business name`);
   assert.equal(business.address.postalCode, "TW2 7LB", `${route}: postcode`);
   assert.equal(business.telephone, "+44 20 8847 4747", `${route}: phone`);
   assert.ok(!business.aggregateRating, `${route}: self-serving review markup`);
+  assert.ok(
+    !graph.some(
+      (item) => item.aggregateRating && item["@id"] === origin + "/#business",
+    ),
+    `${route}: self-serving aggregate rating in graph`,
+  );
+  assert.ok(
+    !graph.some(
+      (item) =>
+        item["@type"] === "Review" &&
+        item.itemReviewed?.["@id"] === origin + "/#business",
+    ),
+    `${route}: self-serving business review schema`,
+  );
+  if (route.startsWith("/shop/")) {
+    assert.ok(
+      !graph.some(
+        (item) => item["@type"] === "Product" || item["@type"] === "ItemList",
+      ),
+      `${route}: showroom must not advertise individual inventory`,
+    );
+  }
   if (relative !== "404.html") {
     assert.ok(!titles.has(title), `Duplicate title: ${title}`);
     titles.set(title, route);
@@ -78,9 +108,14 @@ for (const file of files) {
     descriptions.set(description, route);
   }
   for (const item of graph) {
-    if (item['@type'] === 'Service') {
+    if (item["@type"] === "Service") {
       for (const channel of item.availableChannel ?? []) {
-        if (channel.servicePhone) assert.equal(channel.servicePhone['@type'], 'ContactPoint', `${route}: service phone type`);
+        if (channel.servicePhone)
+          assert.equal(
+            channel.servicePhone["@type"],
+            "ContactPoint",
+            `${route}: service phone type`,
+          );
       }
     }
   }
@@ -99,8 +134,7 @@ for (const [route, { html }] of pages) {
     let target = path.join(root, decodeURIComponent(url.pathname));
     if (name === "a" || url.pathname.endsWith("/"))
       target = path.join(target, "index.html");
-    if (url.pathname === "/404/")
-      target = path.join(root, "404.html");
+    if (url.pathname === "/404/") target = path.join(root, "404.html");
     assert.ok(fs.existsSync(target), `${route}: broken ${name} ${ref}`);
     if (name === "a" && url.hash) {
       const id = decodeURIComponent(url.hash.slice(1));
