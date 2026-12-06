@@ -1,5 +1,5 @@
 import { GOOGLE_RATING } from "@/data/reviews";
-import { SITE } from "@/data/site";
+import { SITE, warrantyHyphen } from "@/data/site";
 
 export type SwipeIcon = "shield" | "note" | "star";
 
@@ -25,10 +25,10 @@ export interface SwipeSlide {
   word: string;
   /** [bottom-left, also the only mobile pill], [top-right, desktop only]. */
   facts: [SwipeFact, SwipeFact];
-  hero: { src: string; w: number; h: number; sw: number };
+  hero: { src: string; w: number; h: number; sw: number; alt: string };
 }
 
-const shot = (src: string, w: number, h: number, sw: number) => ({ src, w, h, sw });
+const shot = (src: string, w: number, h: number, sw: number, alt: string) => ({ src, w, h, sw, alt });
 
 /**
  * Facts the site already publishes. Not repeated inside the same slide's lede.
@@ -37,7 +37,8 @@ const shot = (src: string, w: number, h: number, sw: number) => ({ src, w, h, sw
  * Google rating: the star fact is filled at render from readGoogleRating().
  * The text here is the last-known summary, used only if that render falls back.
  */
-const warranty: SwipeFact = { text: "3-month warranty", icon: "shield" };
+const repairWarranty: SwipeFact = { text: `${warrantyHyphen(SITE.repairsWarranty)} warranty`, icon: "shield" };
+const refurbWarranty: SwipeFact = { text: `${warrantyHyphen(SITE.refurbWarranty)} warranty`, icon: "shield" };
 const diagnosis: SwipeFact = { text: "Free diagnosis", icon: "note" };
 const quote: SwipeFact = { text: "Written quote first", icon: "note" };
 const reviews: SwipeFact = {
@@ -56,9 +57,9 @@ export const SLIDES: SwipeSlide[] = [
     title: ["MacBooks,", "back to brilliant."],
     lede: "Screens, batteries, keyboards, liquid damage and logic-board repairs, plus MacBooks for sale. Bring it to the shop in Whitton.",
     primary: { href: "/book/?device=macbook", label: "Book a repair" },
-    hero: shot("hero-macbook", 1095, 719, 720),
+    hero: shot("hero-macbook", 1095, 719, 720, "Open silver MacBook"),
     word: "MacBook",
-    facts: [warranty, diagnosis],
+    facts: [repairWarranty, diagnosis],
   },
   {
     id: "iphone",
@@ -70,9 +71,9 @@ export const SLIDES: SwipeSlide[] = [
     title: ["Cracked screen?", "Sorted."],
     lede: "Screens, batteries, charging ports and cameras for iPhones. Most are done while you wait.",
     primary: { href: "/book/?device=iphone", label: "Book a repair" },
-    hero: shot("hero-iphone", 743, 1057, 506),
+    hero: shot("hero-iphone", 743, 1057, 506, "iPhone"),
     word: "iPhone",
-    facts: [warranty, diagnosis],
+    facts: [repairWarranty, diagnosis],
   },
   {
     id: "samsung",
@@ -84,9 +85,9 @@ export const SLIDES: SwipeSlide[] = [
     title: ["Samsung Galaxy,", "fixed properly."],
     lede: "Screens, batteries, charging ports and cameras for Samsung Galaxy phones.",
     primary: { href: "/book/?device=samsung", label: "Book a repair" },
-    hero: shot("hero-samsung", 924, 1021, 652),
+    hero: shot("hero-samsung", 924, 1021, 652, "Samsung Galaxy phone"),
     word: "Galaxy",
-    facts: [warranty, quote],
+    facts: [repairWarranty, quote],
   },
   {
     id: "consoles",
@@ -98,9 +99,9 @@ export const SLIDES: SwipeSlide[] = [
     title: ["Console not", "playing ball?"],
     lede: "HDMI ports, overheating and no-power faults on PlayStation and Xbox. PS5 HDMI repairs can be posted to the shop.",
     primary: { href: "/repairs/console/", label: "See console repairs" },
-    hero: shot("hero-consoles", 1076, 884, 720),
+    hero: shot("hero-consoles", 1076, 884, 720, "PlayStation and Xbox consoles"),
     word: "Console",
-    facts: [warranty, diagnosis],
+    facts: [repairWarranty, diagnosis],
   },
   {
     id: "upgrades",
@@ -112,9 +113,9 @@ export const SLIDES: SwipeSlide[] = [
     title: ["Upgrade,", "don’t replace."],
     lede: "SSD and RAM upgrades for Windows laptops, and SSD upgrades on serviceable Intel MacBooks. We check the machine, then quote.",
     primary: { href: "/book/?device=laptop", label: "Ask about an upgrade" },
-    hero: shot("hero-upgrades", 908, 837, 720),
+    hero: shot("hero-upgrades", 908, 837, 720, "Laptop opened for an upgrade"),
     word: "Upgrade",
-    facts: [warranty, diagnosis],
+    facts: [repairWarranty, diagnosis],
   },
   {
     id: "refurbished",
@@ -126,9 +127,9 @@ export const SLIDES: SwipeSlide[] = [
     title: ["Like new,", "without the price."],
     lede: "Tested and ready to view at 23 High Street, Whitton.",
     primary: { href: "/shop/", label: "Browse the shop" },
-    hero: shot("hero-refurbished", 1206, 651, 720),
+    hero: shot("hero-refurbished", 1206, 651, 720, "Refurbished MacBook"),
     word: "Refurb",
-    facts: [warranty, reviews],
+    facts: [refurbWarranty, reviews],
   },
 ];
 

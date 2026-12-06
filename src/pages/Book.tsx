@@ -12,6 +12,7 @@ import PriceSummaryPanel from '@/components/booking/PriceSummaryPanel';
 import ConfirmationScreen from '@/components/booking/ConfirmationScreen';
 import type { BookingState } from '@/components/booking/types';
 import { SITE } from '@/data/site';
+import { MODELS } from '@/data/models';
 import { useHydrated } from '@/hooks/use-hydrated';
 
 const EMPTY_STATE: BookingState = {
@@ -19,6 +20,7 @@ const EMPTY_STATE: BookingState = {
   deviceLabel: '',
   modelSlug: '',
   modelName: '',
+  modelUnsure: false,
   faults: [],
   needsDiagnosis: false,
   fulfilment: 'walk-in',
@@ -34,21 +36,49 @@ function generateTicket(): string {
   return `MG-${2400 + Math.floor(Math.random() * 599)}`;
 }
 
-function stateForPrefill(devicePrefill: string | null): BookingState {
+function stateForPrefill(devicePrefill: string | null, faultPrefill: string | null, modelPrefill: string | null): BookingState {
   const hub = DEVICE_HUBS.find((d) => d.slug === devicePrefill);
-  return hub ? { ...EMPTY_STATE, deviceSlug: hub.slug, deviceLabel: hub.label } : EMPTY_STATE;
+  const base = hub ? { ...EMPTY_STATE, deviceSlug: hub.slug, deviceLabel: hub.label } : { ...EMPTY_STATE };
+  const model = modelPrefill ? MODELS.find((item) => item.slug === modelPrefill) : undefined;
+  const withModel = model
+    ? { ...base, modelSlug: model.slug, modelName: `${model.name} · ${model.identifier}`, modelUnsure: false }
+    : base;
+  const fault = faultPrefill?.trim();
+  if (!fault) return withModel;
+  return {
+    ...withModel,
+    faults: [{ label: fault, price: "Quote", turnaround: "" }],
+  };
 }
 
 export default function Book() {
   const [params] = useSearchParams();
   const hydrated = useHydrated();
   const devicePrefill = hydrated ? params.get('device') : null;
-  return <BookingFlow key={devicePrefill ?? ''} devicePrefill={devicePrefill} />;
+  const faultPrefill = hydrated ? params.get('fault') : null;
+  const modelPrefill = hydrated ? params.get('model') : null;
+  const prefillKey = [devicePrefill, faultPrefill, modelPrefill].filter(Boolean).join("|");
+  return (
+    <BookingFlow
+      key={prefillKey}
+      devicePrefill={devicePrefill}
+      faultPrefill={faultPrefill}
+      modelPrefill={modelPrefill}
+    />
+  );
 }
 
-function BookingFlow({ devicePrefill }: { devicePrefill: string | null }) {
+function BookingFlow({
+  devicePrefill,
+  faultPrefill,
+  modelPrefill,
+}: {
+  devicePrefill: string | null;
+  faultPrefill: string | null;
+  modelPrefill: string | null;
+}) {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
-  const [state, setState] = useState<BookingState>(() => stateForPrefill(devicePrefill));
+  const [state, setState] = useState<BookingState>(() => stateForPrefill(devicePrefill, faultPrefill, modelPrefill));
 
   const update = (patch: Partial<BookingState>) => setState((s) => ({ ...s, ...patch }));
 

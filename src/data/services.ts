@@ -6,6 +6,7 @@
 import { CONSOLE_FAULTS } from './console-faults';
 import { EXTRA_HUBS, EXTRA_SERVICES } from './extra-repairs';
 import { LAPTOP_HUB, LAPTOP_SERVICES } from './laptop-repairs';
+import { SITE, warrantyHyphen } from './site';
 
 export interface PriceRow {
   model: string;
@@ -872,8 +873,28 @@ export const DEVICE_HUBS: DeviceHub[] = [
   { slug: 'ipad', label: 'iPad', blurb: 'Digitiser and laminated screen replacement across all generations.' },
  ];
 
-// All repairs are quoted after diagnosis.
-SERVICES.forEach((service) => { service.quoteOnly = true; });
+const labelledWarranty = `${warrantyHyphen(SITE.repairsWarranty)} warranty`;
+
+function useSiteWarranty(text: string): string {
+  return text.replaceAll("3-month warranty", labelledWarranty);
+}
+
+// All repairs are quoted after diagnosis. Warranty lengths follow SITE.
+SERVICES.forEach((service) => {
+  service.quoteOnly = true;
+  if (service.warranty.startsWith("3 months")) {
+    service.warranty = SITE.repairsWarranty + service.warranty.slice("3 months".length);
+  }
+  service.metaDescription = useSiteWarranty(service.metaDescription);
+  if (service.faqs) {
+    service.faqs = service.faqs.map((faq) => ({ ...faq, a: useSiteWarranty(faq.a) }));
+  }
+});
+
+DEVICE_HUBS.forEach((hub) => {
+  if (hub.metaDescription) hub.metaDescription = useSiteWarranty(hub.metaDescription);
+  if (hub.faqs) hub.faqs = hub.faqs.map((faq) => ({ ...faq, a: useSiteWarranty(faq.a) }));
+});
 
 export function servicesByDevice(device: string): Service[] {
   return SERVICES.filter((s) => s.device === device);

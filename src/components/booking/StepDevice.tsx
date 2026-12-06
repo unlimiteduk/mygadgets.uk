@@ -36,12 +36,13 @@ export default function StepDevice({ state, update, onNext }: Props) {
     return pool.filter((m) => m.name.toLowerCase().includes(q) || m.identifier.toLowerCase().includes(q)).slice(0, 8);
   }, [modelDevice, query]);
 
-  const canContinue = !!state.deviceSlug && (modelDevice ? !!state.modelSlug : state.modelName.trim().length > 0);
+  const modelReady = state.modelUnsure || (modelDevice ? !!state.modelSlug : state.modelName.trim().length > 0);
+  const canContinue = !!state.deviceSlug && modelReady;
 
   return (
     <div>
       <h1 className="display-l" style={{ margin: 0, color: 'var(--bench-ink)' }}>What needs fixing?</h1>
-      <p style={{ color: '#4B5563', marginTop: 12, marginBottom: 32 }}>Pick a device, then find your exact model.</p>
+      <p style={{ color: '#4B5563', marginTop: 12, marginBottom: 32 }}>Pick a device. The model helps, and you can continue if you are not sure of it.</p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 12, marginBottom: 28 }}>
         {DEVICE_HUBS.filter((d) => d.bookable !== false).map((d) => {
@@ -52,7 +53,7 @@ export default function StepDevice({ state, update, onNext }: Props) {
               key={d.slug}
               type="button"
               onClick={() => {
-                update({ deviceSlug: d.slug, deviceLabel: d.label, modelSlug: '', modelName: '', faults: [], needsDiagnosis: false });
+                update({ deviceSlug: d.slug, deviceLabel: d.label, modelSlug: '', modelName: '', modelUnsure: false, faults: [], needsDiagnosis: false });
                 setQuery('');
               }}
               className="docket"
@@ -80,7 +81,7 @@ export default function StepDevice({ state, update, onNext }: Props) {
               id="model-search"
               placeholder={`Search ${state.deviceLabel} models…`}
               value={state.modelName || query}
-              onChange={(e) => { setQuery(e.target.value); update({ modelSlug: '', modelName: '' }); }}
+              onChange={(e) => { setQuery(e.target.value); update({ modelSlug: '', modelName: '', modelUnsure: false }); }}
               onFocus={() => setFocused(true)}
               onBlur={() => setTimeout(() => setFocused(false), 150)}
               style={{ paddingLeft: 40 }}
@@ -97,7 +98,7 @@ export default function StepDevice({ state, update, onNext }: Props) {
                 <button
                   key={m.slug}
                   type="button"
-                  onClick={() => { update({ modelSlug: m.slug, modelName: `${m.name} · ${m.identifier}` }); setQuery(''); }}
+                  onClick={() => { update({ modelSlug: m.slug, modelName: `${m.name} · ${m.identifier}`, modelUnsure: false }); setQuery(''); }}
                   style={{
                     display: 'block',
                     width: '100%',
@@ -127,9 +128,20 @@ export default function StepDevice({ state, update, onNext }: Props) {
             id="model-free"
             placeholder={DEVICE_HUBS.find((d) => d.slug === state.deviceSlug)?.modelPlaceholder ?? 'e.g. Dell XPS 13, HP Pavilion 15…'}
             value={state.modelName}
-            onChange={(e) => update({ modelName: e.target.value })}
+            onChange={(e) => update({ modelName: e.target.value, modelUnsure: false })}
           />
         </div>
+      )}
+
+      {state.deviceSlug && (
+        <button
+          type="button"
+          onClick={() => update({ modelUnsure: true, modelSlug: '', modelName: 'Not sure yet' })}
+          className="btn btn-ghost"
+          style={{ marginTop: 16, boxShadow: state.modelUnsure ? '0 0 0 2px hsl(var(--primary))' : undefined }}
+        >
+          I'm not sure of the exact model
+        </button>
       )}
 
       <button type="button" disabled={!canContinue} onClick={onNext} className="btn btn-signal" style={{ marginTop: 32, opacity: canContinue ? 1 : 0.5 }}>

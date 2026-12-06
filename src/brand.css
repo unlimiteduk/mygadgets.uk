@@ -382,6 +382,8 @@ body {
 
 .lg-mobile-dock a {
   color: #f6f1e7;
+  min-height: 48px;
+  min-width: 48px;
 }
 
 .lg-mobile-dock a:first-child {
@@ -390,8 +392,7 @@ body {
   border-color: transparent;
 }
 
-html[data-hero="open"] .lg-floating-whatsapp,
-html[data-hero="open"] .lg-mobile-dock {
+html[data-hero="open"] .lg-floating-whatsapp {
   opacity: 0;
   pointer-events: none;
 }

@@ -27,6 +27,8 @@ export interface BookingState {
   deviceLabel: string;
   modelSlug: string;
   modelName: string;
+  /** The customer does not know the exact model. Booking can still be sent. */
+  modelUnsure: boolean;
   faults: SelectedFault[];
   needsDiagnosis: boolean;
   fulfilment: "walk-in" | "pickup";

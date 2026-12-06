@@ -138,9 +138,9 @@ export default function Header() {
               {SITE.landlineDisplay}
             </a>
             <p>
-              23 High Street, Whitton
+              {SITE.street}, {SITE.locality}
               <br />
-              Twickenham {SITE.postcode}
+              {SITE.region} {SITE.postcode}
             </p>
           </SheetContent>
         </Sheet>

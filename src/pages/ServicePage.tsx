@@ -6,10 +6,12 @@ import Reveal from '@/components/Reveal';
 import Docket from '@/components/Docket';
 import Crumbs from '@/components/Crumbs';
 import { getService, SERVICES, type Service } from '@/data/services';
-import { AREAS_COVERED, SITE, canonical } from '@/data/site';
+import { AREAS_COVERED, SITE, canonical, postalAddress } from '@/data/site';
 import AreaLinks from '@/components/AreaLinks';
 import RepairCta from '@/components/RepairCta';
 import ActionRow from '@/components/ActionRow';
+import RatingStrip from '@/components/RatingStrip';
+import { bookPath, repairQuoteMessage } from '@/lib/whatsapp';
 import NotFound from './NotFound';
 
 function serviceSchema(svc: Service, path: string) {
@@ -30,15 +32,8 @@ function serviceSchema(svc: Service, path: string) {
               '@type': 'ServiceChannel',
               name: 'Mail-in PS5 HDMI repair',
               serviceType: 'PS5 HDMI port repair by post',
-              servicePhone: { '@type': 'ContactPoint', telephone: '+44 20 8847 4747', contactType: 'customer service' },
-              servicePostalAddress: {
-                '@type': 'PostalAddress',
-                streetAddress: SITE.street,
-                addressLocality: SITE.locality,
-                addressRegion: SITE.region,
-                postalCode: SITE.postcode,
-                addressCountry: SITE.country,
-              },
+              servicePhone: { '@type': 'ContactPoint', telephone: SITE.telephone, contactType: 'customer service' },
+              servicePostalAddress: postalAddress(),
             },
             {
               '@type': 'ServiceChannel',
@@ -100,7 +95,13 @@ export default function ServicePage() {
               {svc.metaDescription}
             </p>
             <div style={{ marginTop: 28 }}>
-              <ActionRow bookLabel="Get a quote for this repair" bookTo={"/book/?device=" + svc.device} whatsappLabel="WhatsApp a photo of the damage" />
+              <RatingStrip />
+              <ActionRow
+                bookLabel="Get a quote for this repair"
+                bookTo={bookPath(svc.device, { fault: svc.name })}
+                whatsappLabel="WhatsApp a photo of the damage"
+                whatsappMessage={repairQuoteMessage(`a ${svc.deviceLabel} ${svc.name.toLowerCase()}`)}
+              />
             </div>
           </div>
           <div className="col-span-12 lg:col-span-4 lg:col-start-9" style={{ marginTop: 24 }}>
@@ -182,8 +183,15 @@ export default function ServicePage() {
           <div className="grid-12">
             <div className="col-span-12 lg:col-span-7">
               <h2 className="h2" style={{ margin: 0 }}>A quote for your repair</h2>
-              <p style={{ color: "#4B5563", marginTop: 12, maxWidth: "62ch" }}>The fault and parts depend on your exact device. We diagnose the problem and provide the price in store before starting work. Contact the shop or bring your device to 23 High Street, Whitton.</p>
-              <div style={{ marginTop: 28 }}><ActionRow bookLabel="Request a repair quote" bookTo={"/book/?device=" + svc.device} whatsappLabel="WhatsApp the shop" /></div>
+              <p style={{ color: "#4B5563", marginTop: 12, maxWidth: "62ch" }}>The fault and parts depend on your exact device. We diagnose the problem and provide the price in store before starting work. Contact the shop or bring your device to {SITE.street}, {SITE.locality}.</p>
+              <div style={{ marginTop: 28 }}>
+                <ActionRow
+                  bookLabel="Request a repair quote"
+                  bookTo={bookPath(svc.device, { fault: svc.name })}
+                  whatsappLabel="WhatsApp the shop"
+                  whatsappMessage={repairQuoteMessage(`a ${svc.deviceLabel} ${svc.name.toLowerCase()}`)}
+                />
+              </div>
             </div>
           </div>
         </div>

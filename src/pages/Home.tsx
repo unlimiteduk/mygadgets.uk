@@ -20,7 +20,8 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Seo from "@/components/Seo";
 import { faqSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
-import { SITE, AREAS_COVERED, canonical } from "@/data/site";
+import { SITE, AREAS_COVERED, canonical, warrantyHyphen } from "@/data/site";
+import { repairQuoteMessage, whatsappHref } from "@/lib/whatsapp";
 import { GOOGLE_REVIEWS } from "@/data/reviews";
 import { useGoogleRating } from "@/components/useGoogleRating";
 import { servicesByDevice } from "@/data/services";
@@ -109,7 +110,7 @@ export default function Home() {
                 </span>
                 <Link to="/warranty/">
                   <CircleCheck />
-                  3-month repair warranty
+                  {warrantyHyphen(SITE.repairsWarranty)} repair warranty
                 </Link>
               </div>
             </div>
@@ -180,21 +181,21 @@ export default function Home() {
               <div>
                 <span>01</span>
                 <p>
-                  <strong>Tell us what’s wrong</strong>Walk in, call or send a
+                  <strong>Tell us what’s wrong</strong> Walk in, call or send a
                   photo on WhatsApp.
                 </p>
               </div>
               <div>
                 <span>02</span>
                 <p>
-                  <strong>Get a clear quote</strong>Free diagnosis. You decide
+                  <strong>Get a clear quote</strong> Free diagnosis. You decide
                   before we start.
                 </p>
               </div>
               <div>
                 <span>03</span>
                 <p>
-                  <strong>Pick up. Power on.</strong>Quality checked, with your
+                  <strong>Pick up. Power on.</strong> Quality checked, with your
                   warranty in writing.
                 </p>
               </div>
@@ -356,7 +357,7 @@ export default function Home() {
           <div>
             <h2>Repair questions</h2>
             <a
-              href={SITE.whatsappHref}
+              href={whatsappHref(repairQuoteMessage("a repair"))}
               target="_blank"
               rel="noopener"
               className="lg-text-link"
@@ -400,7 +401,7 @@ export default function Home() {
                 Get a repair quote <ArrowUpRight size={19} />
               </Link>
               <a
-                href={SITE.whatsappHref}
+                href={whatsappHref(repairQuoteMessage("a repair"))}
                 target="_blank"
                 rel="noopener"
                 className="lg-button lg-button-glass"
@@ -408,7 +409,7 @@ export default function Home() {
                 <MessageCircle size={18} /> WhatsApp us
               </a>
             </div>
-            <p>Visit 23 High Street, Whitton · {SITE.postcode}</p>
+            <p>Visit {SITE.street}, {SITE.locality} · {SITE.postcode}</p>
           </div>
         </section>
       </div>

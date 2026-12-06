@@ -955,6 +955,10 @@ a.docket:hover,
   font-weight: 500;
   color: #5c564e;
 }
+.repair-rating {
+  flex-basis: 100%;
+  margin-bottom: 4px;
+}
 .stars {
   display: inline-flex;
   gap: 1px;

@@ -123,12 +123,41 @@
 }
 
 .swipe-hero .swipe-lede {
-  margin: 26px 0 0;
+  margin: 16px 0 0;
   max-width: 36ch;
   color: rgba(36, 36, 33, 0.68);
   font-size: 19px;
   font-weight: 450;
   line-height: 1.5;
+}
+
+.swipe-service {
+  margin: 14px 0 0;
+  max-width: 34ch;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.swipe-trust {
+  margin: 8px 0 0;
+  max-width: 42ch;
+  color: rgba(36, 36, 33, 0.72);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.swipe-trust a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.swipe-trust-where {
+  display: inline;
 }
 
 .swipe-mobile-pill {
@@ -556,6 +585,26 @@
 @media (max-width: 767px) {
   .swipe-stage {
     margin-top: calc(62px + 16px);
+    /* Leave the call link above the sticky bar. */
+    height: min(20svh, calc((100vw - 40px) / 2));
+  }
+
+  .swipe-service {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+
+  .swipe-trust {
+    margin-top: 4px;
+    font-size: 13px;
+  }
+
+  .swipe-foot {
+    display: none;
+  }
+
+  .swipe-hero {
+    padding-bottom: 28px;
   }
 }
 

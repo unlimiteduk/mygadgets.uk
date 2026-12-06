@@ -1,4 +1,4 @@
-import { SITE, canonical } from "@/data/site";
+import { SITE, canonical, openingHoursSpecification, postalAddress } from "@/data/site";
 
 export function localBusinessSchema() {
   return {
@@ -9,11 +9,11 @@ export function localBusinessSchema() {
     url: canonical("/"),
     image: `${SITE.domain}${SITE.brandImage}`,
     logo: `${SITE.domain}${SITE.brandLogo}`,
-    telephone: "+44 20 8847 4747",
+    telephone: SITE.telephone,
     contactPoint: [
       {
         "@type": "ContactPoint",
-        telephone: "+44 20 8847 4747",
+        telephone: SITE.telephone,
         contactType: "customer service",
         name: "Landline",
         areaServed: "GB",
@@ -21,7 +21,7 @@ export function localBusinessSchema() {
       },
       {
         "@type": "ContactPoint",
-        telephone: "+44 7918 440326",
+        telephone: SITE.mobileTelephone,
         contactType: "customer service",
         name: "Mobile & WhatsApp",
         areaServed: "GB",
@@ -64,32 +64,13 @@ export function localBusinessSchema() {
       "iPhone repair",
       "Samsung Galaxy repair",
     ],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: `${SITE.street}, ${SITE.locality}`,
-      addressLocality: SITE.region,
-      postalCode: SITE.postcode,
-      addressCountry: SITE.country,
-    },
+    address: postalAddress(),
     geo: {
       "@type": "GeoCoordinates",
       latitude: SITE.geo.lat,
       longitude: SITE.geo.lng,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "09:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "10:30",
-        closes: "17:00",
-      },
-    ],
+    openingHoursSpecification: openingHoursSpecification(),
     areaServed: [
       "Whitton",
       "Twickenham",
