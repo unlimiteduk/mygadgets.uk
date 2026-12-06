@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import Seo from '@/components/Seo';
 import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from '@/components/Layout';
@@ -38,7 +39,7 @@ export default function Warranty() {
 
             <Reveal>
               <p className="small" style={{ color: '#6B7280', marginTop: 24 }}>
-                Your statutory rights under the Consumer Rights Act 2015 sit alongside all of this and are unaffected by it. Full written terms are provided with every docket and are available in the shop.
+                Your statutory rights under the Consumer Rights Act 2015 sit alongside all of this and are unaffected by it. Full written terms are provided with every docket and are available in the shop. See also the <Link to="/terms/">terms</Link> and the <Link to="/privacy-policy/">privacy policy</Link>.
               </p>
             </Reveal>
           </div>

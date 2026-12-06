@@ -42,6 +42,8 @@ export default function Footer() {
               ["/shop/", "Refurbished tech"],
               ["/sell-your-device/", "Sell your device"],
               ["/warranty/", "Our warranty"],
+              ["/privacy-policy/", "Privacy policy"],
+              ["/terms/", "Terms"],
               ["/about/", "About the shop"],
               ["/reviews/", "Customer reviews"],
               ["/blog/", "Advice & guides"],
@@ -75,6 +77,8 @@ export default function Footer() {
             <Link to="/business/">For businesses</Link>
             <Link to="/track/">Track a repair</Link>
             <Link to="/contact/">Contact</Link>
+            <Link to="/privacy-policy/">Privacy</Link>
+            <Link to="/terms/">Terms</Link>
             <Link to="/credits/">Credits</Link>
           </span>
         </div>
