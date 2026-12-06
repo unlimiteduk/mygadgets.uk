@@ -53,6 +53,7 @@ export const AREAS: Area[] = [
       "laptop/screen-replacement",
       "laptop/battery-replacement",
       "playstation/hdmi-port-repair",
+      "playstation/controller-joystick-repair",
       "macbook/ssd-upgrade",
     ],
     faqs: [
@@ -98,6 +99,7 @@ export const AREAS: Area[] = [
       "laptop/screen-replacement",
       "laptop/keyboard-replacement",
       "playstation/hdmi-port-repair",
+      "playstation/controller-joystick-repair",
       "macbook/data-recovery",
     ],
     faqs: [
@@ -111,7 +113,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Do you repair PlayStation and Xbox consoles for Twickenham customers?",
-        a: "Yes. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
+        a: "Yes. A PS5 can be posted from anywhere in the UK for HDMI port repair, repaired the same day it arrives, with free return postage. DualSense joystick repair is £45 in the shop, for a standard stick or a TMR upgrade. Xbox and PS4 console repairs are shop visits.",
       },
       {
         q: "Can you recover data from a laptop that will not start?",
@@ -147,6 +149,7 @@ export const AREAS: Area[] = [
       "laptop/charging-port-repair",
       "xbox/hdmi-port-repair",
       "playstation/hdmi-port-repair",
+      "playstation/controller-joystick-repair",
     ],
     faqs: [
       {
@@ -307,6 +310,7 @@ export const AREAS: Area[] = [
       "laptop/data-recovery",
       "laptop/liquid-damage",
       "playstation/hdmi-port-repair",
+      "playstation/controller-joystick-repair",
     ],
     faqs: [
       {
@@ -319,7 +323,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Do you repair PlayStation and Xbox consoles for Richmond customers?",
-        a: "Yes. A PS5 can also be posted from anywhere in the UK, repaired the same day it arrives, with free return postage. Xbox and PS4 are shop visits only.",
+        a: "Yes. A PS5 can be posted from anywhere in the UK for HDMI port repair, repaired the same day it arrives, with free return postage. DualSense joystick repair is £45 in the shop, for a standard stick or a TMR upgrade. Xbox and PS4 console repairs are shop visits.",
       },
       {
         q: "Can you recover data from a laptop that will not start?",

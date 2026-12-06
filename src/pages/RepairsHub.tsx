@@ -7,7 +7,8 @@ import Layout from '@/components/Layout';
 import Reveal from '@/components/Reveal';
 import Docket from '@/components/Docket';
 import Crumbs from '@/components/Crumbs';
-import { DEVICE_HUBS, servicesByDevice } from '@/data/services';
+import ImageCredit from '@/components/ImageCredit';
+import { DEVICE_HUBS, docketCode, servicesByDevice } from '@/data/services';
 import { SITE } from '@/data/site';
 
 export default function RepairsHub() {
@@ -50,8 +51,13 @@ export default function RepairsHub() {
                   {services.map((s) => (
                     <div key={s.slug} className="col-span-12 md:col-span-6 lg:col-span-4">
                       <Docket
-                        image={s.photoImage}
-                        id={s.slug.split('/').pop()!.slice(0, 6).toUpperCase()}
+                        image={s.photoInListing === false ? undefined : s.photoImage}
+                        imageAlt={s.photoImageAlt ?? s.name}
+                        imageSrcSet={s.photoImageSrcSet}
+                        imageSizes="(max-width: 767px) 92vw, 380px"
+                        imageFit={s.photoCredit ? 'contain' : 'cover'}
+                        imageCaption={s.photoInListing === false || !s.photoCredit ? undefined : <ImageCredit credit={s.photoCredit} />}
+                        id={docketCode(s)}
                         title={`${d.label} ${s.name.toLowerCase()}`}
                         href={`/repairs/${s.slug}/`}
                         rows={s.quoteOnly ? [

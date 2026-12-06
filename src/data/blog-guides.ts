@@ -1,4 +1,6 @@
 import type { BlogPost } from "./blog";
+import { DUALSENSE_FRONT_CREDIT, JOYSTICK_POTENTIOMETER_CREDIT } from "./photo-credits";
+import { SITE } from "./site";
 
 function link(text: string, to: string) {
   return { text, to };
@@ -7,6 +9,175 @@ function link(text: string, to: string) {
 const contact = link("contact page", "/contact/");
 
 export const LOCAL_GUIDES: BlogPost[] = [
+  {
+    slug: "ps5-controller-stick-drift-tmr-joystick-upgrade",
+    title: "PS5 controller stick drift? Why a TMR joystick upgrade is the permanent fix",
+    metaDescription:
+      "PS5 controller stick drift is a worn DualSense joystick. A standard replacement and a TMR upgrade are both £45 at My Gadgets Whitton. Here is how the repair works.",
+    date: "2026-12-06",
+    author: "The bench",
+    excerpt:
+      "The stick is centred and the game still moves. Here is what that wear actually is, and why a TMR upgrade and a standard stick are both £45.",
+    coverShot: "Black PlayStation 5 DualSense controller, seen from the front, with both analogue sticks centred.",
+    coverImage: "/images/dualsense-controller.webp",
+    coverSrcSet: "/images/dualsense-controller-640.webp 640w, /images/dualsense-controller.webp 1600w",
+    coverCredit: DUALSENSE_FRONT_CREDIT,
+    related: [
+      { to: "/repairs/playstation/controller-joystick-repair/", label: "PS5 DualSense joystick repair, £45" },
+      { to: "/repairs/playstation/", label: "PlayStation repair in Whitton" },
+      { to: "/repairs/console/", label: "Games console repairs" },
+      { to: "/repairs/playstation/hdmi-port-repair/", label: "PS5 HDMI port repair, if the fault is the picture" },
+      { to: "/warranty/", label: "The 3-month repair warranty" },
+    ],
+    blocks: [
+      {
+        type: "p",
+        text: [
+          "Your thumb is off the stick, and the character walks. Or the camera creeps while you are trying to stand still, and menus move on their own. People bring that pad to 23 High Street from Whitton, Twickenham, Hounslow and Richmond, often thinking the console is at fault. It is not. The controller is reporting a position the stick is not in.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "We repair it in the shop. A standard joystick replacement is £45. A TMR joystick upgrade is £45 as well. Same price, different sensor. This note is the long version of that choice: what the drift is, what each repair does, and what we will not pretend to have measured. The short version, with the questions we get at the counter, is on the ",
+          link("PS5 DualSense joystick repair", "/repairs/playstation/controller-joystick-repair/"),
+          " page.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "What stick drift actually is",
+      },
+      {
+        type: "p",
+        text: [
+          "A standard DualSense reads each analogue stick with two potentiometers. One watches left and right. One watches up and down. A small wiper runs along a carbon track, the console measures the resistance, and that number becomes a position. While the track is even, the centre is quiet. You let go, the spring returns the stick, and the game sees zero.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "The track does not stay even. Dust, a long evening on one game, and ordinary wear scrape the carbon. The resistance at rest stops meaning centre. The PS5 then reports movement you did not make. That is stick drift. A drop or a spill can add a mechanical fault on top, a loose gimbal or a spring that no longer returns square, but the complaint people actually travel in with is the sensor.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "Calibration in the console settings can hide a mild case by learning a new centre. It does not put the carbon back. If the drift returns, or you have to push past the middle before a menu moves, the stick has worn. Try it in the calibration screen, not only in one game, and note which stick it is. We will not replace a stick that still centres, and we will not repeat a calibration you have already done and call that the repair. Do not open the shell at home. A torn flex turns a stick job into board work, and that is a different quote.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "The £45 standard replacement",
+      },
+      {
+        type: "figure",
+        src: "/images/joystick-potentiometer.webp",
+        srcSet: "/images/joystick-potentiometer-640.webp 640w, /images/joystick-potentiometer.webp 1200w",
+        alt: "Joystick potentiometer module on a controller circuit board, with the metal body and two yellow resistive-track housings.",
+        width: 1200,
+        height: 1200,
+        credit: JOYSTICK_POTENTIOMETER_CREDIT,
+      },
+      {
+        type: "p",
+        text: [
+          "The photograph above is the sensor a standard stick uses: a potentiometer. The wiper and the resistive track sit in those yellow housings. It was taken on an Xbox controller board so the part is visible. It is not a DualSense module, and it is not a TMR sensor. A DualSense standard stick is the same kind of part. We have not found a freely licensed photograph of a TMR module, so this is the sensor the £45 standard repair replaces.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "The ordinary repair is a new stick of the same kind the pad left the factory with. Another potentiometer. We fit it, test both axes and the stick click, and the drift you came in with is gone. The price of that job is £45.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "It is a proper repair, and it is the same mechanism, so the new track can wear later. How soon depends on how you play. We do not print a lifespan, and we will not borrow a number from a forum. If you want the fault fixed and you accept that a potentiometer can drift again, the standard stick is the straightforward job.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Why a TMR upgrade is the same £45",
+      },
+      {
+        type: "p",
+        text: [
+          "TMR means tunnelling magnetoresistance. The stick still moves. A magnet moves with it. The sensor reads the magnetic field instead of dragging a wiper along carbon. There is no resistive track to scrape away, so the drift that comes from a worn track does not have a path back. That is the sense in which a TMR upgrade is the permanent fix for stick drift. Permanent means that failure mode is gone. It does not mean the pad can never be dropped, or that a spring cannot soften.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "The upgrade is also £45. We charge the same for the standard stick and the TMR stick. It is not a starting price that climbs when you ask for the sensor that should last longer. You choose before the shell comes off for the paid work, and you can take the controller home if you would rather not.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "Hall-effect sticks also avoid the carbon track, and they draw more current than a TMR sensor. A DualSense battery is small, so the lower power draw is the reason we fit TMR rather than a Hall module. We do not publish a battery-life percentage. It depends on the pad, the light bar, and whether you play with haptics.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "The module is generic. We do not name a brand on this page, and the part is described in plain language before you agree. The written warranty is ",
+          `${SITE.repairsWarranty} on the part we fitted and the work we did, the same warranty as the rest of the bench. New physical damage afterwards is not covered. The terms are on the `,
+          link("warranty page", "/warranty/"),
+          ".",
+        ],
+      },
+      {
+        type: "h2",
+        text: "What we actually do with the pad",
+      },
+      {
+        type: "p",
+        text: [
+          "A standard DualSense has the sticks soldered to the board. A DualSense Edge is different: its modules unclip. Bring the pad and we will read the model on it. An original PS5, a Slim and the later consoles use these same controllers, so the console revision does not change the job. Leave the console at home.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "On the bench we check both sticks before the shell comes off. Once you have chosen the standard stick or the TMR upgrade, the battery is disconnected, the module is replaced, and the pad is tested: both axes, the stick click, the face buttons, the triggers and the touchpad. Anything we had to disturb is checked before the controller is handed back. Your games and your PSN account are not stored on the controller. There is nothing to wipe, and we do not need your password.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "This is a shop job at ",
+          `${SITE.street}, ${SITE.locality}, ${SITE.region} ${SITE.postcode}. Do not post the controller as if it were the HDMI service. For consoles, mail-in repair is `,
+          link("PS5 HDMI port repair", "/repairs/playstation/hdmi-port-repair/"),
+          " only. A drifting stick is not that job. If the console itself will not show a picture, shuts down, or will not turn on, start from ",
+          link("games console repair", "/repairs/console/"),
+          " rather than this page. Those faults are quoted after a look. They are not £45.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Time, and what £45 does not include",
+      },
+      {
+        type: "p",
+        text: [
+          "We do not print a turnaround. £45 is the price of the stick, standard or TMR, not a time promise and not a same-day claim. When you book we say when the controller will be ready, once we know which part you want and whether it is on the shelf. Diagnosis is free. If the fault is not the stick, we say so before you pay for a module.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "Walk in Monday to Friday 9am–6pm or Saturday 10:30am–5pm. Sunday is closed. From Twickenham it is one stop to Whitton. Hounslow and Richmond are a short drive to the same door. Call ",
+          `${SITE.landlineDisplay}, WhatsApp ${SITE.whatsappDisplay}, or email ${SITE.email}. `,
+          link("Book a repair", "/book/?device=playstation&fault=DualSense%20joystick%20repair"),
+          " if you want the visit set aside, or use the ",
+          link("contact page", "/contact/"),
+          " and tell us which stick is drifting. We would rather test the pad than sell you a calibration you have already tried.",
+        ],
+      },
+    ],
+  },
   {
     slug: "ps5-no-signal-hdmi-port-repair",
     title: "Is your PS5 showing No Signal? HDMI port repair in Whitton",

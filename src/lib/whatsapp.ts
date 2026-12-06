@@ -29,7 +29,11 @@ export function messageForPath(pathname: string): string {
   if (repair) {
     const service = getService(`${repair[1]}/${repair[2]}`);
     if (service) {
-      return repairQuoteMessage(`a ${service.deviceLabel} ${service.name.toLowerCase()}`);
+      const job = `a ${service.deviceLabel} ${service.name.toLowerCase()}`;
+      if (service.offerPrice) {
+        return `Hi, I'd like to book ${job} (${service.fromPrice}). Model: … Fault: …`;
+      }
+      return repairQuoteMessage(job);
     }
   }
   const hubMatch = pathname.match(/^\/repairs\/([^/]+)\/?$/);

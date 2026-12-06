@@ -12,7 +12,7 @@ export default function BlogIndex() {
     <Layout>
       <Seo
         title={`Repair guides from the Whitton bench | ${SITE.name}`}
-        description={`Guides from ${SITE.name} on PS5 HDMI faults, console overheating, MacBook power problems, SSD upgrades and laptop screens. 23 High Street, TW2 7LB.`}
+        description={`Guides from ${SITE.name} on PS5 stick drift, HDMI faults, console overheating, MacBook power problems and laptop screens. 23 High Street, TW2 7LB.`}
         path="/blog/"
         schema={[
           breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }]),

@@ -10,7 +10,8 @@ import RepairCta from '@/components/RepairCta';
 import ActionRow from '@/components/ActionRow';
 import RatingStrip from '@/components/RatingStrip';
 import { bookPath, repairQuoteMessage } from '@/lib/whatsapp';
-import { DEVICE_HUBS, servicesByDevice } from '@/data/services';
+import ImageCredit from '@/components/ImageCredit';
+import { DEVICE_HUBS, docketCode, servicesByDevice } from '@/data/services';
 import { MODELS } from '@/data/models';
 import { AREAS_COVERED, SITE, canonical } from '@/data/site';
 import NotFound from './NotFound';
@@ -78,8 +79,13 @@ export default function DeviceHub() {
             {services.map((s) => (
               <Reveal key={s.slug} className="col-span-12 md:col-span-6 lg:col-span-4">
                 <Docket
-                  image={s.photoImage}
-                  id={s.slug.split('/').pop()!.slice(0, 6).toUpperCase()}
+                  image={s.photoInListing === false ? undefined : s.photoImage}
+                  imageAlt={s.photoImageAlt ?? s.name}
+                  imageSrcSet={s.photoImageSrcSet}
+                  imageSizes="(max-width: 767px) 92vw, 380px"
+                  imageFit={s.photoCredit ? 'contain' : 'cover'}
+                  imageCaption={s.photoInListing === false || !s.photoCredit ? undefined : <ImageCredit credit={s.photoCredit} />}
+                  id={docketCode(s)}
                   title={s.name}
                   href={`/repairs/${s.slug}/`}
                   rows={s.quoteOnly ? [

@@ -38,6 +38,10 @@ export interface BookingState {
   ticket: string;
 }
 
+export function faultHasPublishedPrice(fault: SelectedFault): boolean {
+  return /£\s*\d/.test(fault.price);
+}
+
 export function faultsTotal(faults: SelectedFault[]): number | null {
   if (!faults.length) return null;
   const prices = faults.map((fault) =>

@@ -6,7 +6,7 @@ import Layout from "@/components/Layout";
 import Crumbs from "@/components/Crumbs";
 import Docket from "@/components/Docket";
 import { getArea } from "@/data/areas";
-import { getService } from "@/data/services";
+import { docketCode, getService } from "@/data/services";
 import { AREAS_COVERED, SITE } from "@/data/site";
 import ActionRow from "@/components/ActionRow";
 import NotFound from "./NotFound";
@@ -57,6 +57,10 @@ export default function AreaPage() {
                 ,{" "}
                 <Link to="/repairs/playstation/hdmi-port-repair/">
                   PS5 HDMI port repair
+                </Link>
+                ,{" "}
+                <Link to="/repairs/playstation/controller-joystick-repair/">
+                  PS5 controller joystick repair
                 </Link>
                 ,{" "}
                 <Link to="/repairs/xbox/hdmi-port-repair/">
@@ -128,7 +132,7 @@ export default function AreaPage() {
             {services.map((s) => (
               <div key={s.slug} className="col-span-12 md:col-span-6">
                 <Docket
-                  id={s.slug.split("/").pop()!.slice(0, 6).toUpperCase()}
+                  id={docketCode(s)}
                   title={`${s.deviceLabel} ${s.name.toLowerCase()}`}
                   href={`/repairs/${s.slug}/`}
                   rows={

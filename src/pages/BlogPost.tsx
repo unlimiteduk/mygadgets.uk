@@ -4,6 +4,7 @@ import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import Crumbs from "@/components/Crumbs";
 import PhotoSlot from "@/components/PhotoSlot";
+import ImageCredit from "@/components/ImageCredit";
 import {
   getPost,
   BLOG_POSTS,
@@ -28,6 +29,32 @@ function Inline({ parts }: { parts: BlogInline[] }) {
 function Block({ block }: { block: BlogBlock }) {
   if (block.type === "h2") {
     return <h2 className="h2">{block.text}</h2>;
+  }
+  if (block.type === "figure") {
+    return (
+      <figure style={{ margin: "28px 0" }}>
+        <img
+          src={block.src}
+          srcSet={block.srcSet}
+          sizes="(max-width: 767px) 92vw, 680px"
+          alt={block.alt}
+          width={block.width}
+          height={block.height}
+          loading="lazy"
+          decoding="async"
+          style={{
+            width: "100%",
+            height: "auto",
+            display: "block",
+            borderRadius: "var(--radius-card)",
+            border: "1px solid var(--bench-rule)",
+          }}
+        />
+        <figcaption className="image-credit" style={{ paddingLeft: 0 }}>
+          <ImageCredit credit={block.credit} />
+        </figcaption>
+      </figure>
+    );
   }
   if (block.type === "ul") {
     return (
@@ -119,27 +146,36 @@ export default function BlogPost() {
               {post.title}
             </h1>
             {post.coverImage ? (
-              <figure
-                style={{
-                  margin: 0,
-                  aspectRatio: "16 / 9",
-                  borderRadius: "var(--radius-card)",
-                  overflow: "hidden",
-                  border: "1px solid var(--bench-rule)",
-                }}
-              >
-                <img
-                  src={post.coverImage}
-                  alt={post.coverShot}
-                  width={1376}
-                  height={768}
+              <figure style={{ margin: 0 }}>
+                <div
                   style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    display: "block",
+                    aspectRatio: "16 / 9",
+                    borderRadius: "var(--radius-card)",
+                    overflow: "hidden",
+                    border: "1px solid var(--bench-rule)",
+                    background: "#fff",
                   }}
-                />
+                >
+                  <img
+                    src={post.coverImage}
+                    srcSet={post.coverSrcSet}
+                    sizes={post.coverSrcSet ? "(max-width: 767px) 92vw, 720px" : undefined}
+                    alt={post.coverShot}
+                    width={1600}
+                    height={900}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: post.coverCredit ? "contain" : "cover",
+                      display: "block",
+                    }}
+                  />
+                </div>
+                {post.coverCredit && (
+                  <figcaption className="image-credit" style={{ paddingLeft: 0 }}>
+                    <ImageCredit credit={post.coverCredit} />
+                  </figcaption>
+                )}
               </figure>
             ) : (
               <PhotoSlot shot={post.coverShot} ratio="16 / 9" />

@@ -19,6 +19,7 @@ export const PRIORITY_REPAIR_LINKS: RepairLink[] = [
   { href: '/repairs/console/', label: 'Games console repair' },
   { href: '/repairs/playstation/', label: 'PlayStation repair' },
   { href: '/repairs/playstation/hdmi-port-repair/', label: 'PS4 and PS5 HDMI port repair', note: "Quote after diagnosis, free return postage" },
+  { href: '/repairs/playstation/controller-joystick-repair/', label: 'PS5 DualSense joystick repair', note: '£45, standard stick or TMR' },
   { href: '/repairs/xbox/', label: 'Xbox repair' },
   { href: '/repairs/xbox/hdmi-port-repair/', label: 'Xbox HDMI port repair', note: "Quote after diagnosis" },
   { href: '/repairs/playstation/overheating-repair/', label: 'PS5 overheating repair', note: 'Quoted after a look' },
@@ -124,6 +125,7 @@ export const EXTRA_SERVICES: Service[] = [
     ],
     related: [
       { href: '/repairs/playstation/', label: 'All PlayStation repairs' },
+      { href: '/repairs/playstation/controller-joystick-repair/', label: 'PS5 DualSense joystick repair', note: '£45, standard stick or TMR' },
       { href: '/repairs/playstation/overheating-repair/', label: 'PS5 overheating repair' },
       { href: '/repairs/playstation/no-power/', label: 'PS5 will not turn on' },
       { href: '/repairs/xbox/hdmi-port-repair/', label: 'Xbox HDMI port repair' },
@@ -346,16 +348,16 @@ export const EXTRA_HUBS: DeviceHub[] = [
   {
     slug: 'console',
     label: 'Games consoles',
-    blurb: "PlayStation and Xbox. HDMI port repair is quoted after diagnosis. Overheating, shutdowns and no power are quoted after a look.",
+    blurb: "PlayStation and Xbox. HDMI port repair is quoted after diagnosis. DualSense joystick repair is £45 in the shop. Overheating, shutdowns and no power are quoted after a look.",
     bookable: false,
     selectorTo: '/repairs/console/',
     title: "Games console repair in Whitton, Twickenham",
     h1: 'Games console repair in Whitton, Twickenham',
     metaDescription:
-      "PlayStation and Xbox repair in Whitton. HDMI ports are quoted after diagnosis. PS5 can be posted, with free return postage. Overheating, shutdowns and no power are quoted after a look.",
+      "PlayStation and Xbox repair in Whitton. HDMI ports are quoted after diagnosis. PS5 can be posted, with free return postage. DualSense joystick repair is £45 in the shop.",
     intro: [
       'My Gadgets Whitton repairs PlayStation and Xbox consoles on the same bench as the laptops. The job we see most is HDMI: no signal, a picture that only works if the cable is held just so, or a socket that took a knock when the lead was caught. Disc faults, consoles that will not power on, and machines that overheat and shut down come in as well.',
-      "PS5 and Xbox repairs are quoted after diagnosis. A PS5 can be posted for HDMI port repair, with free return postage. Xbox and PS4 repairs are handled in the shop. Overheating, shutdowns, random restarts and no power have their own repair pages.",
+      "PS5 and Xbox repairs are quoted after diagnosis. A PS5 can be posted for HDMI port repair, with free return postage. DualSense stick drift is a controller job in the shop: a standard joystick and a TMR upgrade are both £45. Xbox and PS4 repairs are handled in the shop. Overheating, shutdowns, random restarts and no power have their own repair pages.",
       'The shop is 23 High Street, Whitton, Twickenham TW2 7LB. Call 020 8847 4747 or 07918 440326, or walk in during opening hours.',
     ],
     sections: [
@@ -399,6 +401,7 @@ export const EXTRA_HUBS: DeviceHub[] = [
     ],
     links: [
       { href: '/repairs/playstation/', label: 'PlayStation repair', note: 'PS4 and PS5' },
+      { href: '/repairs/playstation/controller-joystick-repair/', label: 'PS5 DualSense joystick repair', note: '£45, standard stick or TMR' },
       { href: '/repairs/playstation/hdmi-port-repair/', label: 'PlayStation HDMI port', note: "Quote after diagnosis, free return postage" },
       { href: '/repairs/playstation/overheating-repair/', label: 'PS5 overheating', note: 'Quoted after a look' },
       { href: '/repairs/playstation/keeps-turning-off/', label: 'PS5 keeps turning off', note: 'Quoted after a look' },
@@ -416,17 +419,17 @@ export const EXTRA_HUBS: DeviceHub[] = [
   {
     slug: 'playstation',
     label: 'PlayStation',
-    blurb: "PS4 and PS5. HDMI port repair is quoted after diagnosis. Overheating, shutdowns and no power are quoted after a look.",
+    blurb: "PS4 and PS5. HDMI port repair is quoted after diagnosis. DualSense joystick repair is £45, standard stick or TMR. Overheating, shutdowns and no power are quoted after a look.",
     bookable: true,
     selectorTo: '/repairs/playstation/',
     modelPlaceholder: 'e.g. PS5, PS4 Pro, PS4 Slim…',
     title: 'PlayStation repair in Whitton — PS4 and PS5',
     h1: 'PlayStation repair in Whitton — PS4 and PS5',
     metaDescription:
-      "PS5 repair in Whitton and Twickenham. HDMI port repair is quoted after diagnosis, by post with free return postage. Overheating, shutting down and no power are quoted in the shop. Call 020 8847 4747 or 07918 440326.",
+      "PS5 repair in Whitton and Twickenham. HDMI port repair is quoted after diagnosis, by post with free return postage. DualSense joystick repair, standard or TMR, is £45 in the shop. Call 020 8847 4747 or 07918 440326.",
     intro: [
       'We repair PS4, PS4 Slim, PS4 Pro and PS5 at the shop on Whitton High Street. HDMI is the fault people travel in for: the console sounds awake and the television stays black. Disc drives that spit games back out, consoles that overheat and shut down mid-game, and machines that will not power on at all are the rest of the queue.',
-      "PS5 HDMI port repair is quoted after diagnosis in the shop, or by post to 23 High Street, Whitton, Twickenham TW2 7LB. A posted PS5 is repaired the same day it arrives, and return postage is free. Overheating, a PS5 that keeps turning off, a random restart, and a PS5 that will not turn on each have their own page and are not a postal service. The HDMI page explains the PS4 split. If we cannot justify a repair, we say so.",
+      "PS5 HDMI port repair is quoted after diagnosis in the shop, or by post to 23 High Street, Whitton, Twickenham TW2 7LB. A posted PS5 is repaired the same day it arrives, and return postage is free. DualSense stick drift is separate: a standard joystick replacement and a TMR upgrade are both £45, and the controller is repaired in the shop. Overheating, a PS5 that keeps turning off, a random restart, and a PS5 that will not turn on each have their own page and are not a postal service. The HDMI page explains the PS4 split. If we cannot justify a repair, we say so.",
     ],
     sections: [
       {
@@ -463,11 +466,16 @@ export const EXTRA_HUBS: DeviceHub[] = [
         a: 'Bring it to 23 High Street, Whitton, TW2 7LB, or call 020 8847 4747 or 07918 440326. The look is free. You can also book a repair online and describe the fault. Opening hours are on this site and on the door.',
       },
       {
+        q: 'Do you repair PS5 controller stick drift?',
+        a: `Yes. Bring the DualSense to the shop. A standard joystick replacement and a TMR upgrade are both £45. Diagnosis is free, and the written warranty is ${SITE.repairsWarranty}. It is not a postal repair.`,
+      },
+      {
         q: 'How much is PS5 HDMI port repair, and can I post it?',
         a: "Prices are confirmed in store after we inspect your device. We repair a posted PS5 the same day it arrives and return postage is free. If the fault is the HDMI chip, we quote that after a free look. PS4 HDMI repair is quoted in the shop and cannot be posted.",
       },
     ],
     links: [
+      { href: '/repairs/playstation/controller-joystick-repair/', label: 'PS5 DualSense joystick repair', note: '£45, standard stick or TMR' },
       { href: '/repairs/playstation/hdmi-port-repair/', label: 'PS4 and PS5 HDMI port repair', note: "Quote after diagnosis, free return postage" },
       { href: '/repairs/playstation/overheating-repair/', label: 'PS5 overheating repair', note: 'Quoted after a look' },
       { href: '/repairs/playstation/keeps-turning-off/', label: 'PS5 keeps turning off', note: 'Quoted after a look' },
