@@ -9,6 +9,7 @@ const STATIC_ROUTES = [
   "/repairs/",
   "/repairs/prices/",
   "/shop/",
+  "/buy-refurbished/",
   "/sell-your-device/",
   "/business/",
   "/warranty/",

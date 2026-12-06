@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/sheet";
 const NAV = [
   { to: "/repairs/", label: "Repairs" },
+  { to: "/buy-refurbished/", label: "Buy refurbished" },
   { to: "/shop/", label: "Shop" },
   { to: "/blog/", label: "Blog" },
   { to: "/track/", label: "Track repair" },
