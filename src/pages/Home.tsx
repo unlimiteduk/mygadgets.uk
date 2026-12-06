@@ -332,7 +332,7 @@ export default function Home() {
                 <br />
                 {SITE.refurbWarranty} warranty included.
               </p>
-              <Link to="/shop/" className="lg-button lg-button-glass">
+              <Link to="/buy-refurbished/" className="lg-button lg-button-glass">
                 Explore refurbished tech <ArrowUpRight size={18} />
               </Link>
             </div>

@@ -13,6 +13,7 @@ const ShopCategory = lazy(() =>
   import("./pages/Shop").then((module) => ({ default: module.ShopCategory })),
 );
 import { SHOP_CATEGORIES } from "./data/listings";
+const BuyRefurbished = lazy(() => import("./pages/BuyRefurbished"));
 const SellDevice = lazy(() => import("./pages/SellDevice"));
 const Book = lazy(() => import("./pages/Book"));
 const AreaPage = lazy(() => import("./pages/AreaPage"));
@@ -57,6 +58,7 @@ export default function App() {
             path="/shop/:slug/"
             element={<Navigate to="/shop/" replace />}
           />
+          <Route path="/buy-refurbished/" element={<BuyRefurbished />} />
           <Route path="/sell-your-device/" element={<SellDevice />} />
           <Route path="/areas/:slug/" element={<AreaPage />} />
           <Route path="/business/" element={<Business />} />

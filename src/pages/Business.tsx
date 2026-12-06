@@ -87,8 +87,8 @@ export default function Business() {
                 >
                   Email about a business account
                 </a>
-                <Link to="/shop/" className="btn btn-ghost">
-                  Current refurb stock
+                <Link to="/buy-refurbished/" className="btn btn-ghost">
+                  Buy refurbished devices
                 </Link>
               </div>
             </Reveal>

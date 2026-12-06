@@ -75,8 +75,8 @@ export default function About() {
                 <Link to="/repairs/" className="btn btn-signal">
                   See the repairs
                 </Link>
-                <Link to="/shop/" className="btn btn-ghost">
-                  Browse refurbished
+                <Link to="/buy-refurbished/" className="btn btn-ghost">
+                  Buy refurbished
                 </Link>
               </div>
             </Reveal>

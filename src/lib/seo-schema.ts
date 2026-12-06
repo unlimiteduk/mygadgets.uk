@@ -144,3 +144,31 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
     })),
   };
 }
+
+/**
+ * Product schema for a device the shop can name. No Offer and no price:
+ * amounts are not published, and an empty stock list must not invent one.
+ * The ComputerStore node already on every page is the store markup.
+ */
+export function refurbishedProductSchema(product: {
+  slug: string;
+  name: string;
+  summary: string;
+  image?: string;
+}) {
+  const page = canonical("/buy-refurbished/");
+  const image = product.image
+    ? product.image.startsWith("http")
+      ? product.image
+      : `${SITE.domain}${product.image}`
+    : undefined;
+  return {
+    "@type": "Product",
+    "@id": `${page}#${product.slug}`,
+    name: product.name,
+    description: product.summary,
+    url: `${page}#${product.slug}`,
+    itemCondition: "https://schema.org/RefurbishedCondition",
+    ...(image ? { image } : {}),
+  };
+}
