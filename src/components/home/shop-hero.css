@@ -4,13 +4,24 @@
   pointer-events: none;
 }
 
-.shop-hero-service {
+/* .lg-home p { margin: 0 } is more specific than a single class, so the
+   service line needs the section in the selector or margin: auto never centres it. */
+.shop-hero .shop-hero-service {
   margin: 16px auto 0;
-  max-width: 34ch;
+  max-width: 40rem;
   color: var(--ink);
   font-size: 1.0625rem;
   font-weight: 650;
   line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (min-width: 900px) {
+  .shop-hero .shop-hero-service {
+    max-width: none;
+    white-space: nowrap;
+  }
 }
 
 .shop-hero .stage-assurances {
