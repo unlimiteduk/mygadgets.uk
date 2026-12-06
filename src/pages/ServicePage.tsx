@@ -43,8 +43,36 @@ function serviceSchema(svc: Service, path: string) {
           ],
         }
       : {}),
+    ...serviceOffer(svc),
   };
   return base;
+}
+
+function pricedWhatsApp(svc: Service): string {
+  const job = `a ${svc.deviceLabel} ${svc.name.toLowerCase()}`;
+  if (!svc.offerPrice) return repairQuoteMessage(job);
+  return `Hi, I'd like to book ${job} (${svc.fromPrice}). Model: … Fault: …`;
+}
+
+function serviceOffer(svc: Service) {
+  if (!svc.offerPrice) return {};
+  const description = svc.offerDescription ?? `From £${svc.offerPrice}`;
+  return {
+    offers: {
+      '@type': 'Offer',
+      ...(svc.offerName ? { name: svc.offerName } : {}),
+      price: svc.offerPrice,
+      priceCurrency: 'GBP',
+      url: canonical(`/repairs/${svc.slug}/`),
+      description,
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        price: svc.offerPrice,
+        priceCurrency: 'GBP',
+        description,
+      },
+    },
+  };
 }
 
 // Repair service page template (brief §6). Docket header → fault →
@@ -97,10 +125,10 @@ export default function ServicePage() {
             <div style={{ marginTop: 28 }}>
               <RatingStrip />
               <ActionRow
-                bookLabel="Get a quote for this repair"
+                bookLabel={svc.quoteOnly ? "Get a quote for this repair" : "Book a repair"}
                 bookTo={bookPath(svc.device, { fault: svc.name })}
                 whatsappLabel="WhatsApp a photo of the damage"
-                whatsappMessage={repairQuoteMessage(`a ${svc.deviceLabel} ${svc.name.toLowerCase()}`)}
+                whatsappMessage={pricedWhatsApp(svc)}
               />
             </div>
           </div>
@@ -182,14 +210,16 @@ export default function ServicePage() {
         <div className="container-12 section-pad">
           <div className="grid-12">
             <div className="col-span-12 lg:col-span-7">
-              <h2 className="h2" style={{ margin: 0 }}>A quote for your repair</h2>
-              <p style={{ color: "#4B5563", marginTop: 12, maxWidth: "62ch" }}>The fault and parts depend on your exact device. We diagnose the problem and provide the price in store before starting work. Contact the shop or bring your device to {SITE.street}, {SITE.locality}.</p>
+              <h2 className="h2" style={{ margin: 0 }}>{svc.quoteOnly ? "A quote for your repair" : "Book this repair"}</h2>
+              <p style={{ color: "#4B5563", marginTop: 12, maxWidth: "62ch" }}>{svc.quoteOnly
+                ? `The fault and parts depend on your exact device. We diagnose the problem and provide the price in store before starting work. Contact the shop or bring your device to ${SITE.street}, ${SITE.locality}.`
+                : `${svc.offerDescription ?? `This repair is ${svc.fromPrice}.`} We still check the device before work starts. The shop is ${SITE.street}, ${SITE.locality}.`}</p>
               <div style={{ marginTop: 28 }}>
                 <ActionRow
-                  bookLabel="Request a repair quote"
+                  bookLabel={svc.quoteOnly ? "Request a repair quote" : "Book a repair"}
                   bookTo={bookPath(svc.device, { fault: svc.name })}
                   whatsappLabel="WhatsApp the shop"
-                  whatsappMessage={repairQuoteMessage(`a ${svc.deviceLabel} ${svc.name.toLowerCase()}`)}
+                  whatsappMessage={pricedWhatsApp(svc)}
                 />
               </div>
             </div>
@@ -263,7 +293,7 @@ export default function ServicePage() {
         </div>
       </section>
       <AreaLinks />
-      {svc.quoteOnly && <RepairCta heading="Call or bring it in" />}
+      <RepairCta heading={svc.quoteOnly ? "Call or bring it in" : "Book a repair"} />
     </Layout>
   );
 }

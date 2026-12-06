@@ -917,9 +917,10 @@ function useSiteWarranty(text: string): string {
   return text.replaceAll("3-month warranty", labelledWarranty);
 }
 
-// All repairs are quoted after diagnosis. Warranty lengths follow SITE.
+// A service with offerPrice has a confirmed published price and keeps its docket.
+// Every other repair is quoted after diagnosis. Warranty lengths follow SITE.
 SERVICES.forEach((service) => {
-  service.quoteOnly = true;
+  if (!service.offerPrice) service.quoteOnly = true;
   if (service.warranty.startsWith("3 months")) {
     service.warranty = SITE.repairsWarranty + service.warranty.slice("3 months".length);
   }

@@ -1,16 +1,27 @@
 import Docket from "@/components/Docket";
 import { SITE } from "@/data/site";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import type { BookingState } from "./types";
+import { faultHasPublishedPrice, type BookingState } from "./types";
 
 export default function ConfirmationScreen({ state }: { state: BookingState }) {
   const ticket = state.ticket;
+  const priced =
+    !state.needsDiagnosis &&
+    state.faults.length > 0 &&
+    state.faults.every(faultHasPublishedPrice);
+  const faultText = state.needsDiagnosis
+    ? "not sure — need diagnosis"
+    : state.faults
+        .map((fault) =>
+          faultHasPublishedPrice(fault) ? `${fault.label} (${fault.price})` : fault.label,
+        )
+        .join(", ");
 
   const waText = encodeURIComponent(
-    `Hi, I'd like a repair quote. My request reference is ${ticket}.\n` +
+    `Hi, I'd like ${priced ? "to book a repair" : "a repair quote"}. My request reference is ${ticket}.\n` +
       `Device: ${state.deviceLabel}\n` +
       `Model: ${state.modelUnsure ? "not sure" : state.modelName || "not sure"}\n` +
-      `Fault: ${state.needsDiagnosis ? "not sure — need diagnosis" : state.faults.map((f) => f.label).join(", ")}\n` +
+      `Fault: ${faultText}\n` +
       `${state.fulfilment === "pickup" ? "Pickup requested" : "Walking in"}\n` +
       `Name: ${state.name}\n` +
       `Contact phone: ${state.phone}\n` +
@@ -33,8 +44,10 @@ export default function ConfirmationScreen({ state }: { state: BookingState }) {
       </h1>
       <p style={{ color: "#4B5563", marginTop: 16, maxWidth: "58ch" }}>
         Your request is ready, but has not been sent to the shop. Send it on
-        WhatsApp below, or call us. We will confirm your visit details and
-        provide the price in store after inspection, before work starts.
+        WhatsApp below, or call us.{" "}
+        {priced
+          ? `The published price is ${state.faults.map((fault) => fault.price).join(", ")}. We still check the device before work starts.`
+          : "We will confirm your visit details and provide the price in store after inspection, before work starts."}
       </p>
 
       <div style={{ maxWidth: 460, marginTop: 28 }}>
@@ -44,14 +57,17 @@ export default function ConfirmationScreen({ state }: { state: BookingState }) {
           rows={[
             {
               k: "FAULT",
-              v: state.needsDiagnosis
-                ? "To diagnose — free"
-                : state.faults.map((f) => f.label).join(", "),
+              v: state.needsDiagnosis ? "To diagnose — free" : faultText,
             },
-            {
-              k: "QUOTE",
-              v: "Provided in store after inspection, before work starts",
-            },
+            priced
+              ? {
+                  k: "PRICE",
+                  v: state.faults.map((fault) => fault.price).join(", "),
+                }
+              : {
+                  k: "QUOTE",
+                  v: "Provided in store after inspection, before work starts",
+                },
             {
               k: "FULFILMENT",
               v: state.fulfilment === "pickup" ? "Pickup requested" : "Walk in",

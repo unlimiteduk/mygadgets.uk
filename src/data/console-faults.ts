@@ -1,5 +1,6 @@
-// PS5 and Xbox faults other than HDMI. No printed prices: each is quoted
-// after a free diagnosis. HDMI port repair has its own service pages.
+// PS5 and Xbox faults other than HDMI. HDMI port repair has its own pages.
+// DualSense joystick repair is a confirmed £45, for a standard stick or a
+// TMR upgrade. Every other fault in this file is quoted after a free diagnosis.
 
 import type { RepairLink, Service } from './services';
 import { SITE } from './site';
@@ -14,6 +15,118 @@ function links(items: RepairLink[]): RepairLink[] {
 }
 
 export const CONSOLE_FAULTS: Service[] = [
+  {
+    slug: 'playstation/controller-joystick-repair',
+    device: 'playstation',
+    deviceLabel: 'PlayStation',
+    name: 'DualSense joystick repair',
+    h1: 'PS5 DualSense joystick repair and TMR upgrade in Whitton',
+    title: 'PS5 controller drift repair and TMR joystick upgrade in Whitton',
+    metaDescription:
+      'PS5 DualSense stick drift repaired in Whitton for £45, whether you choose a standard joystick or a TMR upgrade. 23 High Street, Twickenham TW2 7LB.',
+    fromPrice: '£45',
+    turnaround: 'After diagnosis',
+    quoteOnly: false,
+    offerPrice: '45',
+    offerName: 'PS5 DualSense joystick repair or TMR upgrade',
+    offerDescription:
+      '£45 for either a standard DualSense joystick replacement or a TMR joystick upgrade.',
+    faultLooksLike: [
+      'The character walks, or the camera turns, while your thumb is off the stick',
+      'A menu scrolls on its own, or you have to push past the centre before it moves',
+      'One direction is stronger than the other, or the stick feels loose and then snaps back',
+      'Calibration in the PS5 settings helps for a short time, then the drift returns',
+      'It is worse after a long session, or it started after a drop or a drink',
+    ],
+    whatWeDo: [
+      'Stick drift is the controller, not the console. We test both analogue sticks on the bench before we talk about parts. A calibration you have already saved, or dirt on the outside of the pad, is a different conversation from a worn sensor.',
+      'There are two repairs, and they are the same price. A standard replacement stick is a new potentiometer, the same kind the DualSense left the factory with. It stops the drift you have now. The carbon track can wear again. That job is £45.',
+      'A TMR upgrade replaces the potentiometer with a tunnelling-magnetoresistance sensor. The stick still moves a magnet, and the sensor reads the field. There is no carbon track to grind down, which is the usual way a DualSense starts to drift. TMR sensors also draw less current than Hall-effect magnetic sticks, which matters because the DualSense battery is small. That upgrade is £45 as well.',
+      'You pick one before the pad is opened for the paid work. We disconnect the battery, replace the module, and test both axes, the stick click, and the buttons and triggers we had to move. A standard DualSense has soldered sticks. A DualSense Edge uses modules that unclip. We confirm which pad you have before the quote is treated as the job.',
+    ],
+    parts:
+      'Two parts, one price. A standard replacement stick is a new potentiometer module. A TMR stick is a generic tunnelling-magnetoresistance module: no brand is named on this page, and there is no carbon track to wear through. Both are £45. That is the price, not a starting figure that rises if you choose the TMR upgrade. We do not print a lifespan for either part.',
+    warranty: REPAIR_WARRANTY,
+    photoShot: 'DualSense on the bench with the analogue stick module beside the opened controller',
+    priceTable: [
+      { model: 'DualSense', part: 'Standard joystick replacement', price: '£45', turnaround: 'After diagnosis' },
+      { model: 'DualSense', part: 'TMR joystick upgrade', price: '£45', turnaround: 'After diagnosis' },
+    ],
+    faqs: [
+      {
+        q: 'What is PS5 stick drift?',
+        a: 'The analogue stick reports movement while it is physically centred. On a standard DualSense that is usually a worn potentiometer: a wiper has scraped the carbon track, so the centre position is no longer quiet. Calibration can mask a mild case. It does not repair the track.',
+      },
+      {
+        q: 'How much is DualSense joystick repair, and is the TMR upgrade extra?',
+        a: 'Both are £45. A standard joystick replacement is £45. A TMR joystick upgrade is £45. The price does not change because you chose the upgrade. Diagnosis is free. If the fault is not the stick, we say so before you pay for a module.',
+      },
+      {
+        q: 'Why do TMR sticks drift less, and do they use less power?',
+        a: 'A TMR sensor reads a magnet instead of a carbon track, so the wear that causes ordinary DualSense drift has nothing to scrape. TMR sensors also draw less current than Hall-effect sticks. We do not publish a battery-life percentage, because that depends on the pad and how you play. We do not name a stick brand.',
+      },
+      {
+        q: 'How long does the repair take?',
+        a: 'We do not print a turnaround. £45 is the price of the stick, standard or TMR, not a promise about the clock. When you book we tell you when the controller will be ready, once we know which part you want and whether it is on the shelf. Ask if you need it on a particular day.',
+      },
+      {
+        q: 'Which PS5 controllers do you repair in Whitton, Twickenham, Hounslow and Richmond?',
+        a: 'The standard DualSense, including the pad that came with an original PS5 or a Slim, and the DualSense Edge, which uses removable stick modules. Bring the controller to 23 High Street, Whitton, Twickenham TW2 7LB. You do not need the console. Hounslow and Richmond are a short drive. This is a shop repair, not a postal one.',
+      },
+      {
+        q: 'Will I lose my games or my PSN account?',
+        a: 'No. Games and the PlayStation account are not stored on the controller. A joystick repair does not sign in, and it does not format anything. The written warranty is ' + SITE.repairsWarranty + ' on the part we fitted and the work we did.',
+      },
+      {
+        q: 'Can I post the controller?',
+        a: 'No. Bring it to the shop, or book a repair so we expect you. For consoles, the postal service is PS5 HDMI port repair only. A drifting stick is not that job. Call 020 8847 4747 or WhatsApp 07918 440326.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'What stick drift is',
+        paragraphs: [
+          'A standard DualSense measures each stick with two potentiometers, one for each axis. A wiper runs along a carbon track. The console turns that resistance into a position. When the track wears, the reading at rest is no longer centre, and the game moves on its own. That is stick drift.',
+          'A drop, a loose gimbal or a spring that does not return can sit on top of that. We look for those as well. Cleaning the shell, or running calibration again, does not put carbon back on a worn track. If calibration only held for a day, the stick is the repair.',
+        ],
+      },
+      {
+        heading: 'A standard replacement stick',
+        paragraphs: [
+          'The standard repair fits a new potentiometer module, the same type of sensor the pad was built with. The drift you came in with stops. The new track can wear later, in the same way. We will not give you a year count we have not measured.',
+          'The price is £45. You approve it before the shell comes off for the paid work, and you can take the controller home instead.',
+        ],
+      },
+      {
+        heading: 'A TMR joystick upgrade',
+        paragraphs: [
+          'TMR is tunnelling magnetoresistance. A magnet moves with the stick and the sensor reads the field. There is no resistive track, so the drift that comes from a scraped track does not have a way to return. Springs and a dropped pad are a different fault, and the written warranty is still ' + SITE.repairsWarranty + '.',
+          'Hall-effect sticks are magnetic as well, and they draw more current. A TMR sensor draws less, which is why we fit that on a DualSense rather than a Hall-effect module. The module is generic. No brand is printed here. The upgrade is £45, the same as the standard stick.',
+        ],
+      },
+      {
+        heading: 'How the repair is done',
+        paragraphs: [
+          'Bring the controller. The console can stay at home. If you WhatsApp first, a photo of the calibration screen is useful, and so is the word Edge if that is the pad you have. Original, Slim and later PS5 consoles use the same DualSense. The console model does not change the joystick job.',
+          'We test both sticks first. One can be worn while the other still centres, and we will not replace a good one for the sake of symmetry. Then the battery is disconnected, the module is replaced, and we check both axes, the click, the face buttons, the triggers and the touchpad before you take it away.',
+        ],
+      },
+      {
+        heading: 'Turnaround',
+        paragraphs: [
+          'There is no printed time for this job. £45 covers the standard stick or the TMR upgrade. It does not include a same-day promise. The person at the counter tells you when the pad will be ready, after we know which part you want and whether it is here.',
+          'Walk in during opening hours, Monday to Friday 09:00–18:00 and Saturday 10:30–17:00, or book a repair. The shop is 23 High Street, Whitton, Twickenham TW2 7LB. Call 020 8847 4747 or WhatsApp 07918 440326. From Twickenham it is one stop. Hounslow and Richmond are a short drive.',
+        ],
+      },
+    ],
+    related: links([
+      { href: '/blog/ps5-controller-stick-drift-tmr-joystick-upgrade/', label: 'Why a TMR joystick upgrade stops stick drift' },
+      { href: '/repairs/playstation/', label: 'All PlayStation repairs' },
+      { href: '/repairs/console/', label: 'Games console repair' },
+      { href: '/repairs/playstation/hdmi-port-repair/', label: 'PS5 HDMI port repair', note: 'A different fault, and the only postal console job' },
+      { href: '/warranty/', label: 'Repair warranty' },
+    ]),
+  },
   {
     slug: 'playstation/overheating-repair',
     device: 'playstation',

@@ -59,6 +59,10 @@ export default function AreaPage() {
                   PS5 HDMI port repair
                 </Link>
                 ,{" "}
+                <Link to="/repairs/playstation/controller-joystick-repair/">
+                  PS5 controller joystick repair
+                </Link>
+                ,{" "}
                 <Link to="/repairs/xbox/hdmi-port-repair/">
                   Xbox HDMI port repair
                 </Link>

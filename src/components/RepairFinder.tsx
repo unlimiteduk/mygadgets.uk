@@ -16,7 +16,7 @@ const destinations = [
     path: `/repairs/models/${m.slug}/`,
   })),
   ...SERVICES.map((s) => ({
-    terms: s.slug,
+    terms: `${s.slug} ${s.name} ${s.h1 ?? ""}`,
     title: `${s.deviceLabel} · ${s.name}`,
     path: `/repairs/${s.slug}/`,
   })),

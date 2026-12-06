@@ -20,12 +20,51 @@ const decode = (s) =>
     .replaceAll("&amp;", "&")
     .replaceAll("&quot;", '"')
     .replaceAll("&#x27;", "'");
+
+function publishedAmounts(html) {
+  return [
+    ...html.matchAll(
+      /(?:£|&pound;|&#163;)\s*(\d+(?:\.\d{1,2})?)|\bGBP\s*(\d+(?:\.\d{1,2})?)/gi,
+    ),
+  ].map((match) => match[1] ?? match[2]);
+}
+
+function assertConfirmedOfferPrices(value, route, path = "") {
+  if (!value || typeof value !== "object") return;
+  if (Array.isArray(value)) {
+    value.forEach((item, index) =>
+      assertConfirmedOfferPrices(item, route, `${path}[${index}]`),
+    );
+    return;
+  }
+  for (const key of ["price", "lowPrice", "highPrice", "minPrice", "maxPrice"]) {
+    if (Object.prototype.hasOwnProperty.call(value, key)) {
+      assert.equal(
+        String(value[key]),
+        "45",
+        `${route}: ${path}.${key} must be the confirmed 45 GBP DualSense price`,
+      );
+    }
+  }
+  if (Object.prototype.hasOwnProperty.call(value, "priceCurrency")) {
+    assert.equal(value.priceCurrency, "GBP", `${route}: ${path}.priceCurrency`);
+  }
+  if (Object.prototype.hasOwnProperty.call(value, "priceRange")) {
+    assert.fail(`${route}: priceRange is not a confirmed price`);
+  }
+  for (const [key, child] of Object.entries(value)) {
+    if (child && typeof child === "object") {
+      assertConfirmedOfferPrices(child, route, path ? `${path}.${key}` : key);
+    }
+  }
+}
 for (const file of files) {
   const html = fs.readFileSync(file, "utf8");
-  assert.ok(
-    !/(?:£|&pound;|&#163;)\s*\d|\bGBP\s*\d/i.test(html),
-    file + ": published monetary amount",
-  );
+  // £45 is the confirmed DualSense joystick price (standard stick and TMR).
+  // Any other published amount still fails this check.
+  for (const amount of publishedAmounts(html)) {
+    assert.equal(amount, "45", `${file}: published monetary amount £${amount}`);
+  }
   const relative = path.relative(root, file);
   const route =
     relative === "index.html"
@@ -67,10 +106,7 @@ for (const file of files) {
   ];
   assert.equal(graphs.length, 1, `${route}: JSON-LD count`);
   const graph = JSON.parse(graphs[0][1])["@graph"];
-  assert.ok(
-    !/"(?:price|lowPrice|highPrice|minPrice|maxPrice|priceCurrency|priceRange|priceSpecification)"\s*:/.test(JSON.stringify(graph)),
-    route + ": pricing in structured data",
-  );
+  assertConfirmedOfferPrices(graph, route);
   const business = graph.find((item) => item["@id"] === origin + "/#business");
   assert.equal(business.name, "My Gadgets Whitton", `${route}: business name`);
   assert.equal(business.address.postalCode, "TW2 7LB", `${route}: postcode`);

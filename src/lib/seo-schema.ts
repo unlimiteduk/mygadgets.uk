@@ -58,6 +58,8 @@ export function localBusinessSchema() {
       "SSD upgrade",
       "Data recovery",
       "PlayStation repair",
+      "PS5 DualSense stick drift repair",
+      "TMR joystick upgrade",
       "Xbox repair",
       "HDMI port repair",
       "iMac repair",

@@ -261,7 +261,9 @@ export default function Home() {
                       <small>{service.turnaround}</small>
                     </span>
                     <span>
-                      Quote in store
+                      {service.quoteOnly || service.fromPrice === "Quote"
+                        ? "Quote in store"
+                        : service.fromPrice}
                       <ArrowUpRight size={16} />
                     </span>
                   </Link>
