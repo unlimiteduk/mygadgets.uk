@@ -10,8 +10,8 @@ function readConsent(): 'unset' | 'accepted' | 'rejected' {
   }
 }
 
-// GDPR consent with a genuine reject option (brief §7). Analytics
-// (GA4/Clarity) only load after explicit accept — wired at launch.
+// Not mounted. The site does not load analytics. If this banner is shown
+// again, the copy below has to stay true: no analytics and no advertising tags.
 export default function Consent() {
   const hydrated = useHydrated();
   return hydrated ? <ConsentPrompt /> : null;
@@ -28,7 +28,7 @@ function ConsentPrompt() {
     }
     setState(v);
     if (v === 'accepted') {
-      // GA4 + Clarity load here, after consent — never before.
+      // Nothing listens for this. No analytics script is loaded.
       window.dispatchEvent(new Event('mg-consent-accepted'));
     }
   };
@@ -41,7 +41,7 @@ function ConsentPrompt() {
         Cookies, briefly.
       </p>
       <p className="small" style={{ margin: '0 0 14px', color: '#4B5563' }}>
-        We use analytics to see which repairs people search for. Nothing is sold, nothing tracks you elsewhere. Reject and we set only the cookie that remembers you said no.
+        We do not use analytics or advertising cookies. Accept or reject, and we store only that choice in this browser so we do not ask again. Nothing is sold.
       </p>
       <div style={{ display: 'flex', gap: 10 }}>
         <button className="btn btn-signal" style={{ padding: '10px 16px', fontSize: '0.8125rem' }} onClick={() => choose('accepted')}>

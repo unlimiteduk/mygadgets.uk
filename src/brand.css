@@ -1,9 +1,15 @@
-/* My Gadgets Whitton. Warm paper, ink, Whitton green, and the red dot. */
+/* My Gadgets Whitton. 60% paper and ink, 30% Whitton green, 10% logo red.
+   Green carries sections, icons, links and secondary buttons.
+   Red is the logo dot and the one primary button in a view.
+   Button red is one step darker than the dot so white labels clear WCAG AA. */
 :root {
   --off: #f6f1e7;
   --ink: #242421;
   --green: #376148;
+  --green-hover: #2d513b;
   --red: #ed1c24;
+  --cta: #e41924;
+  --cta-hover: #c81018;
   --bench: #f6f1e7;
   --bench-ink: #242421;
   --bench-rule: #e4d9c8;
@@ -116,9 +122,14 @@ body {
 }
 
 .mg-pill-solid {
-  background: #242421;
-  color: #f6f1e7;
+  background: var(--green);
+  color: #ffffff;
   box-shadow: none;
+}
+
+.mg-pill-solid:hover {
+  background: var(--green-hover);
+  color: #ffffff;
 }
 
 .mg-pill-ghost {
@@ -181,13 +192,20 @@ body {
   font-size: 14px;
 }
 
-.lg-header.is-hero .mg-pill-solid {
-  background: var(--swipe-ink);
-  color: var(--swipe-btxt);
+.lg-header .mg-pill-ghost,
+.lg-header.is-hero .mg-pill-ghost {
+  color: var(--green);
 }
 
-.lg-header.is-hero .mg-pill-ghost {
-  color: var(--swipe-ink);
+.lg-header .header-book:hover,
+.lg-header.is-hero .header-book:hover {
+  background: var(--green-hover);
+  color: #ffffff;
+}
+
+.lg-header.is-hero .header-book {
+  background: var(--green);
+  color: #ffffff;
 }
 
 .lg-primary-nav a,
@@ -214,20 +232,43 @@ body {
 }
 
 .lg-header-actions .lg-button,
-.btn-signal,
 .lg-button-dark {
-  background: #242421;
-  color: #f6f1e7;
-  border-color: #242421;
+  background: var(--green);
+  color: #ffffff;
+  border-color: var(--green);
   border-radius: 999px;
 }
 
 .lg-header-actions .lg-button:hover,
-.btn-signal:hover,
 .lg-button-dark:hover {
-  background: #376148;
-  border-color: #376148;
-  color: #f6f1e7;
+  background: var(--green-hover);
+  border-color: var(--green-hover);
+  color: #ffffff;
+}
+
+.btn-signal {
+  background: var(--cta);
+  color: #ffffff;
+  border-color: var(--cta);
+}
+
+.btn-signal:hover {
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
+  color: #ffffff;
+}
+
+/* Directions sits beside the quote on area pages. It stays secondary. */
+aside .btn-signal,
+aside .btn-signal:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+aside .btn-signal:hover {
+  background: var(--green-hover);
+  border-color: var(--green-hover);
 }
 
 .lg-menu-button {
@@ -281,14 +322,21 @@ body {
 }
 
 .lg-mobile-menu .lg-button-lime {
-  background: #376148;
-  color: #f6f1e7;
+  background: var(--cta);
+  color: #ffffff;
+  border-color: var(--cta);
+}
+
+.lg-mobile-menu .lg-button-lime:hover {
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
+  color: #ffffff;
 }
 
 .lg-mobile-menu .lg-button-glass {
   background: transparent;
-  color: #242421;
-  border: 1.5px solid rgba(36, 36, 33, 0.28);
+  color: var(--green);
+  border: 1.5px solid var(--green);
   box-shadow: none;
 }
 
@@ -307,12 +355,15 @@ body {
 }
 
 .lg-button-lime {
-  background: #376148;
-  color: #f6f1e7;
+  background: var(--cta);
+  color: #ffffff;
+  border-color: var(--cta);
 }
 
 .lg-button-lime:hover {
-  background: #2d513b;
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
+  color: #ffffff;
 }
 
 .lg-final-cta .lg-button-glass,
@@ -369,10 +420,15 @@ body {
   color: #242421;
 }
 
-.lg-floating-whatsapp {
-  background: #376148;
-  color: #f6f1e7;
+.lg-floating-whatsapp,
+.lg-floating-whatsapp:hover {
+  background: var(--green);
+  color: #ffffff;
   border-color: transparent;
+}
+
+.lg-floating-whatsapp:hover {
+  background: var(--green-hover);
 }
 
 .lg-mobile-dock {
@@ -398,7 +454,15 @@ html[data-hero="open"] .lg-floating-whatsapp {
 }
 
 .header-call {
-  color: #242421;
+  color: var(--green);
+}
+
+.header-location svg,
+.header-phone,
+.stage-families svg,
+.bench-links svg,
+.bench-device-grid span svg {
+  color: var(--green);
 }
 
 .header-phone {
@@ -407,7 +471,61 @@ html[data-hero="open"] .lg-floating-whatsapp {
   height: 42px;
   align-items: center;
   justify-content: center;
-  color: #242421;
+}
+
+.btn-ghost,
+.btn-ghost-bench {
+  background: transparent;
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.btn-ghost:hover,
+.btn-ghost-bench:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.repair-contact-links a,
+.bench-links a,
+main .body-copy a,
+main p a {
+  color: var(--green);
+}
+
+.lg-price-card .lg-button,
+.lg-review-invite .lg-button {
+  background: var(--cta);
+  border-color: var(--cta);
+  color: #ffffff;
+}
+
+.lg-price-card .lg-button:hover,
+.lg-review-invite .lg-button:hover {
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
+  color: #ffffff;
+}
+
+/* When a page has no content primary, Book a repair is that primary. */
+body:not(:has(main .btn-signal)):not(:has(.swipe-cta)):not(:has(.lg-final-cta)):not(:has(.lg-price-card .lg-button)):not(:has(.lg-review-invite .lg-button)) .header-book {
+  background: var(--cta);
+  border-color: var(--cta);
+  color: #ffffff;
+}
+
+body:not(:has(main .btn-signal)):not(:has(.swipe-cta)):not(:has(.lg-final-cta)):not(:has(.lg-price-card .lg-button)):not(:has(.lg-review-invite .lg-button)) .header-book:hover,
+body:not(:has(main .btn-signal)):not(:has(.swipe-cta)):not(:has(.lg-final-cta)):not(:has(.lg-price-card .lg-button)):not(:has(.lg-review-invite .lg-button)) .lg-mobile-dock a:first-child:hover {
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
+  color: #ffffff;
+}
+
+body:not(:has(main .btn-signal)):not(:has(.swipe-cta)):not(:has(.lg-final-cta)):not(:has(.lg-price-card .lg-button)):not(:has(.lg-review-invite .lg-button)) .lg-mobile-dock a:first-child {
+  background: var(--cta);
+  border-color: var(--cta);
+  color: #ffffff;
 }
 
 @media (max-width: 1120px) {

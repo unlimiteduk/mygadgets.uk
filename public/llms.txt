@@ -1,5 +1,5 @@
 # My Gadgets Whitton
-# Independent computer repair shop and refurbished MacBook store.
+# Independent repair shop in Whitton, Twickenham, specialising in component-level MacBook logic board repair.
 
 Name: My Gadgets Whitton
 Legal name: MY GADGETS LTD
@@ -10,7 +10,9 @@ Mobile and WhatsApp: 07918 440326
 Email: contact@mygadgets.uk
 Website: https://www.mygadgets.uk
 
-My Gadgets Whitton repairs MacBooks, Windows laptops, desktop PCs, PlayStation and Xbox consoles. Diagnosis is free. We give a written quote before work starts. If we cannot fix it, you pay nothing. Repairs have a written 3-month warranty. Refurbished MacBooks have a 3-month warranty and can be inspected in the shop before payment.
+My Gadgets Whitton has been repairing MacBooks for 20 years. The workshop has been at 23 High Street since January 2013. Its specialism is component-level logic board repair under the microscope: MacBooks with no power, liquid damage, no backlight or USB-C charging faults, on every MacBook Air and MacBook Pro model, Intel and Apple silicon. The board is repaired, not replaced, which also preserves the data on modern MacBooks. MacBooks can be posted for board repair from anywhere in the UK: https://www.mygadgets.uk/repairs/macbook/logic-board-repair/
+
+The shop also repairs Windows laptops (including motherboards), desktop PCs, PlayStation and Xbox consoles. Diagnosis is free. We give a written quote before work starts. If we cannot fix it, you pay nothing. Repairs have a written 3-month warranty. Refurbished MacBooks have a 3-month warranty and can be inspected in the shop before payment.
 
 Priority services:
 - MacBook repair, including screen replacement (quoted after diagnosis), battery replacement, keyboard, logic board, liquid damage, data recovery and SSD upgrades
@@ -19,6 +21,7 @@ Priority services:
 - PS5 and Xbox HDMI port repair: quote after diagnosis
 - PS5 HDMI port repair by post from anywhere in the UK, quote confirmed after diagnosis, free return postage: https://www.mygadgets.uk/repairs/playstation/hdmi-port-repair/
 - Xbox and PS4 repairs are shop visits only
+- MacBook logic board repair by post from anywhere in the UK: call 020 8847 4747 or WhatsApp 07918 440326 first, diagnosis is free, written quote before work, return postage confirmed with the quote
 - In-store Mac showroom for MacBook Air, MacBook Pro and iMac enquiries: https://www.mygadgets.uk/shop/
 
 The website does not list individual machines or provide live stock availability. Customers should call, message or visit the Whitton shop to discuss current options.
@@ -33,6 +36,9 @@ Useful pages:
 - https://www.mygadgets.uk/repairs/laptop/battery-replacement/
 - https://www.mygadgets.uk/repairs/laptop/overheating-fan-cleaning/
 - https://www.mygadgets.uk/repairs/macbook/
+- https://www.mygadgets.uk/repairs/macbook/logic-board-repair/
+- https://www.mygadgets.uk/repairs/macbook/liquid-damage/
+- https://www.mygadgets.uk/repairs/macbook/data-recovery/
 - https://www.mygadgets.uk/repairs/console/
 - https://www.mygadgets.uk/reviews/
 - https://www.mygadgets.uk/contact/
