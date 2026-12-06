@@ -115,7 +115,7 @@ export const LOCAL_GUIDES: BlogPost[] = [
       {
         type: "p",
         text: [
-          "We repair a posted PS5 the same day it arrives, then return it. That is the day it reaches the shop, not the day you post it. Return postage is free. If the fault is the HDMI chip rather than the socket, we quote that before any further work. Do not post an Xbox, a PS4, or any other fault. The wider list is on the ",
+          "We repair a posted PS5 the same day it arrives, then return it. That is the day it reaches the shop, not the day you post it. Return postage is free. If the fault is the HDMI chip rather than the socket, we quote that before any further work. Do not post an Xbox, a PS4, or any other console fault. The wider list is on the ",
           link("games console repair", "/repairs/console/"),
           " page, and Xbox ports have their own page for ",
           link("Xbox HDMI port repair", "/repairs/xbox/hdmi-port-repair/"),
@@ -246,7 +246,7 @@ export const LOCAL_GUIDES: BlogPost[] = [
       {
         type: "p",
         text: [
-          "Cleaning does not format the drive, and it does not touch your account. We do not need your password. If the storage itself has failed we stop before anything is erased. Heat, shutdown and restart jobs are shop jobs. The only mail-in repair is PS5 HDMI port repair.",
+          "Cleaning does not format the drive, and it does not touch your account. We do not need your password. If the storage itself has failed we stop before anything is erased. Heat, shutdown and restart jobs are shop jobs. For consoles, the only mail-in repair is PS5 HDMI port repair.",
         ],
       },
       {

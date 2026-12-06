@@ -252,19 +252,19 @@ export const SERVICES: Service[] = [
         heading: 'Every MacBook model, Intel and Apple silicon',
         paragraphs: [
           'We repair MacBook Air and MacBook Pro logic boards across the range, from older Intel machines to M1, M2 and M3 models. Models we see on the bench include the A1466, A1708, A1990, A2141, A2179, A2337, A2338, A2442, A2485, A2681, A2918 and A3113. The A-number is printed on the underside of the machine.',
-          'We have been repairing MacBooks for 20 years. Windows laptop motherboards get the same component-level approach on the same bench.',
+          'We have been repairing MacBooks for 20 years. The shop itself has been at 23 High Street since January 2013. Windows laptop motherboards are repaired on the same bench when the fault is on the board.',
         ],
       },
       {
         heading: 'The bench',
         paragraphs: [
-          'Board work is done under a stereo microscope with a 4K camera, so we can photograph what we find. Faults are traced with schematics and boardview, shorts are located with a thermal camera, and components are replaced with a hot-air rework station. Boards with corrosion are ultrasonic-cleaned before any soldering.',
+          'The board comes out and goes under the microscope. Faults are traced with a schematic and boardview. Where there is any corrosion, the board is ultrasonic-cleaned before soldering. We replace the failed component, not the whole board.',
         ],
       },
       {
         heading: 'Post your MacBook from anywhere in the UK',
         paragraphs: [
-          'Board repair does not need you to live near Whitton. Call or WhatsApp us first so we know it is coming, with the model (the A-number on the base) and a short note of the fault.',
+          'Board repair does not need you to live near Whitton. Call 020 8847 4747 or WhatsApp 07918 440326 first so we know it is coming, with the model (the A-number on the base) and a short note of the fault.',
           'Pack the MacBook in a padded box so it cannot move, include your name and phone number, and post it to 23 High Street, Whitton, Twickenham TW2 7LB. We diagnose it free and send you a written quote before any work starts. If you decide not to go ahead, we send it back. Return postage is confirmed with your quote.',
         ],
       },
@@ -286,7 +286,7 @@ export const SERVICES: Service[] = [
       { q: 'Will my data survive?', a: 'On modern MacBooks the storage is on the board, so repairing your board is usually the only route to your data. That is exactly why we repair rather than replace.' },
       { q: 'How long does board repair take?', a: 'Two to five working days depending on the fault. We give you a firm quote after the bench diagnosis, usually within 24 hours of drop-off.' },
       { q: 'Is it worth repairing an older machine?', a: 'We will tell you honestly. If the repair approaches the value of a good refurbished replacement, we say so — and can quote you one from the shop shelf.' },
-      { q: 'Can I post my MacBook for logic board repair?', a: 'Yes, from anywhere in the UK. Call or WhatsApp first, then post it to 23 High Street, Whitton, Twickenham TW2 7LB with your name, phone number and a note of the fault. Diagnosis is free and you approve a written quote before any work.' },
+      { q: 'Can I post my MacBook for logic board repair?', a: 'Yes, from anywhere in the UK. Call 020 8847 4747 or WhatsApp 07918 440326 first, then post it to 23 High Street, Whitton, Twickenham TW2 7LB with your name, phone number and a note of the fault. Diagnosis is free and you approve a written quote before any work. Return postage is confirmed with that quote.' },
       { q: 'Which MacBook models do you repair at board level?', a: 'MacBook Air and MacBook Pro, Intel and Apple silicon, including M1, M2 and M3 models. Tell us the A-number on the base and we will confirm.' },
       { q: 'My MacBook will not charge over USB-C. Is that the board?', a: 'Often, yes. Try a known-good charger and cable first. If it still will not charge, the usual causes are the USB-C controller, a fuse or a power-rail component on the logic board. Those are component-level repairs, not a new board.' },
       { q: 'How long have you been repairing MacBooks?', a: '20 years. Board-level work is done on our own bench at 23 High Street, Whitton, not sent away.' },
