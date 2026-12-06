@@ -28,8 +28,8 @@ function serviceSchema(svc: Service, path: string) {
           availableChannel: [
             {
               '@type': 'ServiceChannel',
-              name: 'Mail-in PS5 HDMI repair',
-              serviceType: 'PS5 HDMI port repair by post',
+              name: svc.mailInChannel?.name ?? 'Mail-in PS5 HDMI repair',
+              serviceType: svc.mailInChannel?.serviceType ?? 'PS5 HDMI port repair by post',
               servicePhone: { '@type': 'ContactPoint', telephone: '+44 20 8847 4747', contactType: 'customer service' },
               servicePostalAddress: {
                 '@type': 'PostalAddress',

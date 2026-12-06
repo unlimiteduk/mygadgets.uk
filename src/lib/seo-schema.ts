@@ -30,7 +30,7 @@ export function localBusinessSchema() {
     ],
     email: SITE.email,
     description:
-      "Independent repair shop in Whitton, Twickenham, specialising in component-level MacBook logic board repair under the microscope: no-power, no-backlight, USB-C and liquid-damage faults, and data recovery from dead MacBooks. Also MacBook screens, batteries and keyboards, Windows laptop repair for HP, Dell, Lenovo, ASUS, Acer and MSI, PlayStation and Xbox HDMI port repair, and iMac and PC repair.",
+      "Independent repair shop in Whitton, Twickenham, repairing MacBooks for 20 years and specialising in component-level MacBook logic board repair under the microscope: no-power, no-backlight, USB-C and liquid-damage faults, and data recovery from dead MacBooks. MacBook board repair is also accepted by post from anywhere in the UK. Also MacBook screens, batteries and keyboards, Windows laptop repair for HP, Dell, Lenovo, ASUS, Acer and MSI, PlayStation and Xbox HDMI port repair, and iMac and PC repair.",
     knowsAbout: [
       "MacBook logic board repair",
       "Component-level board repair",
@@ -39,6 +39,8 @@ export function localBusinessSchema() {
       "MacBook USB-C port repair",
       "MacBook liquid damage repair",
       "MacBook data recovery",
+      "Mail-in MacBook repair",
+      "Laptop motherboard repair",
       "MacBook repair",
       "MacBook screen repair",
       "MacBook battery replacement",

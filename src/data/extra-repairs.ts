@@ -86,11 +86,11 @@ export const EXTRA_SERVICES: Service[] = [
       },
       {
         q: 'Do you offer PS5 HDMI port repair by post?',
-        a: 'Yes. Pack the PS5 so it cannot shift in the box. Include your name, a phone number or email, and a short note of the fault. Send it to 23 High Street, Whitton, Twickenham TW2 7LB. We repair the HDMI port the same day it arrives, then return the console. Return postage is free. This mail-in service is PS5 only.',
+        a: 'Yes. Pack the PS5 so it cannot shift in the box. Include your name, a phone number or email, and a short note of the fault. Send it to 23 High Street, Whitton, Twickenham TW2 7LB. We repair the HDMI port the same day it arrives, then return the console. Return postage is free. For consoles, this mail-in service is PS5 only.',
       },
       {
         q: 'Is mail-in PS5 HDMI repair available across the UK?',
-        a: "Yes. Post it from anywhere in the UK to 23 High Street, Whitton, Twickenham TW2 7LB. Xbox, PS4 and any other fault are not a postal service.",
+        a: "Yes. Post it from anywhere in the UK to 23 High Street, Whitton, Twickenham TW2 7LB. Xbox, PS4 and other console faults are not a postal service.",
       },
       {
         q: 'Is a posted PS5 a same-day HDMI repair?',
@@ -111,7 +111,7 @@ export const EXTRA_SERVICES: Service[] = [
         paragraphs: [
           "Mail-in PS5 HDMI repair is the same port repair as in the shop, for a disc or digital PS5, from anywhere in the UK. Pack the console so it cannot slide about. Include your name, a phone number or email, and a short note of the fault: no signal, a loose socket, or a picture that cuts out. Send it to 23 High Street, Whitton, Twickenham TW2 7LB.",
           'We repair it the same day it arrives, then return it. Return postage is free. Post the power lead if you still have it. A controller is not needed, and the repair does not wipe your saves or your PSN account.',
-          'This postal service is PS5 HDMI port repair only. If the inspection shows the fault is the HDMI chip rather than the socket, that is a different job and we quote it before any further work. PS4, Xbox and every other repair on this site are shop jobs. Do not post those.',
+          'This postal service is PS5 HDMI port repair only. If the inspection shows the fault is the HDMI chip rather than the socket, that is a different job and we quote it before any further work. PS4 and Xbox repairs are shop jobs. Do not post those. MacBook logic board repair can also be posted; see that page first.',
         ],
       },
       {
@@ -185,7 +185,7 @@ export const EXTRA_SERVICES: Service[] = [
       },
       {
         q: 'Can I post my Xbox for HDMI repair?',
-        a: 'No. Xbox HDMI port repair is a shop job at 23 High Street, Whitton, Twickenham TW2 7LB. The postal service is PS5 HDMI port repair only.',
+        a: 'No. Xbox HDMI port repair is a shop job at 23 High Street, Whitton, Twickenham TW2 7LB. For consoles, the postal service is PS5 HDMI port repair only.',
       },
       {
         q: 'Do I need an appointment?',
@@ -529,7 +529,7 @@ export const EXTRA_HUBS: DeviceHub[] = [
       },
       {
         q: 'How much is Xbox HDMI port repair, and can I post an Xbox?',
-        a: "Prices are confirmed in store after we inspect your device. That is a shop repair in Whitton. We do not take Xbox consoles by post. The postal service is PS5 HDMI port repair only.",
+        a: "Prices are confirmed in store after we inspect your device. That is a shop repair in Whitton. We do not take Xbox consoles by post. For consoles, the postal service is PS5 HDMI port repair only.",
       },
     ],
     links: [
