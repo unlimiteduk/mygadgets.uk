@@ -6,6 +6,7 @@
 import { CONSOLE_FAULTS } from './console-faults';
 import { EXTRA_HUBS, EXTRA_SERVICES } from './extra-repairs';
 import { LAPTOP_HUB, LAPTOP_SERVICES } from './laptop-repairs';
+import type { PhotoCredit } from './photo-credits';
 import { SITE, warrantyHyphen } from './site';
 
 export interface PriceRow {
@@ -70,8 +71,15 @@ export interface Service {
   whatWeDo: string[];
   parts: string;
   warranty: string;
+  /** Shown as MG-{docketId}. Use a whole word. The slug slice is only a fallback. */
+  docketId?: string;
   photoShot?: string;
   photoImage?: string;
+  photoImageAlt?: string;
+  photoImageSrcSet?: string;
+  photoCredit?: PhotoCredit;
+  /** Licence links cannot sit inside a linked listing card, so some photos stay on the service page. */
+  photoInListing?: boolean;
   priceTable: PriceRow[];
   faqs: Faq[];
   sections?: ServiceSection[];
@@ -862,6 +870,11 @@ export const SERVICES: Service[] = [
 
 export function getService(slug: string): Service | undefined {
   return SERVICES.find((s) => s.slug === slug);
+}
+
+/** Docket eyebrow. A set docketId is used whole. Otherwise the slug is cut to six characters. */
+export function docketCode(service: { slug: string; docketId?: string }): string {
+  return (service.docketId ?? service.slug.split('/').pop()!.slice(0, 6)).toUpperCase();
 }
 
 export const DEVICE_HUBS: DeviceHub[] = [

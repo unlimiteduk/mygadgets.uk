@@ -2,6 +2,7 @@
 // DualSense joystick repair is a confirmed £45, for a standard stick or a
 // TMR upgrade. Every other fault in this file is quoted after a free diagnosis.
 
+import { DUALSENSE_FRONT_CREDIT } from './photo-credits';
 import type { RepairLink, Service } from './services';
 import { SITE } from './site';
 
@@ -31,6 +32,7 @@ export const CONSOLE_FAULTS: Service[] = [
     offerName: 'PS5 DualSense joystick repair or TMR upgrade',
     offerDescription:
       '£45 for either a standard DualSense joystick replacement or a TMR joystick upgrade.',
+    docketId: 'STICK',
     faultLooksLike: [
       'The character walks, or the camera turns, while your thumb is off the stick',
       'A menu scrolls on its own, or you have to push past the centre before it moves',
@@ -47,7 +49,12 @@ export const CONSOLE_FAULTS: Service[] = [
     parts:
       'Two parts, one price. A standard replacement stick is a new potentiometer module. A TMR stick is a generic tunnelling-magnetoresistance module: no brand is named on this page, and there is no carbon track to wear through. Both are £45. That is the price, not a starting figure that rises if you choose the TMR upgrade. We do not print a lifespan for either part.',
     warranty: REPAIR_WARRANTY,
-    photoShot: 'DualSense on the bench with the analogue stick module beside the opened controller',
+    photoShot: 'Black PlayStation 5 DualSense controller, front view, both analogue sticks centred',
+    photoImage: '/images/dualsense-controller.webp',
+    photoImageAlt: 'Black PlayStation 5 DualSense controller, seen from the front, with both analogue sticks centred.',
+    photoImageSrcSet: '/images/dualsense-controller-640.webp 640w, /images/dualsense-controller.webp 1600w',
+    photoCredit: DUALSENSE_FRONT_CREDIT,
+    photoInListing: false,
     priceTable: [
       { model: 'DualSense', part: 'Standard joystick replacement', price: '£45', turnaround: 'After diagnosis' },
       { model: 'DualSense', part: 'TMR joystick upgrade', price: '£45', turnaround: 'After diagnosis' },

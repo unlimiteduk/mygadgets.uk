@@ -2,13 +2,23 @@
 // Longer guides use blocks so headings, lists and internal links can render.
 
 import { LOCAL_GUIDES } from "./blog-guides";
+import type { PhotoCredit } from "./photo-credits";
 
 export type BlogInline = string | { text: string; to: string };
 
 export type BlogBlock =
   | { type: "h2"; text: string }
   | { type: "p"; text: BlogInline[] }
-  | { type: "ul"; items: BlogInline[][] };
+  | { type: "ul"; items: BlogInline[][] }
+  | {
+      type: "figure";
+      src: string;
+      srcSet?: string;
+      alt: string;
+      width: number;
+      height: number;
+      credit: PhotoCredit;
+    };
 
 export interface BlogLink {
   to: string;
@@ -24,6 +34,8 @@ export interface BlogPost {
   excerpt: string;
   coverShot: string;
   coverImage?: string;
+  coverSrcSet?: string;
+  coverCredit?: PhotoCredit;
   /** Short notes. Prefer `blocks` for anything with headings or links. */
   bodyParagraphs?: string[];
   blocks?: BlogBlock[];

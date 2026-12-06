@@ -1,4 +1,5 @@
 import type { BlogPost } from "./blog";
+import { DUALSENSE_FRONT_CREDIT, JOYSTICK_POTENTIOMETER_CREDIT } from "./photo-credits";
 import { SITE } from "./site";
 
 function link(text: string, to: string) {
@@ -17,8 +18,10 @@ export const LOCAL_GUIDES: BlogPost[] = [
     author: "The bench",
     excerpt:
       "The stick is centred and the game still moves. Here is what that wear actually is, and why a TMR upgrade and a standard stick are both £45.",
-    coverShot: "My Gadgets Whitton at 23 High Street, Whitton",
-    coverImage: "/images/storefront.webp",
+    coverShot: "Black PlayStation 5 DualSense controller, seen from the front, with both analogue sticks centred.",
+    coverImage: "/images/dualsense-controller.webp",
+    coverSrcSet: "/images/dualsense-controller-640.webp 640w, /images/dualsense-controller.webp 1600w",
+    coverCredit: DUALSENSE_FRONT_CREDIT,
     related: [
       { to: "/repairs/playstation/controller-joystick-repair/", label: "PS5 DualSense joystick repair, £45" },
       { to: "/repairs/playstation/", label: "PlayStation repair in Whitton" },
@@ -66,6 +69,21 @@ export const LOCAL_GUIDES: BlogPost[] = [
       {
         type: "h2",
         text: "The £45 standard replacement",
+      },
+      {
+        type: "figure",
+        src: "/images/joystick-potentiometer.webp",
+        srcSet: "/images/joystick-potentiometer-640.webp 640w, /images/joystick-potentiometer.webp 1200w",
+        alt: "Joystick potentiometer module on a controller circuit board, with the metal body and two yellow resistive-track housings.",
+        width: 1200,
+        height: 1200,
+        credit: JOYSTICK_POTENTIOMETER_CREDIT,
+      },
+      {
+        type: "p",
+        text: [
+          "The photograph above is the sensor a standard stick uses: a potentiometer. The wiper and the resistive track sit in those yellow housings. It was taken on an Xbox controller board so the part is visible. It is not a DualSense module, and it is not a TMR sensor. A DualSense standard stick is the same kind of part. We have not found a freely licensed photograph of a TMR module, so this is the sensor the £45 standard repair replaces.",
+        ],
       },
       {
         type: "p",

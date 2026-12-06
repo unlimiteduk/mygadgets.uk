@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
 export interface DocketRow {
@@ -16,17 +17,21 @@ interface DocketProps {
   className?: string;
   image?: string;
   imageAlt?: string;
+  imageSrcSet?: string;
+  imageSizes?: string;
+  imageFit?: 'cover' | 'contain';
+  imageCaption?: ReactNode;
 }
 
-export default function Docket({ id, title, rows, href, className = '', image, imageAlt }: DocketProps) {
+export default function Docket({ id, title, rows, href, className = '', image, imageAlt, imageSrcSet, imageSizes, imageFit = 'cover', imageCaption }: DocketProps) {
   // Callers cut slugs to a fixed length, which can leave a dangling hyphen
   // ("logic-board-repair" -> "LOGIC-"). Trim it so the ID reads cleanly.
   const docketId = id.replace(/-+$/, '');
   const body = (
     <>
       {image && (
-        <figure className="docket-photo">
-          <img src={image} alt={imageAlt ?? ''} width={800} height={500} loading="lazy" decoding="async" />
+        <figure className="docket-photo" style={{ margin: 0 }}>
+          <img src={image} srcSet={imageSrcSet} sizes={imageSrcSet ? imageSizes : undefined} alt={imageAlt ?? ''} width={800} height={500} loading="lazy" decoding="async" style={{ objectFit: imageFit }} />
         </figure>
       )}
       <div className="docket-id">MG-{docketId}</div>
@@ -41,6 +46,7 @@ export default function Docket({ id, title, rows, href, className = '', image, i
           </div>
         ))}
       </div>
+      {imageCaption && <figcaption className="image-credit" style={{ paddingBottom: 14 }}>{imageCaption}</figcaption>}
     </>
   );
   const cls = `docket ${className}`;

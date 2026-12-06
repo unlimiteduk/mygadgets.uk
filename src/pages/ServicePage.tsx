@@ -5,7 +5,8 @@ import Layout from '@/components/Layout';
 import Reveal from '@/components/Reveal';
 import Docket from '@/components/Docket';
 import Crumbs from '@/components/Crumbs';
-import { getService, SERVICES, type Service } from '@/data/services';
+import ImageCredit from '@/components/ImageCredit';
+import { docketCode, getService, SERVICES, type Service } from '@/data/services';
 import { AREAS_COVERED, SITE, canonical, postalAddress } from '@/data/site';
 import AreaLinks from '@/components/AreaLinks';
 import RepairCta from '@/components/RepairCta';
@@ -135,8 +136,12 @@ export default function ServicePage() {
           <div className="col-span-12 lg:col-span-4 lg:col-start-9" style={{ marginTop: 24 }}>
             <Docket
               image={svc.photoImage}
-              imageAlt={svc.name}
-              id={svc.slug.split('/').pop()!.slice(0, 6).toUpperCase()}
+              imageAlt={svc.photoImageAlt ?? svc.name}
+              imageSrcSet={svc.photoImageSrcSet}
+              imageSizes="(max-width: 767px) 92vw, 380px"
+              imageFit={svc.photoCredit ? 'contain' : 'cover'}
+              imageCaption={svc.photoCredit ? <ImageCredit credit={svc.photoCredit} /> : undefined}
+              id={docketCode(svc)}
               title={`${svc.deviceLabel} · ${svc.name}`}
               rows={svc.quoteOnly ? [
                 { k: 'QUOTE', v: 'Provided in store' },

@@ -290,6 +290,16 @@ a.docket:hover,
   object-fit: cover;
   display: block;
 }
+.image-credit {
+  margin: 0;
+  padding: 8px 14px 0;
+  color: #6b7280;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.image-credit a {
+  color: inherit;
+}
 .docket-id {
   display: flex;
   align-items: center;
