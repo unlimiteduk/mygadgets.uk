@@ -8,7 +8,8 @@ import { breadcrumbSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import Reveal from "@/components/Reveal";
 import Map from "@/components/Map";
-import { SITE } from "@/data/site";
+import { SITE, shortHours } from "@/data/site";
+import { repairQuoteMessage, whatsappHref } from "@/lib/whatsapp";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 const SUBJECTS = [
@@ -112,10 +113,54 @@ export default function Contact() {
                 maxWidth: "58ch",
               }}
             >
-              The fastest answer is a call or a WhatsApp with a photo of the
-              damage. For anything else, send a message below and we will get
-              back to you within one working day.
+              The fastest answer is a WhatsApp with a photo of the damage,
+              or a call. For anything else, send a message below and we will
+              get back to you within one working day.
             </p>
+
+            <div className="panel contact-lead" style={{ padding: 24, marginTop: 28 }}>
+              <a
+                href={whatsappHref(repairQuoteMessage("a repair"))}
+                target="_blank"
+                rel="noopener"
+                className="btn btn-signal"
+                style={{ width: "100%", justifyContent: "center" }}
+              >
+                <WhatsAppIcon size={18} /> WhatsApp {SITE.whatsappDisplay}
+              </a>
+              <address style={{ fontStyle: "normal", marginTop: 22, lineHeight: 1.5 }}>
+                {SITE.street}
+                <br />
+                {SITE.locality}, {SITE.region} {SITE.postcode}
+              </address>
+              <p style={{ margin: "16px 0 0", display: "grid" }}>
+                {[
+                  [SITE.landlineHref, `Landline ${SITE.landlineDisplay}`],
+                  [SITE.mobileHref, `Mobile ${SITE.mobileDisplay}`],
+                  [`mailto:${SITE.email}`, SITE.email],
+                  [SITE.directionsHref, "Get directions"],
+                ].map(([href, label]) => (
+                  <a
+                    key={label}
+                    href={href}
+                    {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+                    style={{ minHeight: 48, display: "inline-flex", alignItems: "center" }}
+                  >
+                    {label}
+                  </a>
+                ))}
+              </p>
+              <p className="mono small" style={{ margin: "16px 0 0" }}>
+                {SITE.hours.map((slot) => (
+                  <span key={slot.days} style={{ display: "block" }}>
+                    {shortHours(slot)}
+                  </span>
+                ))}
+              </p>
+              <p className="small" style={{ color: "#6B7280", margin: "10px 0 0" }}>
+                {SITE.hoursNote}
+              </p>
+            </div>
 
             <Reveal>
               <form
@@ -245,7 +290,7 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={handleSubmit(sendViaWhatsApp)}
-                      className="btn btn-signal"
+                      className="btn btn-ghost"
                     >
                       <WhatsAppIcon size={18} /> Send via WhatsApp
                     </button>
@@ -278,126 +323,7 @@ export default function Contact() {
           </div>
 
           <div className="col-span-12 lg:col-span-4 lg:col-start-9">
-            <Reveal>
-              <div className="panel contact-details" style={{ padding: 24 }}>
-                <div style={{ display: "grid", gap: 0 }}>
-                  <a
-                    href={SITE.landlineHref}
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "baseline",
-                      padding: "14px 0",
-                      borderBottom: "1px solid var(--bench-rule)",
-                      textDecoration: "none",
-                      color: "var(--bench-ink)",
-                    }}
-                  >
-                    <span className="label">Landline</span>
-                    <span className="mono" style={{ fontWeight: 500 }}>
-                      {SITE.landlineDisplay}
-                    </span>
-                  </a>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "baseline",
-                      gap: 12,
-                      padding: "14px 0",
-                      borderBottom: "1px solid var(--bench-rule)",
-                    }}
-                  >
-                    <span className="label">Mobile &amp; WhatsApp</span>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 10,
-                      }}
-                    >
-                      <a
-                        href={SITE.mobileHref}
-                        className="mono"
-                        style={{
-                          fontWeight: 500,
-                          color: "var(--bench-ink)",
-                          textDecoration: "none",
-                        }}
-                      >
-                        {SITE.mobileDisplay}
-                      </a>
-                      <a
-                        href={SITE.whatsappHref}
-                        target="_blank"
-                        rel="noopener"
-                        aria-label={`WhatsApp ${SITE.whatsappDisplay}`}
-                        style={{
-                          color: "var(--bench-ink)",
-                          display: "inline-flex",
-                        }}
-                      >
-                        <WhatsAppIcon size={16} />
-                      </a>
-                    </span>
-                  </div>
-                  {[["Email", SITE.email, `mailto:${SITE.email}`]].map(
-                    ([k, v, href]) => (
-                      <a
-                        key={k}
-                        href={href}
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "baseline",
-                          padding: "14px 0",
-                          borderBottom: "1px solid var(--bench-rule)",
-                          textDecoration: "none",
-                          color: "var(--bench-ink)",
-                        }}
-                      >
-                        <span className="label">{k}</span>
-                        <span className="mono" style={{ fontWeight: 500 }}>
-                          {v}
-                        </span>
-                      </a>
-                    ),
-                  )}
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      padding: "14px 0",
-                      borderBottom: "1px solid var(--bench-rule)",
-                    }}
-                  >
-                    <span className="label">Address</span>
-                    <span style={{ textAlign: "right" }}>
-                      {SITE.street}, {SITE.locality}
-                      <br />
-                      {SITE.region} {SITE.postcode}
-                    </span>
-                  </div>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      padding: "14px 0",
-                    }}
-                  >
-                    <span className="label">Hours</span>
-                    <span className="mono small" style={{ textAlign: "right" }}>
-                      Mon–Fri 09:00–18:00
-                      <br />
-                      Sat 10:30–17:00
-                      <br />
-                      Sun closed
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-            <div style={{ marginTop: 24 }}>
+            <div>
               <Map />
               <figure
                 style={{

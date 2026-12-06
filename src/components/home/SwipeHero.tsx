@@ -1,7 +1,7 @@
 import { memo, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router";
 import { ClipboardCheck, Shield, Star } from "lucide-react";
-import { SITE } from "@/data/site";
+import { SITE, warrantyHyphen } from "@/data/site";
 import { useGoogleRating } from "@/components/useGoogleRating";
 import { HERO_HOURS, SLIDES, type SwipeFact, type SwipeIcon } from "./swipe-data";
 import { bindSwipeGo, publishSlide } from "./swipe-bus";
@@ -83,6 +83,26 @@ function FactIcon({ name }: { name: SwipeIcon }) {
   return <ClipboardCheck size={14} strokeWidth={1.75} aria-hidden="true" />;
 }
 
+function HeroTrust() {
+  const rating = useGoogleRating();
+  const score = rating.average.toFixed(1);
+  return (
+    <p className="swipe-trust">
+      Free diagnosis
+      <span aria-hidden="true"> · </span>
+      {warrantyHyphen(SITE.repairsWarranty)} warranty
+      <span aria-hidden="true"> · </span>
+      <Link to="/reviews/">
+        {score} from {rating.count} Google reviews
+      </Link>
+      <span className="swipe-trust-where">
+        <span aria-hidden="true"> · </span>
+        {SITE.street}, {SITE.locality}
+      </span>
+    </p>
+  );
+}
+
 function FactPill({ fact, className, slot }: { fact: SwipeFact; className?: string; slot?: "bl" | "tr" }) {
   const rating = useGoogleRating();
   const text =
@@ -97,7 +117,7 @@ function FactPill({ fact, className, slot }: { fact: SwipeFact; className?: stri
   );
 }
 
-function Shot({ name, w, h, sw, eager }: { name: string; w: number; h: number; sw: number; eager?: boolean }) {
+function Shot({ name, w, h, sw, eager, alt }: { name: string; w: number; h: number; sw: number; eager?: boolean; alt: string }) {
   const avif = `/images/swipe/${name}.avif ${w}w, /images/swipe/${name}-sm.avif ${sw}w`;
   const webp = `/images/swipe/${name}.webp ${w}w, /images/swipe/${name}-sm.webp ${sw}w`;
   return (
@@ -107,7 +127,7 @@ function Shot({ name, w, h, sw, eager }: { name: string; w: number; h: number; s
         src={`/images/swipe/${name}.webp`}
         srcSet={webp}
         sizes={SIZES}
-        alt=""
+        alt={alt}
         width={w}
         height={h}
         decoding="async"
@@ -240,6 +260,19 @@ function SwipeHero() {
       scene.video.pause();
     }
 
+    function ensureSources(video: HTMLVideoElement) {
+      if (video.dataset.ready === "1") return;
+      const webm = document.createElement("source");
+      webm.src = video.dataset.webm || "";
+      webm.type = "video/webm";
+      const mp4 = document.createElement("source");
+      mp4.src = video.dataset.mp4 || "";
+      mp4.type = "video/mp4";
+      video.append(webm, mp4);
+      video.dataset.ready = "1";
+      video.preload = "auto";
+    }
+
     function playClip(index: number) {
       scenes.forEach((scene, sceneIndex) => {
         if (sceneIndex !== index) stopClip(scene);
@@ -247,11 +280,8 @@ function SwipeHero() {
       const scene = scenes[index];
       const video = scene.video;
       if (reduced()) return;
-      const next = scenes[(index + 1) % scenes.length].video;
-      if (next.preload !== "auto") {
-        next.preload = "auto";
-        if (next.readyState === 0) next.load();
-      }
+      const fresh = !video.querySelector("source");
+      ensureSources(video);
       const start = () => {
         if (!running || indexRef.current !== index) return;
         try {
@@ -275,7 +305,7 @@ function SwipeHero() {
       if (video.readyState >= 2) start();
       else {
         video.addEventListener("canplay", start, { once: true });
-        if (video.preload === "none") video.preload = "auto";
+        if (fresh) video.load();
       }
     }
 
@@ -344,6 +374,15 @@ function SwipeHero() {
         if (boxW > cap) {
           boxW = cap;
           boxH = boxW / aspect;
+        }
+        // On a phone the sticky bar covers the bottom of the first screen.
+        // Keep the product shorter so the slogan, quote and call stay above it.
+        if (narrow) {
+          const maxH = svh * 0.17;
+          if (boxH > maxH) {
+            boxH = maxH;
+            boxW = boxH * aspect;
+          }
         }
         const left = (stageW - boxW) / 2;
         scene.device.style.left = `${left}px`;
@@ -778,6 +817,8 @@ function SwipeHero() {
                   <span>{slide.title[0]}</span>
                   <span>{slide.title[1]}</span>
                 </p>
+                <p className="swipe-service">MacBook, laptop, phone &amp; console repair in Whitton, Twickenham</p>
+                <HeroTrust />
                 <FactPill fact={slide.facts[0]} className="swipe-pill swipe-mobile-pill" />
                 <p className="swipe-lede" data-fade={index} data-stagger="2">
                   {slide.lede}
@@ -850,22 +891,21 @@ function SwipeHero() {
               <div className="swipe-shadow" data-shadow />
               <div className="swipe-device" data-device>
                 <div className="swipe-tilt" data-tilt>
-                  <Shot name={slide.hero.src} w={slide.hero.w} h={slide.hero.h} sw={slide.hero.sw} eager={index === 0} />
+                  <Shot name={slide.hero.src} w={slide.hero.w} h={slide.hero.h} sw={slide.hero.sw} alt={slide.hero.alt} eager={index === 0} />
                   <video
                     className="swipe-clip"
                     data-clip
+                    data-webm={`/videos/swipe/${slide.id}.webm`}
+                    data-mp4={`/videos/swipe/${slide.id}.mp4`}
                     muted
                     playsInline
-                    preload={index === 0 ? "metadata" : "none"}
+                    preload="none"
                     poster={`/images/swipe/${slide.hero.src}.webp`}
                     width={720}
                     height={720}
                     disablePictureInPicture
                     aria-hidden="true"
-                  >
-                    <source src={`/videos/swipe/${slide.id}.webm`} type="video/webm" />
-                    <source src={`/videos/swipe/${slide.id}.mp4`} type="video/mp4" />
-                  </video>
+                  />
                   <canvas className="swipe-matte" data-matte width={720} height={720} aria-hidden="true" />
                   <div
                     className="swipe-glare"

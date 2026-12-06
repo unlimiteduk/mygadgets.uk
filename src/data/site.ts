@@ -34,6 +34,9 @@ export const SITE = {
   /** Primary published call number: the landline. */
   phoneDisplay: "020 8847 4747",
   phoneHref: "tel:+442088474747",
+  /** Schema.org telephone values. Same numbers as the display fields above. */
+  telephone: "+44 20 8847 4747",
+  mobileTelephone: "+44 7918 440326",
   whatsappDisplay: "07918 440326",
   whatsappHref: "https://wa.me/447918440326",
   directionsHref: MAPS_PLACE,
@@ -75,4 +78,46 @@ export const AREAS_COVERED = [
 export function canonical(path: string): string {
   const p = path.endsWith("/") ? path : path + "/";
   return SITE.domain + p;
+}
+
+/** "3 months" → "3-month", for phrases such as "3-month warranty". */
+export function warrantyHyphen(period: string): string {
+  return period.replace(/\s+months?\b/i, "-month");
+}
+
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+
+/** Opening hours for JSON-LD, taken from SITE.hours. Closed days are omitted. */
+export function openingHoursSpecification() {
+  return SITE.hours.flatMap((slot) => {
+    if (slot.opens === "Closed") return [];
+    const dayOfWeek = slot.days === "Monday – Friday" ? WEEKDAYS : [slot.days];
+    return [
+      {
+        "@type": "OpeningHoursSpecification" as const,
+        dayOfWeek,
+        opens: slot.opens,
+        closes: slot.closes,
+      },
+    ];
+  });
+}
+
+export function postalAddress() {
+  return {
+    "@type": "PostalAddress" as const,
+    streetAddress: SITE.street,
+    addressLocality: SITE.locality,
+    addressRegion: SITE.region,
+    postalCode: SITE.postcode,
+    addressCountry: SITE.country,
+  };
+}
+
+/** Short hours line, matching the footer: "Mon–Fri 09:00–18:00". */
+export function shortHours(slot: (typeof SITE.hours)[number]): string {
+  const days =
+    slot.days === "Monday – Friday" ? "Mon–Fri" : slot.days === "Saturday" ? "Sat" : "Sun";
+  const time = slot.opens === "Closed" ? "closed" : `${slot.opens}–${slot.closes}`;
+  return `${days} ${time}`;
 }

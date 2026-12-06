@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { ArrowUpRight, Menu, Phone, MapPin } from "lucide-react";
 import { SITE } from "@/data/site";
-import { SLIDES } from "@/components/home/swipe-data";
-import { goToSlide, useSlideIndex } from "@/components/home/swipe-bus";
 import {
   Sheet,
   SheetContent,
@@ -30,27 +28,9 @@ export function Brand() {
 export default function Header() {
   const [open, setOpen] = useState(false);
   const onHome = useLocation().pathname === "/";
-  const slide = useSlideIndex();
-  const [heroOpen, setHeroOpen] = useState(onHome);
-  useEffect(() => {
-    if (!onHome) return;
-    let frame = 0;
-    const read = () => setHeroOpen(document.documentElement.dataset.hero !== "closed");
-    const observer = new MutationObserver(read);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-hero"],
-    });
-    frame = window.requestAnimationFrame(read);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      observer.disconnect();
-    };
-  }, [onHome]);
-  const overHero = onHome && heroOpen;
   return (
     <>
-      <header className={`lg-header${onHome ? " is-home" : ""}${overHero ? " is-hero" : ""}`}>
+      <header className={`lg-header${onHome ? " is-home" : ""}`}>
         <a className="lg-skip-link" href="#main">
           Skip to content
         </a>
@@ -58,32 +38,13 @@ export default function Header() {
           <Link to="/" aria-label={`${SITE.name} — home`}>
             <Brand />
           </Link>
-          {overHero ? (
-            <nav className="lg-primary-nav slide-nav" aria-label="Highlights">
-              {SLIDES.map((item, index) => (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  className={index === slide ? "is-on" : undefined}
-                  aria-current={index === slide ? "true" : undefined}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    goToSlide(index);
-                  }}
-                >
-                  {item.nav}
-                </a>
-              ))}
-            </nav>
-          ) : (
-            <nav className="lg-primary-nav" aria-label="Primary">
-              {NAV.map((n) => (
-                <NavLink key={n.to} to={n.to}>
-                  {n.label}
-                </NavLink>
-              ))}
-            </nav>
-          )}
+          <nav className="lg-primary-nav" aria-label="Primary">
+            {NAV.map((n) => (
+              <NavLink key={n.to} to={n.to}>
+                {n.label}
+              </NavLink>
+            ))}
+          </nav>
           <div className="lg-header-end">
             <a className="header-location" href={SITE.directionsHref}>
               <MapPin size={17} />
@@ -138,9 +99,9 @@ export default function Header() {
               {SITE.landlineDisplay}
             </a>
             <p>
-              23 High Street, Whitton
+              {SITE.street}, {SITE.locality}
               <br />
-              Twickenham {SITE.postcode}
+              {SITE.region} {SITE.postcode}
             </p>
           </SheetContent>
         </Sheet>

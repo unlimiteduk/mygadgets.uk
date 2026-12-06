@@ -8,6 +8,8 @@ import Crumbs from '@/components/Crumbs';
 import AreaLinks from '@/components/AreaLinks';
 import RepairCta from '@/components/RepairCta';
 import ActionRow from '@/components/ActionRow';
+import RatingStrip from '@/components/RatingStrip';
+import { bookPath, repairQuoteMessage } from '@/lib/whatsapp';
 import { DEVICE_HUBS, servicesByDevice } from '@/data/services';
 import { MODELS } from '@/data/models';
 import { AREAS_COVERED, SITE, canonical } from '@/data/site';
@@ -60,7 +62,13 @@ export default function DeviceHub() {
               <p className="body-copy text-muted" style={{ fontSize: '1.125rem', marginTop: 20 }}>{hub.blurb}</p>
             )}
             <div style={{ marginTop: 28 }}>
-              <ActionRow bookLabel="Get a repair quote" bookTo={"/book/?device=" + hub.slug} whatsappLabel="WhatsApp us" />
+              <RatingStrip />
+              <ActionRow
+                bookLabel="Get a repair quote"
+                bookTo={bookPath(hub.slug)}
+                whatsappLabel="WhatsApp us"
+                whatsappMessage={repairQuoteMessage(`a ${hub.label} repair`)}
+              />
             </div>
           </div>
         </div>

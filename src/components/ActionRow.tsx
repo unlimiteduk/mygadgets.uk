@@ -1,17 +1,20 @@
 import { Link } from 'react-router';
 import { MapPin, Phone } from 'lucide-react';
 import { SITE } from '@/data/site';
+import { whatsappHref } from '@/lib/whatsapp';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 
 export default function ActionRow({
   bookLabel,
   bookTo = '/book/',
   whatsappLabel,
+  whatsappMessage,
   visitLabel,
 }: {
   bookLabel?: string;
   bookTo?: string;
   whatsappLabel?: string;
+  whatsappMessage?: string;
   visitLabel?: string;
 }) {
   return (
@@ -22,7 +25,7 @@ export default function ActionRow({
         </Link>
       )}
       {whatsappLabel && (
-        <a href={SITE.whatsappHref} className="btn btn-ghost" target="_blank" rel="noopener">
+        <a href={whatsappMessage ? whatsappHref(whatsappMessage) : SITE.whatsappHref} className="btn btn-ghost" target="_blank" rel="noopener">
           <WhatsAppIcon size={18} /> {whatsappLabel}
         </a>
       )}

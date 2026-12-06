@@ -9,7 +9,7 @@ export default function Credits() {
     <Layout>
       <Seo
         title={`Image credits | ${SITE.name}`}
-        description="Credits for the homepage photographs and turntable films on the My Gadgets Whitton site."
+        description="Credits for the photographs and films prepared for the My Gadgets Whitton site."
         path="/credits/"
         schema={breadcrumbSchema([
           { name: "Home", path: "/" },
@@ -21,11 +21,11 @@ export default function Credits() {
           Credits
         </h1>
         <p className="body-copy text-muted" style={{ marginTop: 20, maxWidth: "62ch" }}>
-          The homepage hero is the shop’s own photographs, with a short turntable film on each slide. The films were made for {SITE.name} and open and close on those photographs.
+          The homepage hero uses the workshop photograph already published on this site. Turntable films were made for an earlier homepage and are not shown there now.
         </p>
         <ul className="body-copy" style={{ marginTop: 28, paddingLeft: 18, maxWidth: "70ch", lineHeight: 1.6 }}>
           <li>
-            Hero photographs: <code>public/images/swipe/</code>. Shop photographs, used on this site.
+            Homepage photograph: <code>public/images/workshop-flatlay.webp</code> and <code>public/images/workshop-portrait.webp</code>. Already used on this site.
           </li>
           <li>
             Turntable films: <code>public/videos/swipe/</code>. H.264 and VP9 encodes of the films made for this homepage.

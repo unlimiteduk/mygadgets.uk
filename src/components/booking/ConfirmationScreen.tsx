@@ -8,7 +8,8 @@ export default function ConfirmationScreen({ state }: { state: BookingState }) {
 
   const waText = encodeURIComponent(
     `Hi, I'd like a repair quote. My request reference is ${ticket}.\n` +
-      `Device: ${state.modelName || state.deviceLabel}\n` +
+      `Device: ${state.deviceLabel}\n` +
+      `Model: ${state.modelUnsure ? "not sure" : state.modelName || "not sure"}\n` +
       `Fault: ${state.needsDiagnosis ? "not sure — need diagnosis" : state.faults.map((f) => f.label).join(", ")}\n` +
       `${state.fulfilment === "pickup" ? "Pickup requested" : "Walking in"}\n` +
       `Name: ${state.name}\n` +
@@ -39,7 +40,7 @@ export default function ConfirmationScreen({ state }: { state: BookingState }) {
       <div style={{ maxWidth: 460, marginTop: 28 }}>
         <Docket
           id={ticket.replace("MG-", "")}
-          title={state.modelName || state.deviceLabel}
+          title={state.modelUnsure ? state.deviceLabel : state.modelName || state.deviceLabel}
           rows={[
             {
               k: "FAULT",

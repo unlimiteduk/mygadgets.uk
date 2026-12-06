@@ -168,20 +168,20 @@ body {
   display: none;
 }
 
-.lg-header.is-home {
+/* The fixed bar only belonged over the full-screen swipe hero. A static
+   homepage keeps the sticky header in normal flow so it does not cover the photo. */
+.lg-header.is-home.is-hero {
   position: fixed;
   top: 0;
   right: 0;
   left: 0;
   z-index: 70;
-}
-
-.lg-header.is-home.is-hero {
   background: transparent;
   border-bottom-color: transparent;
 }
 
 .lg-header.is-home:not(.is-hero) {
+  z-index: 70;
   background: rgba(244, 241, 234, 0.94);
   backdrop-filter: blur(16px);
 }
@@ -438,6 +438,8 @@ aside .btn-signal:hover {
 
 .lg-mobile-dock a {
   color: #f6f1e7;
+  min-height: 48px;
+  min-width: 48px;
 }
 
 .lg-mobile-dock a:first-child {
@@ -446,8 +448,7 @@ aside .btn-signal:hover {
   border-color: transparent;
 }
 
-html[data-hero="open"] .lg-floating-whatsapp,
-html[data-hero="open"] .lg-mobile-dock {
+html[data-hero="open"] .lg-floating-whatsapp {
   opacity: 0;
   pointer-events: none;
 }

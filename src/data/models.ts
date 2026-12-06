@@ -4,6 +4,8 @@
 // maintains prices here — no developer needed.
 // ------------------------------------------------------------------
 
+import { SITE } from "./site";
+
 export interface ModelFault {
   label: string;
   price: string;
@@ -24,7 +26,7 @@ export interface Model {
   faqs: { q: string; a: string }[];
 }
 
-const W1 = '3 months';
+const W1 = SITE.repairsWarranty;
 
 export const MODELS: Model[] = [
   // --------------------------------------------------------- iPhone

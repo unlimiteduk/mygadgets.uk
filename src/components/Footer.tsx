@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
-import { SITE } from "@/data/site";
+import { SITE, shortHours } from "@/data/site";
 import { Brand } from "./Header";
 export default function Footer() {
   return (
@@ -62,9 +62,9 @@ export default function Footer() {
               Message on WhatsApp <ArrowUpRight size={15} />
             </a>
             <p>
-              Mon–Fri 09:00–18:00
+              {shortHours(SITE.hours[0])}
               <br />
-              Sat 10:30–17:00 · Sun closed
+              {shortHours(SITE.hours[1])} · {shortHours(SITE.hours[2])}
             </p>
           </div>
         </div>

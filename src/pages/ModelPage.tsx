@@ -8,6 +8,8 @@ import Crumbs from "@/components/Crumbs";
 import { getModel } from "@/data/models";
 import { SITE } from "@/data/site";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+import RatingStrip from "@/components/RatingStrip";
+import { bookPath, repairQuoteMessage, whatsappHref } from "@/lib/whatsapp";
 import NotFound from "./NotFound";
 
 // Model page (brief §5.3/§6) — auto-composed from the model table.
@@ -139,19 +141,18 @@ export default function ModelPage() {
                   flexWrap: "wrap",
                 }}
               >
+                <RatingStrip />
                 <Link
-                  to={
-                    "/book/?device=" +
-                    (model.device === "Galaxy"
-                      ? "samsung"
-                      : model.device.toLowerCase())
-                  }
+                  to={bookPath(
+                    model.device === "Galaxy" ? "samsung" : model.device.toLowerCase(),
+                    { model: model.slug },
+                  )}
                   className="btn btn-signal"
                 >
                   Get a repair quote
                 </Link>
                 <a
-                  href={SITE.whatsappHref}
+                  href={whatsappHref(repairQuoteMessage(`a ${model.name} repair`))}
                   target="_blank"
                   rel="noopener"
                   className="btn btn-ghost"
