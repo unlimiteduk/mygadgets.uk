@@ -1,0 +1,87 @@
+/* The flatlay sits behind the copy. It must not take taps meant for the buttons. */
+.shop-hero .device-still,
+.shop-hero .device-still img {
+  pointer-events: none;
+}
+
+.shop-hero-service {
+  margin: 16px auto 0;
+  max-width: 34ch;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.shop-hero .stage-assurances {
+  margin-top: 16px;
+}
+
+.shop-hero .stage-assurances svg {
+  color: var(--green);
+}
+
+.shop-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px auto 0;
+}
+
+.shop-hero-actions .mg-pill {
+  min-height: 48px;
+  box-shadow: none;
+}
+
+.shop-hero-actions .mg-pill:hover {
+  transform: none;
+}
+
+.shop-hero-primary,
+.shop-hero-primary:hover {
+  background: var(--cta, #e41924);
+  color: #ffffff;
+}
+
+.shop-hero-primary:hover {
+  background: var(--cta-hover, #c81018);
+}
+
+.shop-hero-secondary {
+  background: #ffffff;
+  color: var(--green);
+  box-shadow: inset 0 0 0 1.5px var(--green);
+}
+
+.shop-hero-secondary:hover {
+  background: var(--green);
+  color: #ffffff;
+}
+
+/* Pin the device links to the bottom of the photograph, clear of the copy. */
+.shop-hero .stage-families {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+}
+
+@media (max-width: 690px) {
+  .shop-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100%, 365px);
+  }
+
+  .shop-hero .stage-families {
+    bottom: 112px;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #ffffffeb;
+  }
+}

@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import {
-  CircleCheck,
-  ChevronDown,
-  Gamepad2,
-  Laptop,
-  Smartphone,
   ArrowRight,
   ArrowUpRight,
   MapPin,
@@ -14,13 +9,12 @@ import {
   Star,
 } from "lucide-react";
 import DeviceDirectory from "@/components/DeviceDirectory";
-import RepairFinder from "@/components/RepairFinder";
-import SwipeHero from "@/components/home/SwipeHero";
+import ShopHero from "@/components/home/ShopHero";
 import SmoothScroll from "@/components/SmoothScroll";
 import Seo from "@/components/Seo";
 import { faqSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
-import { SITE, AREAS_COVERED, canonical, warrantyHyphen } from "@/data/site";
+import { SITE, AREAS_COVERED, canonical } from "@/data/site";
 import { repairQuoteMessage, whatsappHref } from "@/lib/whatsapp";
 import { GOOGLE_REVIEWS } from "@/data/reviews";
 import { useGoogleRating } from "@/components/useGoogleRating";
@@ -90,49 +84,7 @@ export default function Home() {
       />
       <div className="lg-home">
         <SmoothScroll />
-        <SwipeHero />
-        <section className="container-12 home-continue" aria-labelledby="home-title">
-          <div className="home-continue-grid">
-            <div className="home-continue-copy">
-              <h1 id="home-title">
-                Your tech, repaired.
-                <br />
-                Here in Whitton.
-              </h1>
-              <div className="stage-assurances">
-                <span>
-                  <CircleCheck />
-                  Free diagnosis
-                </span>
-                <span>
-                  <CircleCheck />
-                  Walk-ins welcome
-                </span>
-                <Link to="/warranty/">
-                  <CircleCheck />
-                  {warrantyHyphen(SITE.repairsWarranty)} repair warranty
-                </Link>
-              </div>
-            </div>
-            <div className="home-continue-find">
-              <RepairFinder />
-              <a className="stage-browse" href="#repairs">
-                Browse all devices <ChevronDown size={15} />
-              </a>
-            </div>
-          </div>
-          <nav className="stage-families" aria-label="Popular repair categories">
-            <Link to="/repairs/macbook/">
-              <Laptop /> MacBook
-            </Link>
-            <Link to="/repairs/iphone/">
-              <Smartphone /> iPhone
-            </Link>
-            <Link to="/repairs/console/">
-              <Gamepad2 /> Consoles
-            </Link>
-          </nav>
-        </section>
+        <ShopHero />
         <section id="repairs" className="container-12 bench-categories">
           <div className="lg-section-heading">
             <h2>Choose your device</h2>
