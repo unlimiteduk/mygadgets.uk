@@ -2,6 +2,7 @@
 // Longer guides use blocks so headings, lists and internal links can render.
 
 import { LOCAL_GUIDES } from "./blog-guides";
+import { LAPTOP_BRAND_GUIDES } from "./laptop-blog-guides";
 import type { PhotoCredit } from "./photo-credits";
 
 export type BlogInline = string | { text: string; to: string };
@@ -43,6 +44,7 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...LAPTOP_BRAND_GUIDES,
   ...LOCAL_GUIDES,
   {
     slug: 'battery-or-charging-port',

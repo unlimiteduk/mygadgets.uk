@@ -46,7 +46,7 @@ const FAQS = [
   },
   {
     q: "Do you repair Samsung phones, iPads and other devices?",
-    a: "Yes. Alongside MacBooks, Windows laptops and iPhones, we repair Samsung Galaxy phones, iPads, iMacs, desktop PCs, PlayStation and Xbox consoles. Tell us your model and what has gone wrong.",
+    a: "Yes. Alongside MacBooks, Windows laptops from HP, Dell, Lenovo, ASUS, Acer and MSI, and iPhones, we repair Samsung Galaxy phones, iPads, iMacs, desktop PCs, gaming laptops, gaming desktops, PlayStation and Xbox consoles. Tell us your model and what has gone wrong.",
   },
   {
     q: "Can I post a PS5 for HDMI port repair?",
@@ -100,6 +100,12 @@ export default function Home() {
             <Link to="/repairs/pc/">
               Desktop PC repairs <ArrowRight size={15} />
             </Link>
+            <Link to="/repairs/laptop/gaming-laptop-repair/">
+              Gaming laptop repair <ArrowRight size={15} />
+            </Link>
+            <Link to="/repairs/pc/gaming-pc-repair/">
+              Gaming PC repair <ArrowRight size={15} />
+            </Link>
           </div>
         </section>
         <section className="container-12 lg-section lg-local-grid" id="visit">
@@ -127,7 +133,16 @@ export default function Home() {
             <p className="lg-body">
               Pop into our Whitton High Street shop and speak to the people
               fixing your device. From a quick battery swap to a complex board
-              repair, we’ll talk you through your options.
+              repair, we’ll talk you through your options. Windows machines
+              are on the <Link to="/repairs/laptop/">laptop repair</Link> page,
+              including <Link to="/repairs/laptop/hp/">HP</Link>,{" "}
+              <Link to="/repairs/laptop/dell/">Dell</Link>,{" "}
+              <Link to="/repairs/laptop/lenovo/">Lenovo</Link>,{" "}
+              <Link to="/repairs/laptop/asus/">ASUS</Link>,{" "}
+              <Link to="/repairs/laptop/acer/">Acer</Link> and{" "}
+              <Link to="/repairs/laptop/msi/">MSI</Link>, plus{" "}
+              <Link to="/repairs/laptop/gaming-laptop-repair/">gaming laptops</Link>{" "}
+              and <Link to="/repairs/pc/gaming-pc-repair/">gaming PCs</Link>.
             </p>
             <div className="lg-process">
               <div>

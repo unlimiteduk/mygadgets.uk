@@ -1,5 +1,15 @@
 // Service-area information for one physical workshop in Whitton.
 // No invented jobs, branch locations, travel times or customer statistics.
+/** Linked from every area page. The shop is still the one workshop in Whitton. */
+export const WINDOWS_BRAND_LINKS = [
+  { href: "/repairs/laptop/hp/", label: "HP" },
+  { href: "/repairs/laptop/dell/", label: "Dell" },
+  { href: "/repairs/laptop/lenovo/", label: "Lenovo" },
+  { href: "/repairs/laptop/asus/", label: "ASUS" },
+  { href: "/repairs/laptop/acer/", label: "Acer" },
+  { href: "/repairs/laptop/msi/", label: "MSI" },
+] as const;
+
 export interface Area {
   slug: string;
   name: string;
