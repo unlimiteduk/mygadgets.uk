@@ -120,12 +120,18 @@ export default function DeviceHub() {
         {hub.sections?.map((section) => (
           <div key={section.heading} className="grid-12" style={{ marginBottom: 56 }}>
             <div className="col-span-12 lg:col-span-4">
-              <h2 className="h2" style={{ marginTop: 0, color: 'var(--bench-ink)' }}>{section.heading}</h2>
+              <h2 id={section.id} className="h2" style={{ marginTop: 0, color: 'var(--bench-ink)' }}>{section.heading}</h2>
             </div>
             <div className="col-span-12 lg:col-span-7 lg:col-start-6">
               {section.paragraphs.map((p) => (
                 <p key={p.slice(0, 24)} className="body-copy text-muted" style={{ borderLeft: '1px solid var(--bench-rule)', paddingLeft: 20, marginBlock: 20 }}>{p}</p>
               ))}
+              {section.link ? (
+                <p className="body-copy text-muted" style={{ borderLeft: '1px solid var(--bench-rule)', paddingLeft: 20, marginBlock: 20 }}>
+                  {section.link.before} <Link to={section.link.href}>{section.link.label}</Link>
+                  {section.link.after ? ` ${section.link.after}` : null}
+                </p>
+              ) : null}
             </div>
           </div>
         ))}

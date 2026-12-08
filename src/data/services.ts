@@ -5,6 +5,7 @@
 
 import { CONSOLE_FAULTS } from './console-faults';
 import { EXTRA_HUBS, EXTRA_SERVICES } from './extra-repairs';
+import { GAMING_PC_SERVICE, LAPTOP_BRAND_SERVICES } from './laptop-brands';
 import { LAPTOP_HUB, LAPTOP_SERVICES } from './laptop-repairs';
 import type { PhotoCredit } from './photo-credits';
 import { SITE, warrantyHyphen } from './site';
@@ -35,7 +36,11 @@ export type RepairDevice =
 
 export interface ServiceSection {
   heading: string;
+  /** Fragment id on the device-hub heading. */
+  id?: string;
   paragraphs: string[];
+  /** One text link after the paragraphs, in the same paragraph style. */
+  link?: { before: string; href: string; label: string; after?: string };
 }
 
 export interface RepairLink {
@@ -865,6 +870,8 @@ export const SERVICES: Service[] = [
   },
   ...EXTRA_SERVICES,
   ...LAPTOP_SERVICES,
+  ...LAPTOP_BRAND_SERVICES,
+  GAMING_PC_SERVICE,
   ...CONSOLE_FAULTS,
 ];
 

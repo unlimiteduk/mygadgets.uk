@@ -271,6 +271,7 @@ export const LAPTOP_SERVICES: Service[] = [
       { href: "/repairs/laptop/ssd-upgrade/", label: "Laptop SSD upgrade" },
       { href: "/repairs/laptop/windows-reinstall/", label: "Windows reinstall" },
       { href: "/blog/laptop-slow-or-overheating-windows-laptop-servicing-whitton/", label: "Laptop slow or overheating: what servicing involves" },
+      { href: "/repairs/laptop/gaming-laptop-repair/", label: "Gaming laptop repair" },
       { href: "/repairs/laptop/", label: "All Windows laptop repairs" },
     ],
   },
@@ -470,7 +471,7 @@ export const LAPTOP_HUB: DeviceHub = {
     "Laptop repair in Whitton and Twickenham for HP, Dell, Lenovo, ASUS, Acer and MSI. Free diagnosis at 23 High Street. Call 020 8847 4747.",
   intro: [
     "My Gadgets Whitton is an independent repair shop at 23 High Street, Whitton, Twickenham TW2 7LB. We repair Windows laptops for people in Whitton and Twickenham, and for customers who travel from Hounslow, Isleworth, Feltham, Teddington, Richmond and Hampton. There is one workshop. Diagnosis is free, you get a written quote before work starts, and the repair carries a written 3-month warranty on the part we fitted and the work we did.",
-    "We work on HP Pavilion, Envy, EliteBook, ProBook and Spectre laptops, Dell Inspiron, Latitude, XPS, Vostro and G-series, Lenovo ThinkPad, IdeaPad, Yoga and Legion, ASUS VivoBook, ZenBook, TUF and ROG, Acer Aspire, Swift, Nitro and Predator, and MSI gaming laptops. We are not a partner of those brands and we do not use their logos. If a repair is not sensible on that model, we say so.",
+    "We work on HP Pavilion, Envy, EliteBook, ProBook, Spectre, Victus and OMEN, Dell Inspiron, Latitude, XPS, Vostro, G-series and Alienware, Lenovo ThinkPad, IdeaPad, Yoga and Legion, ASUS VivoBook, ZenBook, TUF and ROG, Acer Aspire, Swift, Nitro and Predator, and MSI Katana, Cyborg, Stealth, Raider, Modern and Prestige. Each brand has its own page, linked below. Gaming laptops and gaming desktop PCs are repaired here too: we diagnose the fault, then we quote the repair. We are not a partner of those brands and we do not use their logos. If a repair is not sensible on that model, we say so.",
     "Screen panels are usually sourced the next working day, and fitting takes about an hour once the panel is here. Batteries, keyboards, charging ports, fan cleaning, RAM, a Windows reinstall and liquid damage are timed after we have seen the machine. We do not promise every fault can be fixed, and we do not promise same-day for those jobs.",
   ],
   links: [
@@ -486,25 +487,54 @@ export const LAPTOP_HUB: DeviceHub = {
     { href: "/repairs/laptop/liquid-damage/", label: "Laptop liquid damage repair" },
     { href: "/repairs/laptop/hinge-repair/", label: "Laptop hinge and casing repair" },
     { href: "/repairs/laptop/data-recovery/", label: "Laptop data recovery" },
+    { href: "/repairs/laptop/hp/", label: "HP laptop repair" },
+    { href: "/repairs/laptop/dell/", label: "Dell laptop repair" },
+    { href: "/repairs/laptop/lenovo/", label: "Lenovo laptop repair" },
+    { href: "/repairs/laptop/asus/", label: "ASUS laptop repair" },
+    { href: "/repairs/laptop/acer/", label: "Acer laptop repair" },
+    { href: "/repairs/laptop/msi/", label: "MSI laptop repair" },
+    { href: "/repairs/laptop/gaming-laptop-repair/", label: "Gaming laptop repair" },
+    { href: "/repairs/pc/gaming-pc-repair/", label: "Gaming PC repair" },
     { href: "/book/", label: "Book a Windows laptop repair" },
   ],
   sections: [
     {
       heading: "HP laptop repair",
+      id: "hp",
+      link: {
+        before: "Pavilion, Envy, EliteBook, ProBook, Spectre, Victus and OMEN are written up on the",
+        href: "/repairs/laptop/hp/",
+        label: "HP laptop repair",
+        after: "page.",
+      },
       paragraphs: [
-        "HP laptops we see most are Pavilion and Envy from home, and ProBook and EliteBook from work. Spectre comes in less often, and the thin chassis means a battery or keyboard is not always a simple swap. Pavilion hinges crack at the plastic mounts. Envy batteries swell. Older Pavilions still have a round DC jack that wobbles. We identify the model from the product sticker, not from the HP badge.",
+        "HP laptops we see most are Pavilion and Envy from home, and ProBook and EliteBook from work. Spectre comes in less often, and the thin chassis means a battery or keyboard is not always a simple swap. Victus and OMEN are the gaming HPs, and they usually come in hot. Pavilion hinges crack at the plastic mounts. Envy batteries swell. Older Pavilions still have a round DC jack that wobbles. We identify the model from the product sticker, not from the HP badge.",
         "Common HP faults on this bench are screens, swollen batteries, keyboards after a spill, loose charging ports, fans packed with dust, and RAM on the ProBook and EliteBook models that still have a slot. A free look tells us which of those yours is. If the part is not worth fitting, we say so before you leave the laptop.",
       ],
     },
     {
       heading: "Dell laptop repair",
+      id: "dell",
+      link: {
+        before: "Inspiron, Latitude, XPS, Vostro, G-series and Alienware are on the",
+        href: "/repairs/laptop/dell/",
+        label: "Dell laptop repair",
+        after: "page.",
+      },
       paragraphs: [
-        "Dell repairs here are mostly Inspiron and Latitude, then XPS, Vostro and the G-series gaming machines. Inspiron lids crack at the hinge. Latitude keyboards and batteries are the work machines. XPS panels and batteries are a different part from a standard 15-inch Inspiron, and some newer XPS memory is soldered. The service tag on the underside is what we order from.",
+        "Dell repairs here are mostly Inspiron and Latitude, then XPS, Vostro, G-series and Alienware. Inspiron lids crack at the hinge. Latitude keyboards and batteries are the work machines. XPS panels and batteries are a different part from a standard 15-inch Inspiron, and some newer XPS memory is soldered. The service tag on the underside is what we order from.",
         "Bring a Dell that will not charge, runs hot, or has a dead keyboard. G-series machines often need fan cleaning rather than a new motherboard. We test the charger before we quote a DC jack. You get the price in the shop after that diagnosis, not from a guess at the series name.",
       ],
     },
     {
       heading: "Lenovo laptop repair",
+      id: "lenovo",
+      link: {
+        before: "ThinkPad, IdeaPad, Yoga and Legion are on the",
+        href: "/repairs/laptop/lenovo/",
+        label: "Lenovo laptop repair",
+        after: "page.",
+      },
       paragraphs: [
         "Lenovo on this bench means ThinkPad, IdeaPad, Yoga and Legion. ThinkPad keyboards are usually their own part, and the TrackPoint comes with them. IdeaPad hinges fail in the plastic the same way a Pavilion does. Yoga touch screens are a different assembly from a non-touch IdeaPad panel. Legion laptops run hot, and the fault is often dust in the fans rather than a dead graphics chip.",
         "A Yoga that has been folded flat and no longer charges may be the USB-C port, the battery, or a hinge that has torn a cable. We do not treat those as one repair. The model number under the laptop, sometimes shown as an MTN, is what we need. Walk in at 23 High Street or send a photo of that sticker.",
@@ -512,6 +542,13 @@ export const LAPTOP_HUB: DeviceHub = {
     },
     {
       heading: "ASUS laptop repair",
+      id: "asus",
+      link: {
+        before: "VivoBook, ZenBook, ROG and TUF are on the",
+        href: "/repairs/laptop/asus/",
+        label: "ASUS laptop repair",
+        after: "page.",
+      },
       paragraphs: [
         "ASUS laptops we repair are VivoBook, ZenBook, TUF and ROG. VivoBook hinges and palm rests crack. ZenBook batteries and keyboards sit in a thin case, so we check whether the repair is sensible before we order a part. TUF and ROG machines are the ones that arrive roaring, usually because the fans and heatsink are full of dust.",
         "A ZenBook that will not charge is often USB-C, not a barrel jack. A TUF that shuts down in a game is usually heat. We clean fans when that is the fault, and we quote thermal paste only if the old paste has failed. We are not an ASUS partner. If the storage is soldered, we will not sell you an SSD that cannot be fitted.",
@@ -519,6 +556,13 @@ export const LAPTOP_HUB: DeviceHub = {
     },
     {
       heading: "Acer laptop repair",
+      id: "acer",
+      link: {
+        before: "Aspire, Swift, Nitro and Predator are on the",
+        href: "/repairs/laptop/acer/",
+        label: "Acer laptop repair",
+        after: "page.",
+      },
       paragraphs: [
         "Acer Aspire, Swift, Nitro and Predator are the ranges we see. Aspire hinges and screens are the everyday jobs. Swift machines are thinner, so a battery or keyboard quote depends on how that model is built. Nitro and Predator are the gaming line: loud fans, hot air, and shutdowns once the heatsink is blocked.",
         "We match Acer screens from the panel part number, the same way we do for HP and Dell. Most screen panels are sourced the next working day and fitted in about an hour. Other Acer repairs are timed after diagnosis. A Predator that only needs fan cleaning should not be quoted as a new screen.",
@@ -526,8 +570,15 @@ export const LAPTOP_HUB: DeviceHub = {
     },
     {
       heading: "MSI gaming laptops",
+      id: "msi",
+      link: {
+        before: "Katana, Cyborg, Stealth, Raider, Modern and Prestige are on the",
+        href: "/repairs/laptop/msi/",
+        label: "MSI laptop repair",
+        after: "page.",
+      },
       paragraphs: [
-        "MSI gaming laptops are a normal part of the bench, not a side note. We repair Katana, Stealth, Raider, Cyborg, Thin, Pulse and the older GF-series machines. They come in from Whitton and Twickenham when the fans scream, the frame rate falls after a few minutes, or the laptop switches off in a game. Dust in the heatsink is the usual reason. A seized fan is the next. We clean the fan and the fins, and we only quote paste when the paste we find has dried out.",
+        "MSI gaming laptops are a normal part of the bench, not a side note. We repair Katana, Stealth, Raider, Cyborg, Thin, Pulse and the older GF-series machines. Modern and Prestige are the thinner MSI laptops, and they are not the same job as a Katana. The gaming machines come in from Whitton and Twickenham when the fans scream, the frame rate falls after a few minutes, or the laptop switches off in a game. Dust in the heatsink is the usual reason. A seized fan is the next. We clean the fan and the fins, and we only quote paste when the paste we find has dried out.",
         "The same MSI machines also need ordinary repairs: a worn battery from being left on a charger, a dead key, a loose DC jack on older models, a USB-C charging fault on newer ones, a RAM upgrade where a slot exists, and liquid damage if a drink went through the keyboard. Not every MSI fault is economical. Some thin Stealth and Thin models are awkward to open, and we will say if a battery or keyboard is not a sensible job.",
         "We are an independent shop. We are not an MSI partner, and we do not fit MSI badges or claim a partnership. Bring the laptop to 23 High Street, Whitton, Twickenham TW2 7LB, or call 020 8847 4747 or WhatsApp 07918 440326. Fan cleaning, batteries, keyboards, RAM, charging ports and liquid damage on MSI are quoted after a free diagnosis, like every other brand on this page.",
       ],

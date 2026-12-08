@@ -821,7 +821,7 @@ export const LOCAL_GUIDES: BlogPost[] = [
   },
   {
     slug: "laptop-screen-cracked-hp-dell-lenovo-twickenham",
-    title: "Laptop screen cracked? HP, Dell & Lenovo screen replacement in Twickenham",
+    title: "HP, Dell & Lenovo screen repair",
     metaDescription:
       "Cracked HP, Dell or Lenovo screen in Twickenham? How to tell a panel from a cable or graphics fault, and what to send the Whitton shop.",
     date: "2026-12-04",

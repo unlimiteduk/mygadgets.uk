@@ -297,7 +297,7 @@ export const EXTRA_SERVICES: Service[] = [
       'Water or a drop, and you care more about the documents than about having the same laptop back',
     ],
     whatWeDo: [
-      'On many Windows laptops the drive comes out. We image it onto fresh media and stop once the files are off. A MacBook is different: the storage is often soldered to the board. Use the MacBook data recovery page for that machine.',
+      'On many Windows laptops the drive comes out. We image it onto fresh media and stop once the files are off. This page is for HP, Dell, Lenovo, ASUS, Acer and MSI, including Pavilion, Inspiron, ThinkPad, VivoBook, Aspire, and gaming machines such as MSI, ROG, Legion, Nitro and OMEN. The badge on the lid is not the drive. We identify the machine from the sticker, then we look at the storage. A MacBook is different: the storage is often soldered to the board. Use the MacBook data recovery page for that machine.',
       'If we cannot recover the files you asked for, you pay nothing, including the assessment. That is the same rule already published for MacBook data recovery, and it applies here too. We would rather lose the job than invoice you for a folder full of nothing.',
       'If Windows was encrypting the drive, we need the BitLocker recovery key from your Microsoft account. Without it the image can still be unreadable. Bring the laptop either way.',
     ],
@@ -336,6 +336,12 @@ export const EXTRA_SERVICES: Service[] = [
     ],
     related: [
       { href: '/repairs/macbook/data-recovery/', label: 'MacBook data recovery' },
+      { href: '/repairs/laptop/hp/', label: 'HP laptop repair' },
+      { href: '/repairs/laptop/dell/', label: 'Dell laptop repair' },
+      { href: '/repairs/laptop/lenovo/', label: 'Lenovo laptop repair' },
+      { href: '/repairs/laptop/asus/', label: 'ASUS laptop repair' },
+      { href: '/repairs/laptop/acer/', label: 'Acer laptop repair' },
+      { href: '/repairs/laptop/msi/', label: 'MSI laptop repair' },
       { href: '/repairs/laptop/ssd-upgrade/', label: 'Laptop SSD upgrade' },
       { href: '/repairs/laptop/liquid-damage/', label: 'Laptop liquid damage repair' },
       { href: '/repairs/laptop/windows-reinstall/', label: 'Windows reinstall' },
@@ -625,7 +631,7 @@ export const EXTRA_HUBS: DeviceHub[] = [
         heading: 'No power and no picture',
         paragraphs: [
           'No power is often the power supply, sometimes the case switch, sometimes the board. We test the supply before we condemn the computer. No picture, with the fans spinning, is a different list: lead, graphics output, memory, then the board. Bring the cable. We have screens in the shop.',
-          'We do not build gaming PCs or sell a menu of graphics cards. If a card has failed, the quote is for that fault. If a replacement does not make sense for the age of the machine, we will say so.',
+          'Gaming desktops, including custom-built towers, are on the gaming PC repair page. We diagnose overheating, no display, crashes and power faults, and we fit an SSD, RAM or a graphics card when the case and the power supply allow it. We do not build a PC from a parts list, and we do not publish graphics-card prices. If a replacement does not make sense for the age of the machine, we will say so.',
         ],
       },
       {
@@ -648,7 +654,7 @@ export const EXTRA_HUBS: DeviceHub[] = [
       },
       {
         q: 'Will you upgrade the graphics card?',
-        a: 'Only as a repair of a failed card, quoted after we have seen the PC. We do not run a gaming-build service and we do not publish card prices.',
+        a: 'We fit or replace a card when the case, the supply and the board allow it, including on a gaming PC. The quote comes after we have seen the machine. We do not publish card prices and we do not build a gaming PC from a parts list.',
       },
       {
         q: 'How do I get a quote?',
@@ -656,6 +662,8 @@ export const EXTRA_HUBS: DeviceHub[] = [
       },
     ],
     links: [
+      { href: '/repairs/pc/gaming-pc-repair/', label: 'Gaming PC repair' },
+      { href: '/repairs/laptop/gaming-laptop-repair/', label: 'Gaming laptop repair' },
       { href: '/repairs/laptop/', label: 'Windows laptop repair', note: 'If it is not a desktop' },
       { href: '/repairs/laptop/ssd-upgrade/', label: 'Laptop SSD upgrade' },
       { href: '/repairs/laptop/data-recovery/', label: 'Laptop data recovery' },

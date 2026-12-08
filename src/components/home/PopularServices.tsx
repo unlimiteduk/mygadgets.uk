@@ -36,6 +36,8 @@ const POPULAR = [
   { category: 'Xbox will not turn on', icon: Power, slug: 'xbox/no-power' },
   { category: 'Xbox Series X restarting', icon: RotateCw, slug: 'xbox/random-restart' },
   { category: 'Laptop screen', icon: Monitor, slug: 'laptop/screen-replacement' },
+  { category: 'Gaming laptop repair', icon: Thermometer, slug: 'laptop/gaming-laptop-repair' },
+  { category: 'Gaming PC repair', icon: Cpu, slug: 'pc/gaming-pc-repair' },
 ] as const;
 
 function priceLine(slug: string) {

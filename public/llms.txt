@@ -17,6 +17,14 @@ The shop also repairs Windows laptops (including motherboards), desktop PCs, Pla
 Priority services:
 - MacBook repair, including screen replacement (quoted after diagnosis), battery replacement, keyboard, logic board, liquid damage, data recovery and SSD upgrades
 - Windows laptop repair for HP, Dell, Lenovo, ASUS, Acer and MSI: screens, batteries, keyboards, charging ports and DC jacks, fan cleaning, RAM, SSD upgrades, Windows reinstall, virus removal, liquid damage and data recovery: https://www.mygadgets.uk/repairs/laptop/
+- HP laptop repair: https://www.mygadgets.uk/repairs/laptop/hp/
+- Dell laptop repair: https://www.mygadgets.uk/repairs/laptop/dell/
+- Lenovo laptop repair: https://www.mygadgets.uk/repairs/laptop/lenovo/
+- ASUS laptop repair: https://www.mygadgets.uk/repairs/laptop/asus/
+- Acer laptop repair: https://www.mygadgets.uk/repairs/laptop/acer/
+- MSI laptop repair: https://www.mygadgets.uk/repairs/laptop/msi/
+- Gaming laptop repair (any fault, free diagnosis): https://www.mygadgets.uk/repairs/laptop/gaming-laptop-repair/
+- Gaming PC repair, including custom-built desktops: https://www.mygadgets.uk/repairs/pc/gaming-pc-repair/
 - Data recovery from MacBooks and laptops; no data, no fee
 - PS5 and Xbox HDMI port repair: quote after diagnosis
 - PS5 HDMI port repair by post from anywhere in the UK, quote confirmed after diagnosis, free return postage: https://www.mygadgets.uk/repairs/playstation/hdmi-port-repair/
@@ -32,6 +40,14 @@ Useful pages:
 - https://www.mygadgets.uk/
 - https://www.mygadgets.uk/repairs/
 - https://www.mygadgets.uk/repairs/laptop/
+- https://www.mygadgets.uk/repairs/laptop/hp/
+- https://www.mygadgets.uk/repairs/laptop/dell/
+- https://www.mygadgets.uk/repairs/laptop/lenovo/
+- https://www.mygadgets.uk/repairs/laptop/asus/
+- https://www.mygadgets.uk/repairs/laptop/acer/
+- https://www.mygadgets.uk/repairs/laptop/msi/
+- https://www.mygadgets.uk/repairs/laptop/gaming-laptop-repair/
+- https://www.mygadgets.uk/repairs/pc/gaming-pc-repair/
 - https://www.mygadgets.uk/repairs/laptop/screen-replacement/
 - https://www.mygadgets.uk/repairs/laptop/battery-replacement/
 - https://www.mygadgets.uk/repairs/laptop/overheating-fan-cleaning/

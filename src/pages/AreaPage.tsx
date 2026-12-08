@@ -5,7 +5,7 @@ import { breadcrumbSchema, faqSchema } from "@/lib/seo-schema";
 import Layout from "@/components/Layout";
 import Crumbs from "@/components/Crumbs";
 import Docket from "@/components/Docket";
-import { getArea } from "@/data/areas";
+import { getArea, WINDOWS_BRAND_LINKS } from "@/data/areas";
 import { docketCode, getService } from "@/data/services";
 import { AREAS_COVERED, SITE } from "@/data/site";
 import ActionRow from "@/components/ActionRow";
@@ -46,6 +46,16 @@ export default function AreaPage() {
               style={{ marginTop: 24, fontSize: "1.0625rem" }}
             >
               {area.intro}
+            </p>
+            <p className="body-copy text-muted" style={{ marginTop: 16 }}>
+              We repair{" "}
+              {WINDOWS_BRAND_LINKS.map((brand, i) => (
+                <span key={brand.href}>
+                  {i === 0 ? null : i === WINDOWS_BRAND_LINKS.length - 1 ? " and " : ", "}
+                  <Link to={brand.href}>{brand.label}</Link>
+                </span>
+              ))}{" "}
+              laptops at the Whitton shop.
             </p>
             {["whitton", "twickenham", "hounslow"].includes(area.slug) && (
               <p className="body-copy text-muted" style={{ marginTop: 16 }}>
