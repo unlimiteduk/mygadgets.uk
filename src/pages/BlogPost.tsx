@@ -30,6 +30,9 @@ function Block({ block }: { block: BlogBlock }) {
   if (block.type === "h2") {
     return <h2 className="h2">{block.text}</h2>;
   }
+  if (block.type === "h3") {
+    return <h3 className="h3">{block.text}</h3>;
+  }
   if (block.type === "figure") {
     return (
       <figure style={{ margin: "28px 0" }}>
@@ -56,15 +59,16 @@ function Block({ block }: { block: BlogBlock }) {
       </figure>
     );
   }
-  if (block.type === "ul") {
+  if (block.type === "ul" || block.type === "ol") {
+    const List = block.type;
     return (
-      <ul>
+      <List>
         {block.items.map((item, i) => (
           <li key={i}>
             <Inline parts={item} />
           </li>
         ))}
-      </ul>
+      </List>
     );
   }
   return (

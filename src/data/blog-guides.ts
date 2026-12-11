@@ -317,13 +317,13 @@ export const LOCAL_GUIDES: BlogPost[] = [
   },
   {
     slug: "ps5-xbox-overheating-shutting-off",
-    title: "Why your PS5 or Xbox is overheating, shutting off or restarting",
+    title: "Why your PS5 or Xbox is overheating, turning off or restarting",
     metaDescription:
-      "PS5 or Xbox overheating, shutting off or restarting? Dust, fans, liquid metal and thermal paste, and how the Whitton shop tells them apart.",
+      "PS5 or Xbox overheating and turning off? Dust, blocked vents, liquid metal and thermal paste, and how the Whitton shop tells a heat shutdown from a restart.",
     date: "2026-11-19",
     author: "The bench",
     excerpt:
-      "A hot case, a fan that screams, a console that dies mid-game, or one that boots itself back to the logo. They are not one repair.",
+      "A hot case, a fan that screams, a console that turns off mid-game, or one that boots itself back to the logo. They are not one repair.",
     coverShot: "Board-level work on the repair bench",
     coverImage: "/images/about-logic-board-macro.webp",
     related: [
@@ -338,13 +338,13 @@ export const LOCAL_GUIDES: BlogPost[] = [
       {
         type: "p",
         text: [
-          "Is your PS5 or Xbox overheating, shutting off in the middle of a game, or restarting itself back to the logo? From the sofa those three feel like the same bad evening. On the bench they are different faults, and a clean only helps when heat is actually the cause. People bring them in from Whitton and Twickenham, and just as often from a closed TV cabinet in Isleworth or a carpet in Hounslow.",
+          "A PS5 or Xbox turns itself off to protect the chip when it overheats. Dust, blocked vents, and worn thermal paste or liquid metal are the usual causes. In the Whitton shop we clean the fan and heatsink, check that the liquid metal or paste still covers the chip, and quote a new fan or board repair only when the inspection shows that is the fault.",
         ],
       },
       {
         type: "p",
         text: [
-          "A protective shutdown after the fan has been roaring is a cooling job. A reboot to the PlayStation logo, or the green Xbox startup screen, is a restart. A console that loses power and stays off, with a case that was never hot, is the supply or the board. If the machine stays on and the television says no signal, that is an HDMI fault, not heat. We will not clean a console and call that the repair when the story does not match.",
+          "Turning off after the fan has been roaring is a cooling job. A reboot to the PlayStation logo, or the green Xbox startup screen, is a restart. A console that loses power and stays off, with a case that was never hot, is the supply or the board. If the machine stays on and the television says no signal, that is an HDMI fault, not heat. We will not clean a console and call that the repair when the story does not match. People bring them in from Whitton and Twickenham, and just as often from a closed TV cabinet in Isleworth or a carpet in Hounslow.",
         ],
       },
       {
@@ -422,6 +422,60 @@ export const LOCAL_GUIDES: BlogPost[] = [
       },
       {
         type: "h2",
+        text: "FAQ",
+      },
+      {
+        type: "h3",
+        text: "Will a PS5 turn off if it overheats?",
+      },
+      {
+        type: "p",
+        text: [
+          "Yes. A PS5 turns off if it overheats, often after a “too hot” warning, so the chip is protected. A Series X, Series S or Xbox One does the same in a match when it cannot shed the heat. A console that was never hot, and then stays off, is not this fault.",
+        ],
+      },
+      {
+        type: "h3",
+        text: "How do I stop my PS5 or Xbox turning off?",
+      },
+      {
+        type: "p",
+        text: [
+          "Give it air first. Take it out of a closed cabinet and off a carpet, and see whether the warning stops. If it still turns off once the case is hot, or the fan screams in a game and is quiet on the home screen, the fan and heatsink need cleaning and the liquid metal or paste needs checking. Do not redo the liquid metal at home. It is conductive, and a spill on the board shorts the console. That is a shop job. Do not post it. For consoles, the only mail-in repair is PS5 HDMI port repair.",
+        ],
+      },
+      {
+        type: "h3",
+        text: "Is it normal for an Xbox to get hot?",
+      },
+      {
+        type: "p",
+        text: [
+          "Warm during a game is normal. A case too hot to rest a hand on, a fan that screams, or a shutdown mid-match is not. Series X, Series S and Xbox One all do this when the vents are blocked or the cooling has failed. Where it sits matters as much as the model.",
+        ],
+      },
+      {
+        type: "h3",
+        text: "How common is PS5 overheating?",
+      },
+      {
+        type: "p",
+        text: [
+          "Dust in the fan and the heatsink is the usual find when a PS5 comes in hot, especially from a closed cabinet or a carpet. We do not keep a percentage. Liquid metal that has pumped out or dried, and a fan that no longer reaches the speed the board asks for, are the less common jobs. The quote names which one it is.",
+        ],
+      },
+      {
+        type: "h3",
+        text: "Does Xbox use liquid metal?",
+      },
+      {
+        type: "p",
+        text: [
+          "A Series X does, on the processor, as a PS5 does. Series S and Xbox One use thermal paste, and dried paste is a different line on the quote. We check that the metal still covers the chip. A new fan on its own will not fix a Series X whose liquid metal has failed.",
+        ],
+      },
+      {
+        type: "h2",
         text: "Bring the console to the shop",
       },
       {
@@ -468,6 +522,48 @@ export const LOCAL_GUIDES: BlogPost[] = [
       },
       {
         type: "h2",
+        text: "Why won't my MacBook charge?",
+      },
+      {
+        type: "p",
+        text: [
+          "A MacBook that is plugged in and still not charging is usually the cable, a charger without enough wattage, one dead USB-C port, Optimised Battery Charging holding the battery, or the charging circuit on the logic board. Try them in that order.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "Use another USB-C port if the MacBook has more than one, and use a charger with enough wattage for that model. A phone charger often will not wake it. If a second port and the charger that came with the MacBook, or another charger meant for it, start the charge, the first port or the weak adapter is the fault. Bring the charger you actually use. We test the charger, the port and the battery free, and you only pay for what is faulty.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "On a MacBook with MagSafe, the light on the connector is the status. Amber means the battery is charging. Green means it is charged. No light means the connector is not seated, or the MacBook is not taking a charge. USB-C-only models have no MagSafe light. On those, the battery menu is the status.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "Optimised Battery Charging can hold the battery at about 80 percent while the lead is plugged in. The battery menu says charging is on hold. That is the usual reason a Mac battery is not charging when it is plugged in, and it is not a failed port. If the percentage is stuck and the menu does not mention the hold, the charger and the port are next.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "On an Intel MacBook, an SMC reset can clear a charging state that a normal restart leaves behind. Shut the Mac down. On a model with the Apple T2 chip, hold the power button for 10 seconds, release it, wait a few seconds, then press power. On an older Intel MacBook with a built-in battery and no T2 chip, shut it down and hold the left Shift, Control and Option keys with the power button for 10 seconds, then release them all and press power. Apple silicon MacBooks have no SMC. Do not use that key combination on an M-series machine. Shut it down, connect a suitable charger, wait a few seconds, and press power.",
+        ],
+      },
+      {
+        type: "p",
+        text: [
+          "If another port and a charger with enough wattage still will not charge, and Optimised Battery Charging is not holding the battery, the fault usually points to the logic board: a USB-C charging controller, a fuse, or a part on the power rails. ",
+          link("Logic board repair", "/repairs/macbook/logic-board-repair/"),
+          " is component-level work under the microscope, not an automatic new board. That board repair can be posted from anywhere in the UK. Call 020 8847 4747 or WhatsApp 07918 440326 before you send it to 23 High Street, Whitton, Twickenham TW2 7LB. Diagnosis is free, and return postage is confirmed with the quote. A battery or a port we can test at the counter is a visit to the Whitton shop, not a postal job.",
+        ],
+      },
+      {
+        type: "h2",
         text: "What the symptom usually means",
       },
       {
@@ -495,7 +591,7 @@ export const LOCAL_GUIDES: BlogPost[] = [
       {
         type: "ul",
         items: [
-          ["Try one charger and cable you trust, then stop. Repeated plugging tells us less than one test on the bench."],
+          ["Try the charger that came with the MacBook in another USB-C port, if it has one. Then stop. A phone charger is not a fair test, and swapping leads all evening tells us less than one test on the bench."],
           ["Bring the charger you actually use, MagSafe or USB-C. We test the charger, the port and the battery free, and you only pay for what is faulty."],
           ["If the case is swelling or the trackpad is stiff, stop charging it and bring it in."],
           [
@@ -714,7 +810,7 @@ export const LOCAL_GUIDES: BlogPost[] = [
       {
         type: "p",
         text: [
-          "Is your laptop screen cracked, flickering, or lined, and are you deciding whether to repair it or replace the computer? A crack or a picture that flashes when you move the lid does not, on its own, mean the machine is finished. We see them from Whitton and Twickenham, and from Hounslow, Feltham and Hampton. The first job is to find out whether you are looking at the panel, the cable, or a fault that only looks like a screen.",
+          "Yes, in most cases. A cracked or flickering laptop screen can be repaired: a matched panel on a Windows laptop, the whole lid on an M-series MacBook, or the panel alone on a 2016 to 2019 MacBook where that is the sensible repair. Most Windows panels arrive the next working day, and fitting is about an hour. If you are in before midday and the assembly for a common MacBook is on the shelf, you collect the same afternoon. Rarer lids take one working day to source. A crack, or a picture that flashes when you move the lid, does not on its own mean the computer is finished. We see them from Whitton and Twickenham, and from Hounslow, Feltham and Hampton. The first job is to find out whether you are looking at the panel, the cable, or a fault that only looks like a screen.",
         ],
       },
       {
@@ -807,6 +903,30 @@ export const LOCAL_GUIDES: BlogPost[] = [
         type: "p",
         text: [
           "Repair the screen when the rest of the computer still earns its place: it runs, the keyboard is sound, and the battery is not swollen. Have the other conversation when the repair starts to approach the value of a machine you would actually want. On a MacBook we can show you a refurbished one from the shop rather than fitting a lid to a tired machine.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "FAQ",
+      },
+      {
+        type: "h3",
+        text: "Can a laptop screen crack on its own?",
+      },
+      {
+        type: "p",
+        text: [
+          "Yes. It does not always take a drop. A pen or a cable shut in the lid can crack the panel, and hinge mounts that have sheared twist it a little more every time you open the lid. Stop opening a lid that creaks, cracks or separates. A new panel in a lid that still twists will crack again, which is why we look at the hinge before quoting the screen.",
+        ],
+      },
+      {
+        type: "h3",
+        text: "Can you replace a laptop screen?",
+      },
+      {
+        type: "p",
+        text: [
+          "Yes. On a Dell, HP, Lenovo, ASUS, Acer or MSI we match the panel to the part number on the back of yours, not the size on the box. A MacBook screen on an M-series machine is the whole lid. On 2016 to 2019 models we can replace the panel alone where that is the sensible repair. There is no single price. The quote follows the part, and the warranty on the panel and the fitting is the written 3 months.",
         ],
       },
       {
