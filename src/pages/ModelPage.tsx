@@ -62,6 +62,15 @@ export default function ModelPage() {
             <p className="mono" style={{ color: "#6B7280", marginTop: 14 }}>
               {model.identifier} · {model.year}
             </p>
+            {model.relatedModel && getModel(model.relatedModel.slug) ? (
+              <p className="body-copy text-muted" style={{ marginTop: 16 }}>
+                {model.relatedModel.lead}{" "}
+                <Link to={`/repairs/models/${model.relatedModel.slug}/`}>
+                  {getModel(model.relatedModel.slug)?.name}
+                </Link>
+                .
+              </p>
+            ) : null}
           </div>
           <div className="col-span-12 lg:col-span-4 lg:col-start-9">
             <Docket

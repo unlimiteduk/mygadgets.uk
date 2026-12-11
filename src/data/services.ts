@@ -3,6 +3,7 @@
 // Repair prices are provided in store after inspection.
 // ------------------------------------------------------------------
 
+import { MACBOOK_COVERAGE, type MacBookCoverage } from './macbook-coverage';
 import { CONSOLE_FAULTS } from './console-faults';
 import { EXTRA_HUBS, EXTRA_SERVICES } from './extra-repairs';
 import { GAMING_PC_SERVICE, LAPTOP_BRAND_SERVICES } from './laptop-brands';
@@ -107,6 +108,8 @@ export interface DeviceHub {
   sections?: ServiceSection[];
   faqs?: Faq[];
   links?: RepairLink[];
+  /** Grouped model index. The MacBook hub uses it for the A-number table. */
+  coverage?: MacBookCoverage;
 }
 
 export const SERVICES: Service[] = [
@@ -144,6 +147,10 @@ export const SERVICES: Service[] = [
       { model: 'MacBook Pro 13" M1 (A2338)', modelSlug: 'macbook-pro-13-m1-a2338', part: 'OEM-pull assembly', price: "Quote", turnaround: '2–4 hrs' },
       { model: 'MacBook Pro 14" M3 (A2918)', modelSlug: 'macbook-pro-14-m3-a2918', part: 'OEM-pull assembly', price: "Quote", turnaround: 'Same day' },
       { model: 'MacBook Air 13" (A1466, 2017)', modelSlug: 'macbook-air-13-a1466', part: 'Aftermarket premium', price: "Quote", turnaround: '2–4 hrs' },
+      { model: 'MacBook Air 15" M2 (A2941)', modelSlug: 'macbook-air-15-m2-a2941', part: 'Liquid Retina assembly', price: "Quote", turnaround: '2–4 hrs' },
+      { model: 'MacBook Pro 14" M4 (A3112)', modelSlug: 'macbook-pro-14-m4-a3112', part: 'Liquid Retina XDR assembly', price: "Quote", turnaround: '2–4 hrs' },
+      { model: 'MacBook Air 13" Retina (A1932)', modelSlug: 'macbook-air-13-retina-a1932', part: 'OEM-pull assembly', price: "Quote", turnaround: '2–4 hrs' },
+      { model: 'MacBook Pro 13" Touch Bar (A1706)', modelSlug: 'macbook-pro-13-touch-bar-a1706', part: 'OEM-pull assembly', price: "Quote", turnaround: '2–4 hrs' },
     ],
     faqs: [
       { q: 'How much is a MacBook Air M1 screen replacement?', a: "Prices are confirmed in store after we inspect your device." },
@@ -186,6 +193,9 @@ export const SERVICES: Service[] = [
       { model: 'MacBook Pro 13" M1 (A2338)', modelSlug: 'macbook-pro-13-m1-a2338', part: 'Genuine-spec cell', price: "Quote", turnaround: '60–90 mins' },
       { model: 'MacBook Pro 16" (A2141, 2019)', modelSlug: 'macbook-pro-16-a2141', part: 'Genuine-spec cell', price: "Quote", turnaround: 'Same day' },
       { model: 'MacBook Air 13" (A1466, 2017)', modelSlug: 'macbook-air-13-a1466', part: 'Genuine-spec cell', price: "Quote", turnaround: '60 mins' },
+      { model: 'MacBook Air 15" M4 (A3241)', modelSlug: 'macbook-air-15-m4-a3241', part: 'Genuine-spec cell', price: "Quote", turnaround: '60–90 mins' },
+      { model: 'MacBook Pro 16" M3 (A2991)', modelSlug: 'macbook-pro-16-m3-pro-a2991', part: 'Genuine-spec cell', price: "Quote", turnaround: '2 hrs' },
+      { model: 'MacBook Pro 15" Retina (A1398)', modelSlug: 'macbook-pro-15-retina-a1398', part: 'Genuine-spec cell', price: "Quote", turnaround: '60–90 mins' },
     ],
     faqs: [
       { q: 'How do I know it is the battery and not the charger?', a: 'Bring both in. We test the charger, the port and the battery at the counter — free — and you only pay for what is actually faulty.' },
@@ -227,6 +237,8 @@ export const SERVICES: Service[] = [
       { model: 'MacBook Air 13" M1 (A2337)', modelSlug: 'macbook-air-m1-a2337', part: 'Top case with keyboard', price: "Quote", turnaround: 'Same day' },
       { model: 'MacBook Pro 13" (A1708, 2017)', modelSlug: 'macbook-pro-13-a1708', part: 'Keyboard, scissor', price: "Quote", turnaround: '1–2 days' },
       { model: 'MacBook Pro 15" (A1990, 2019)', modelSlug: 'macbook-pro-15-a1990', part: 'Top case with keyboard', price: "Quote", turnaround: '1–2 days' },
+      { model: 'MacBook Air 13" Retina (A1932)', modelSlug: 'macbook-air-13-retina-a1932', part: 'Butterfly top case', price: "Quote", turnaround: '1–2 days' },
+      { model: 'MacBook Pro 13" (2020, A2289)', modelSlug: 'macbook-pro-13-2020-intel-a2289', part: 'Scissor top case', price: "Quote", turnaround: '1–2 days' },
     ],
     faqs: [
       { q: 'Can you fix one stuck key, or is it the whole keyboard?', a: "Often one key. We only quote a full keyboard when the mechanism or cable is actually dead." },
@@ -265,7 +277,7 @@ export const SERVICES: Service[] = [
       {
         heading: 'Every MacBook model, Intel and Apple silicon',
         paragraphs: [
-          'We repair MacBook Air and MacBook Pro logic boards across the range, from older Intel machines to M1, M2 and M3 models. Models we see on the bench include the A1466, A1708, A1990, A2141, A2179, A2337, A2338, A2442, A2485, A2681, A2918 and A3113. The A-number is printed on the underside of the machine.',
+          'We repair MacBook Air, MacBook Pro and 12-inch MacBook logic boards from the 2012 models through the 2026 M5 Air and MacBook Pro. The A-number is engraved on the underside. The full list, grouped by Air, Pro and Intel, is on the MacBook repair page.',
           'We have been repairing MacBooks for 20 years. The shop itself has been at 23 High Street since January 2013. Windows laptop motherboards are repaired on the same bench when the fault is on the board.',
         ],
       },
@@ -301,7 +313,7 @@ export const SERVICES: Service[] = [
       { q: 'How long does board repair take?', a: 'Two to five working days depending on the fault. We give you a firm quote after the bench diagnosis, usually within 24 hours of drop-off.' },
       { q: 'Is it worth repairing an older machine?', a: 'We will tell you honestly. If the repair approaches the value of a good refurbished replacement, we say so — and can quote you one from the shop shelf.' },
       { q: 'Can I post my MacBook for logic board repair?', a: 'Yes, from anywhere in the UK. Call 020 8847 4747 or WhatsApp 07918 440326 first, then post it to 23 High Street, Whitton, Twickenham TW2 7LB with your name, phone number and a note of the fault. Diagnosis is free and you approve a written quote before any work. Return postage is confirmed with that quote.' },
-      { q: 'Which MacBook models do you repair at board level?', a: 'MacBook Air and MacBook Pro, Intel and Apple silicon, including M1, M2 and M3 models. Tell us the A-number on the base and we will confirm.' },
+      { q: 'Which MacBook models do you repair at board level?', a: 'MacBook Air, MacBook Pro and the 12-inch MacBook, from 2012 through the 2026 M5 models. Tell us the A-number on the base and we will confirm.' },
       { q: 'My MacBook will not charge over USB-C. Is that the board?', a: 'Often, yes. Try a known-good charger and cable first. If it still will not charge, the usual causes are the USB-C controller, a fuse or a power-rail component on the logic board. Those are component-level repairs, not a new board.' },
       { q: 'How long have you been repairing MacBooks?', a: '20 years. Board-level work is done on our own bench at 23 High Street, Whitton, not sent away.' },
     ],
@@ -310,6 +322,7 @@ export const SERVICES: Service[] = [
       { href: '/repairs/macbook/data-recovery/', label: 'MacBook data recovery' },
       { href: '/repairs/models/macbook-pro-13-m1-a2338/', label: 'MacBook Pro 13" M1 (A2338)' },
       { href: '/repairs/models/macbook-air-m1-a2337/', label: 'MacBook Air 13" M1 (A2337)' },
+      { href: '/repairs/macbook/#a-numbers', label: 'MacBook models by A-number' },
       { href: '/repairs/laptop/', label: 'Windows laptop repair' },
     ],
   },
@@ -407,9 +420,9 @@ export const SERVICES: Service[] = [
       'An older Intel MacBook that feels done but is not',
     ],
     whatWeDo: [
-      'On serviceable models — most 2012–2017 machines — an SSD and a RAM lift transform the machine for a fraction of a replacement.',
+      'On models with a removable drive — the 2012 unibody Pro, the 2012–2017 non-Retina Air, the 2012–2015 Retina Pro, the 2016–2017 13-inch without Touch Bar, the 2016–2017 15-inch, and the 2019 16-inch — an SSD changes the machine. RAM slots are the 2012 unibody only.',
       'We clone your existing drive sector-for-sector, so the machine comes back exactly as it was, only faster. Nothing to reinstall, nothing to set up.',
-      'Honest line: Apple-silicon MacBooks (M1 onward) have soldered storage and memory. They cannot be upgraded, by us or anyone. If that is your machine we will tell you straight and, if it helps, quote a refurb with more headroom.',
+      'Honest line: Apple silicon MacBooks, from the M1 through the M5 models, have soldered storage and memory. They cannot be upgraded, by us or anyone. If that is your machine we will tell you straight and, if it helps, quote a refurb with more headroom.',
     ],
     parts: 'NVMe drives from named manufacturers with proper adapters where the Apple connector requires one. No white-label drives.',
     warranty: '3 months on drive and fitting. The drive manufacturer warranty passes to you.',
@@ -421,8 +434,8 @@ export const SERVICES: Service[] = [
       { model: 'RAM 8GB → 16GB (serviceable models)', part: 'Matched SODIMM', price: "Quote", turnaround: 'Same day' },
     ],
     faqs: [
-      { q: 'Can my M1/M2/M3 MacBook get more storage?', a: 'No — storage and memory are soldered on Apple silicon. Anyone claiming otherwise is mistaken. We can move you to a refurb with more storage and take yours in part-exchange.' },
-      { q: 'Which MacBooks can be upgraded?', a: 'Roughly 2012–2017 models, plus the 2018–2020 Intel Airs and Pros for SSD only. Bring the serial or the model identifier and we will tell you at the counter.' },
+      { q: 'Can my M1, M2, M3, M4 or M5 MacBook get more storage?', a: 'Storage and memory are soldered on Apple silicon, from the M1 through the M5. We can move you to a refurb with more storage and take yours in part-exchange.' },
+      { q: 'Which MacBooks can be upgraded?', a: 'A removable SSD is the 2012 unibody Pro, the 2012–2017 non-Retina Air, the 2012–2015 Retina Pro, the 2016–2017 13-inch without Touch Bar, the 2016–2017 15-inch Touch Bar, and the 2019 16-inch. RAM slots are the 2012 unibody. The 12-inch MacBook, the 2016–2019 Touch Bar 13-inch, the 2018–2020 Air, the 2018–2019 15-inch and the 2020 13-inch Pro have soldered storage. Bring the A-number and we will tell you at the counter.' },
       { q: 'Will I lose anything in the swap?', a: 'No. We clone the old drive completely and verify the clone boots before the old drive comes out.' },
       { q: 'Is it worth it on a 2015 machine?', a: "If the screen hinges and battery are also tired, we will tell you honestly and show you a refurb instead." },
     ],
@@ -888,11 +901,16 @@ export const DEVICE_HUBS: DeviceHub[] = [
   {
     slug: 'macbook',
     label: 'MacBook',
-    blurb: 'Screens, batteries, keyboards, logic boards, liquid damage, data recovery and upgrades.',
+    blurb: 'Screens, batteries, keyboards and logic boards for MacBook Air, MacBook Pro and the 12-inch MacBook, 2012 to 2026.',
     title: 'MacBook repair in Whitton, Twickenham',
     h1: 'MacBook repair in Whitton, Twickenham',
     metaDescription:
-      "MacBook repair at 23 High Street, Whitton, Twickenham. Screens, batteries, SSD upgrades and data recovery. Free diagnosis and a written quote before work starts.",
+      "MacBook Air, Pro and 12-inch MacBook repair in Whitton, Twickenham, from 2012 to the 2026 M5 models. Free diagnosis at 23 High Street, TW2 7LB.",
+    intro: [
+      "My Gadgets Whitton repairs every MacBook Air, MacBook Pro and 12-inch MacBook from 2012 through to the latest 2026 M5 models. That is the Apple silicon Air and Pro, including the M4 and M5, and the Intel machines from the 2012 unibody through the 2020 13-inch Pro. The shop is at 23 High Street, Whitton, Twickenham TW2 7LB.",
+      "People bring MacBooks in from Whitton, Twickenham, Hounslow, Richmond, Isleworth, Feltham, Teddington and the rest of West London. Diagnosis is free. You get a written quote before any work starts, and the repair carries a written 3-month warranty on the part we fitted and the work we did. Call 020 8847 4747 or WhatsApp 07918 440326.",
+    ],
+    coverage: MACBOOK_COVERAGE,
     faqs: [
       {
         q: 'How much does MacBook repair cost in Twickenham?',
@@ -915,8 +933,20 @@ export const DEVICE_HUBS: DeviceHub[] = [
         a: 'Every MacBook repair has a written 3-month warranty on the part we fitted and the work we did. New physical damage after the repair is not covered. Full terms are on the warranty page.',
       },
       {
-        q: 'Can you upgrade the SSD on an M1, M2 or M3 MacBook?',
-        a: 'No. Storage and memory are soldered on Apple silicon, so they cannot be upgraded by us or anyone else. On serviceable older Intel MacBooks we can fit an SSD or extra RAM, clone your drive, and have it back the same day. If an upgrade is not possible, we can show you a refurbished MacBook with more storage instead.',
+        q: 'Can you upgrade the SSD on an Apple silicon MacBook?',
+        a: 'Storage and memory are soldered from the M1 through the M5, so they cannot be upgraded by us or anyone else. On Intel MacBooks with a removable drive we can fit an SSD, and on the 2012 unibody we can fit RAM, then clone your drive. If an upgrade is not possible, we can show you a refurbished MacBook with more storage instead.',
+      },
+      {
+        q: 'Which MacBook models do you repair?',
+        a: 'Every MacBook Air, MacBook Pro and 12-inch MacBook from 2012 to the 2026 M5 models. The A-number table on this page lists them. Match the engraving on the bottom case, then open the model page where we have written one.',
+      },
+      {
+        q: 'How do I find the A-number?',
+        a: 'It is engraved on the underside, in the regulatory text near the hinge. It starts with A. About This Mac shows the chip, which you need when two years share a number: the 13-inch Pro M1 (2020) and M2 (2022) are both A2338.',
+      },
+      {
+        q: 'Do you repair the 12-inch MacBook and the 2012 unibody Pro?',
+        a: 'Yes. The 12-inch MacBook is A1534 (2015–2017), with one USB-C port that does both charging and data. The 11-inch Air is A1465. The 2012 13-inch unibody is A1278 and the 2012 15-inch unibody is A1286, both with upgradeable memory and a 2.5-inch drive. Bring the machine to 23 High Street and we quote it on the bench. Those four do not have a separate page.',
       },
       {
         q: 'Do you repair liquid-damaged MacBooks?',
