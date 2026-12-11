@@ -9,8 +9,10 @@ export type BlogInline = string | { text: string; to: string };
 
 export type BlogBlock =
   | { type: "h2"; text: string }
+  | { type: "h3"; text: string }
   | { type: "p"; text: BlogInline[] }
   | { type: "ul"; items: BlogInline[][] }
+  | { type: "ol"; items: BlogInline[][] }
   | {
       type: "figure";
       src: string;
@@ -56,12 +58,88 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: "Two of our most common bookings look identical from the outside. Here's the two-minute check that tells them apart.",
     coverShot: 'Close-up — phone connected to a cable on the bench, multimeter reading visible',
     coverImage: '/images/blog-battery-or-charging-port.webp',
-    bodyParagraphs: [
-      "\"My phone won't charge\" and \"my battery is dying fast\" get booked in as the same problem more often than you'd think — and they're not. One is a worn cell, the other is a dirty or damaged connector, and mixing them up means paying for the wrong fix.",
-      'The quickest test: plug in a cable you know works, and wiggle it gently at the connector while watching the charging icon. If charging starts and stops as you move the cable, that points to the port — often just pocket lint packed into the connector, which we clear for free before quoting anything else.',
-      "If the phone charges fine overnight but is dead again by mid-afternoon on a day you used to get through easily, that's a battery health issue, not a port issue. Check Settings → Battery on iPhone, or Settings → Battery on Android, for a health percentage — under 80% and it's normally time.",
-      'Swollen battery is the one to stop and act on immediately: if the screen is lifting slightly at one edge, or the back case bulges, stop charging it and bring it in. That is not a "wait and see" fault.',
-      "Both fixes are usually 20 to 60 minutes on the bench, and we always test which one it actually is before quoting — a port clean or replacement is a very different job to a battery swap, and we'd rather tell you that up front than guess.",
+    blocks: [
+      {
+        type: 'p',
+        text: [
+          '"My phone won\'t charge" and "my battery is dying fast" get booked in as the same problem more often than you\'d think — and they\'re not. One is a worn cell, the other is a dirty or damaged connector, and mixing them up means paying for the wrong fix.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'How to tell a worn battery from a damaged port',
+      },
+      {
+        type: 'h3',
+        text: 'The cable wiggle test',
+      },
+      {
+        type: 'p',
+        text: [
+          'The quickest test: plug in a cable you know works, and wiggle it gently at the connector while watching the charging icon. If charging starts and stops as you move the cable, that points to the port — often just pocket lint packed into the connector, which we clear for free before quoting anything else.',
+        ],
+      },
+      {
+        type: 'h3',
+        text: 'When it is the battery',
+      },
+      {
+        type: 'p',
+        text: [
+          "If the phone charges fine overnight but is dead again by mid-afternoon on a day you used to get through easily, that's a battery health issue, not a port issue. Check Settings → Battery on iPhone, or Settings → Battery on Android, for a health percentage — under 80% and it's normally time.",
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'How to tell if your charging port is damaged',
+      },
+      {
+        type: 'p',
+        text: [
+          'Work through these six checks in order. They apply to a phone and to a laptop. Stop when one of them already explains the fault.',
+        ],
+      },
+      {
+        type: 'ol',
+        items: [
+          ['Try a different cable and a charger you know works. A frayed lead or a tired adapter looks exactly like a dead port.'],
+          ['Wiggle the plug gently at the connector and watch the charging icon. If charging starts and stops as the cable moves, the port is the suspect, not the cell.'],
+          ['Shine a torch into the socket. Look for lint packed at the back, corrosion, or pins that are bent.'],
+          ['Check how the plug feels. If it is loose, falls out, or only charges when you hold it at one angle, the port is worn or the socket is damaged.'],
+          ['Look for a liquid-detected warning. On an iPhone that message means moisture in the connector, and charging stays off until it clears.'],
+          ['On a phone, check whether wireless charging works when the cable does not. Wireless uses a different circuit, so a phone that charges on a pad and refuses the lead is almost always the cable or the port. A laptop does not have this test.'],
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'A swollen battery',
+      },
+      {
+        type: 'p',
+        text: [
+          'Swollen battery is the one to stop and act on immediately: if the screen is lifting slightly at one edge, or the back case bulges, stop charging it and bring it in. That is not a "wait and see" fault.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'What we do on the bench',
+      },
+      {
+        type: 'p',
+        text: [
+          "Both fixes are usually 20 to 60 minutes on the bench, and we always test which one it actually is before quoting — a port clean or replacement is a very different job to a battery swap, and we'd rather tell you that up front than guess.",
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          'If the checks point to the connector, an iPhone is on the ',
+          { text: 'iPhone charging port repair', to: '/repairs/iphone/charging-port-repair/' },
+          ' page, and a Windows laptop jack or USB-C port is on the ',
+          { text: 'laptop charging port repair', to: '/repairs/laptop/charging-port-repair/' },
+          ' page. We still confirm it on the bench before any work.',
+        ],
+      },
     ],
   },
   {
