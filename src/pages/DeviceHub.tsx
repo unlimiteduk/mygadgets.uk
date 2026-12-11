@@ -136,12 +136,63 @@ export default function DeviceHub() {
           </div>
         ))}
 
+        {hub.coverage && (
+          <div style={{ marginBottom: 72 }}>
+            <div className="grid-12" style={{ marginBottom: 28 }}>
+              <div className="col-span-12 lg:col-span-4">
+                <h2 id={hub.coverage.id} className="h2" style={{ marginTop: 0, color: 'var(--bench-ink)' }}>{hub.coverage.heading}</h2>
+              </div>
+              <div className="col-span-12 lg:col-span-7 lg:col-start-6">
+                {hub.coverage.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 24)} className="body-copy text-muted" style={{ borderLeft: '1px solid var(--bench-rule)', paddingLeft: 20, marginBlock: 20 }}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+            {hub.coverage.groups.map((group) => (
+              <div key={group.id} style={{ marginBottom: 36 }}>
+                <h3 id={group.id} className="h3" style={{ marginTop: 0, color: 'var(--bench-ink)' }}>{group.heading}</h3>
+                <p className="text-muted" style={{ marginTop: 8 }}>{group.intro}</p>
+                <div className="panel" style={{ overflowX: 'auto', marginTop: 16 }}>
+                  <table className="price-table">
+                    <thead>
+                      <tr>
+                        <th>Model</th>
+                        <th>A-number</th>
+                        <th>Years</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {group.rows.map((row) => (
+                        <tr key={`${group.id}-${row.identifier}-${row.years}`}>
+                          <td style={{ color: 'var(--bench-ink)', fontWeight: 500 }}>
+                            {row.slug ? <Link to={`/repairs/models/${row.slug}/`}>{row.name}</Link> : row.name}
+                          </td>
+                          <td className="num" style={{ color: '#6B7280' }}>{row.identifier}</td>
+                          <td className="num" style={{ color: '#6B7280' }}>{row.years}</td>
+                          <td style={{ textAlign: 'right' }}>
+                            {row.slug ? (
+                              <Link to={`/repairs/models/${row.slug}/`} className="small mono" style={{ color: '#6B7280' }}>Repairs →</Link>
+                            ) : (
+                              <span className="small mono" style={{ color: '#6B7280' }}>Quoted in shop</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
         {deviceModels.length > 0 && (
           <Reveal>
             <div className="grid-12">
               <div className="col-span-12 lg:col-span-4">
                 <h2 className="h2" style={{ marginTop: 0, color: 'var(--bench-ink)' }}>By model</h2>
-                <p className="text-muted">Repair options for your exact model. Prices are provided in store after inspection.</p>
+                <p className="text-muted">{hub.coverage ? 'Every dedicated model page, with the faults we see on that machine. The price is confirmed in store.' : 'Repair options for your exact model. Prices are provided in store after inspection.'}</p>
               </div>
               <div className="col-span-12 lg:col-span-7 lg:col-start-6">
                 <div className="link-list">

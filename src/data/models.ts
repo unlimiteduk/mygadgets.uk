@@ -4,6 +4,7 @@
 // maintains prices here — no developer needed.
 // ------------------------------------------------------------------
 
+import { MACBOOK_MODELS } from "./macbook-models";
 import { SITE } from "./site";
 
 export interface ModelFault {
@@ -17,13 +18,16 @@ export interface Model {
   slug: string;
   name: string;
   identifier: string;
-  year: number;
+  /** A single year, or a span such as 2016–2019 when one A-number covers several. */
+  year: number | string;
   device: 'iPhone' | 'MacBook' | 'iPad' | 'Galaxy';
   faults: ModelFault[];
   partGrades: string;
   warranty: string;
   tradeIn: string; // indicative buy price, honest framing
   faqs: { q: string; a: string }[];
+  /** Cross-link when two repaired models share an A-number or are easy to mix up. */
+  relatedModel?: { slug: string; lead: string };
 }
 
 const W1 = SITE.repairsWarranty;
@@ -259,6 +263,7 @@ export const MODELS: Model[] = [
     partGrades: 'Aftermarket premium panels; named-brand NVMe drives', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
       { q: 'Is a 2017 MacBook Air worth fixing?', a: "We will tell you honestly if your money is better spent on a refurb M1." },
+      { q: 'Does this page cover the earlier 13-inch Air?', a: 'A1466 is the 13-inch non-Retina Air from mid-2012 through 2017. It charges on MagSafe 2, the panel is 1440×900, and the SSD is a removable blade. The 11-inch Air from those years is A1465, which we repair on the same bench and quote from the MacBook page.' },
     ],
   },
   {
@@ -271,10 +276,12 @@ export const MODELS: Model[] = [
     partGrades: 'OEM-pull display assemblies', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
       { q: 'Intel MacBook Air 2020 screen price?', a: "Prices are confirmed in store after we inspect your device. The Intel Air shares its display with the M1 — parts are never a problem." },
+      { q: 'Is A2179 the Retina Air from 2018?', a: 'A2179 is the 2020 Intel Air, with the scissor Magic Keyboard and two Thunderbolt 3 ports. The 2018–2019 Retina Air is A1932, and that one still has the butterfly keyboard. Both charge over USB-C, and on both the storage is soldered.' },
     ],
   },
   {
     slug: 'macbook-pro-13-m1-a2338', name: 'MacBook Pro 13" M1', identifier: 'A2338', year: 2020, device: 'MacBook',
+    relatedModel: { slug: 'macbook-pro-13-m2-a2338', lead: 'A2338 is also stamped on the 2022 13-inch Pro. About This Mac shows the chip. The M2 repair page is' },
     faults: [
       { label: 'Screen (OEM-pull assembly)', price: "Quote", turnaround: '2–4 hrs', serviceSlug: 'macbook/screen-replacement' },
       { label: 'Battery', price: "Quote", turnaround: '60–90 mins', serviceSlug: 'macbook/battery-replacement' },
@@ -284,10 +291,12 @@ export const MODELS: Model[] = [
     partGrades: 'OEM-pull display assemblies, graded A', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
       { q: 'MacBook Pro M1 screen replacement?', a: "Prices are confirmed in store after we inspect your device." },
+      { q: 'My 13-inch Pro says A2338. Is it an M1 or an M2?', a: 'Open the Apple menu and choose About This Mac. The 2020 machine is M1. The 2022 machine is M2. They share the A-number, the Touch Bar and the two Thunderbolt ports, and each has its own repair page.' },
     ],
   },
   {
     slug: 'macbook-pro-14-m3-a2918', name: 'MacBook Pro 14" M3', identifier: 'A2918', year: 2023, device: 'MacBook',
+    relatedModel: { slug: 'macbook-pro-14-m3-pro-a2992', lead: 'A2918 is the base M3. The 14-inch M3 Pro and M3 Max are A2992. That repair page is' },
     faults: [
       { label: 'Screen (OEM-pull assembly)', price: "Quote", turnaround: 'Same day', serviceSlug: 'macbook/screen-replacement' },
       { label: 'Battery', price: "Quote", turnaround: '2 hrs', serviceSlug: 'macbook/battery-replacement' },
@@ -322,6 +331,7 @@ export const MODELS: Model[] = [
     partGrades: 'Aftermarket premium panels', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
       { q: '2017 MacBook Pro keyboard repair?', a: "Prices are confirmed in store after we inspect your device." },
+      { q: 'Is A1708 the Touch Bar model?', a: 'A1708 is the 2016 and 2017 13-inch Pro with a row of function keys and a scissor keyboard. The Touch Bar 13-inch from 2016–2019 is A1706, A1989 or A2159, and that repair is on its own page. The SSD in an A1708 is a removable blade.' },
     ],
   },
   {
@@ -335,6 +345,7 @@ export const MODELS: Model[] = [
     partGrades: 'OEM-pull display assemblies', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
       { q: 'A1990 butterfly keyboard — fixable?', a: 'Yes. Where the mechanism is worn we fit the revised-generation top case. Single keys we clean first, for far less.' },
+      { q: 'Which years are A1990?', a: 'A1990 is the 15-inch Touch Bar from 2018 and 2019. The 2016–2017 15-inch is A1707. The 2019 16-inch, which went back to a scissor keyboard, is A2141. Storage on A1990 is soldered.' },
     ],
   },
   {
@@ -347,6 +358,7 @@ export const MODELS: Model[] = [
     partGrades: 'OEM-pull display assemblies, graded A', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
       { q: 'MacBook Pro 14 M1 Pro screen price?', a: "Prices are confirmed in store after we inspect your device." },
+      { q: 'Is A2442 the M1 Pro or the M1 Max?', a: 'Both. The 2021 14-inch Pro was sold as M1 Pro and M1 Max under A2442. About This Mac names the chip. The Liquid Retina XDR display, the battery and the MagSafe 3 ports are the same repair.' },
     ],
   },
   {
@@ -359,8 +371,10 @@ export const MODELS: Model[] = [
     partGrades: 'OEM-pull display assemblies, graded A', warranty: W1, tradeIn: "We assess the condition and confirm an offer in the shop",
     faqs: [
       { q: 'M1 Max 16-inch screen replacement?', a: "We stock-check before you travel — call or WhatsApp and we will confirm the part." },
+      { q: 'Is A2485 only the M1 Max?', a: 'A2485 is the 16-inch MacBook Pro from 2021 with either M1 Pro or M1 Max. About This Mac names the chip. The display, battery and ports are the same repair either way.' },
     ],
   },
+  ...MACBOOK_MODELS,
   // ----------------------------------------------------------- iPad
   {
     slug: 'ipad-10', name: 'iPad 10th gen', identifier: 'A2696', year: 2022, device: 'iPad',
