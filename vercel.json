@@ -12,10 +12,32 @@
       "has": [
         {
           "type": "host",
+          "value": "mygadgetswhitton.co.uk"
+        }
+      ],
+      "destination": "https://www.mygadgetswhitton.co.uk/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
           "value": "mygadgets.uk"
         }
       ],
-      "destination": "https://www.mygadgets.uk/:path*",
+      "destination": "https://www.mygadgetswhitton.co.uk/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.mygadgets.uk"
+        }
+      ],
+      "destination": "https://www.mygadgetswhitton.co.uk/:path*",
       "statusCode": 301
     },
     {
@@ -26,7 +48,7 @@
           "value": "mygadgetsuk.co.uk"
         }
       ],
-      "destination": "https://www.mygadgets.uk/:path*",
+      "destination": "https://www.mygadgetswhitton.co.uk/:path*",
       "statusCode": 301
     },
     {
@@ -37,7 +59,7 @@
           "value": "www.mygadgetsuk.co.uk"
         }
       ],
-      "destination": "https://www.mygadgets.uk/:path*",
+      "destination": "https://www.mygadgetswhitton.co.uk/:path*",
       "statusCode": 301
     },
     {

@@ -1,6 +1,6 @@
 # My Gadgets Whitton
 
-React, TypeScript and Vite website for the repair shop at **23 High Street, Whitton, Twickenham TW2 7LB**. The canonical production origin is `https://www.mygadgets.uk`.
+React, TypeScript and Vite website for the repair shop at **23 High Street, Whitton, Twickenham TW2 7LB**. The canonical production origin is `https://www.mygadgetswhitton.co.uk`.
 
 ## Develop and verify
 

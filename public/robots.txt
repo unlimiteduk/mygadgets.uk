@@ -22,4 +22,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://www.mygadgets.uk/sitemap.xml
+Sitemap: https://www.mygadgetswhitton.co.uk/sitemap.xml

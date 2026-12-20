@@ -18,7 +18,7 @@ export const SITE = {
   // Trading name as listed on the Google Business Profile.
   name: "My Gadgets Whitton",
   legalName: "MY GADGETS LTD",
-  domain: "https://www.mygadgets.uk",
+  domain: "https://www.mygadgetswhitton.co.uk",
   brandLogo: "/logo.png",
   brandImage: "/og-image.png",
   street: "23 High Street",

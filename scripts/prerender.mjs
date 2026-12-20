@@ -99,8 +99,16 @@ function assertPage(route, html) {
     throw new Error(`${route} is missing a meta description`);
   if (!html.includes('rel="canonical"'))
     throw new Error(`${route} is missing a canonical`);
-  if (!html.includes("https://www.mygadgets.uk"))
-    throw new Error(`${route} canonical is not on www.mygadgets.uk`);
+  if (!html.includes("https://www.mygadgetswhitton.co.uk"))
+    throw new Error(`${route} canonical is not on www.mygadgetswhitton.co.uk`);
+  if (
+    html.includes("https://www.mygadgets.uk") ||
+    html.includes("https://mygadgets.uk") ||
+    html.includes("http://www.mygadgets.uk") ||
+    html.includes("http://mygadgets.uk")
+  ) {
+    throw new Error(`${route} still points at mygadgets.uk`);
+  }
   if (
     html.includes("https://www.mygadgetsuk.co.uk") ||
     html.includes("http://mygadgetsuk.co.uk")

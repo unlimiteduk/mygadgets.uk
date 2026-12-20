@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 const root = path.resolve("dist");
-const origin = "https://www.mygadgets.uk";
+const origin = "https://www.mygadgetswhitton.co.uk";
 const files = [];
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
