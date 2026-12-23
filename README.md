@@ -37,7 +37,7 @@ The production build writes that response into every page. `/api/google-rating` 
 
 ## Live MacBook stock
 
-`/api/macbooks` fetches `https://mygadgets.uk/products.json?limit=250` on the server, normalises title, handle, GBP price, Shopify image URL, availability, variant id, product type and tags, and caches a good response for 10 minutes. If Shopify or Cloudflare returns a challenge page, the route serves the last good payload or a fallback with a link to `https://mygadgets.uk/collections/all-macbooks`. Shop pages and the homepage hydrate those cards in the browser. The prerendered HTML keeps the collection link so visitors without JavaScript can still reach live stock. Checkout stays on mygadgets.uk (`/cart/<variantId>:1` or the product page). Local customers can still visit or collect from 23 High Street, Whitton.
+`/api/macbooks` fetches `https://mygadgets.uk/products.json?limit=250` on the server, normalises title, handle, GBP price, Shopify image URL, availability, variant id, product type and tags, keeps only machines with `available === true`, and caches a good response for 10 minutes. If Shopify or Cloudflare returns a challenge page, the route serves the last good payload or a fallback with a link to `https://mygadgets.uk/collections/all-macbooks`. Shop pages and the homepage hydrate those in-stock cards in the browser. A category with no in-stock machines shows an empty state with links to `/shop/`, the online collection and the Whitton shop. The prerendered HTML keeps the collection link so visitors without JavaScript can still reach live stock. Checkout stays on mygadgets.uk (`/cart/<variantId>:1` or the product page). Local customers can still visit or collect from 23 High Street, Whitton.
 
 ## Customer enquiries
 

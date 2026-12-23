@@ -20,7 +20,7 @@ const SHOP_FAQS = [
   },
   {
     q: "How do I check availability?",
-    a: "The cards on this page show live In stock or Sold out status from mygadgets.uk. You can also call or WhatsApp the Whitton shop during opening hours.",
+    a: "The cards on this page show in-stock MacBooks from mygadgets.uk. You can also call or WhatsApp the Whitton shop during opening hours.",
   },
 ];
 
@@ -42,7 +42,7 @@ const PAGE_COPY: Record<
       "Shop refurbished MacBook Air models from My Gadgets Whitton. Live Air stock and prices, online checkout via mygadgets.uk, and collection from our Whitton shop.",
     heading: "Refurbished MacBook Air in Whitton",
     intro:
-      "Looking for a refurbished or used MacBook Air in Whitton, Twickenham or elsewhere in the UK? Live MacBook Air stock from My Gadgets is listed below, with real photos, GBP prices and In stock or Sold out status. Buy online through mygadgets.uk or collect from the Whitton shop.",
+      "Looking for a refurbished or used MacBook Air in Whitton, Twickenham or elsewhere in the UK? In-stock MacBook Air models from My Gadgets are listed below, with real photos and GBP prices. Buy online through mygadgets.uk or collect from the Whitton shop.",
   },
   "macbook-pro": {
     title: `Refurbished MacBook Pro for sale in Whitton | ${SITE.name}`,

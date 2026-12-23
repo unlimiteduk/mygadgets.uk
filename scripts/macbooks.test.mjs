@@ -44,7 +44,12 @@ test("normalizes a Shopify MacBook into the public stock fields", () => {
   assert.match(product?.image ?? "", /^https:\/\/cdn\.shopify\.com\//);
 });
 
-test("in-stock products sort ahead of sold-out machines", () => {
+test("a sold-out catalog returns no public stock", () => {
+  const catalog = normalizeCatalog({ products: [sample] });
+  assert.deepEqual(catalog, []);
+});
+
+test("the public catalog keeps only in-stock MacBooks", () => {
   const catalog = normalizeCatalog({
     products: [
       sample,
@@ -58,8 +63,10 @@ test("in-stock products sort ahead of sold-out machines", () => {
       },
     ],
   });
+  assert.equal(catalog?.length, 1);
   assert.equal(catalog?.[0]?.available, true);
-  assert.equal(catalog?.[1]?.available, false);
+  assert.equal(catalog?.[0]?.family, "macbook-pro");
+  assert.equal(catalog?.some((product) => product.available === false), false);
 });
 
 test("Air and Pro families come from product type, title or tags", () => {
