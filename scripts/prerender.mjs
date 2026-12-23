@@ -102,12 +102,12 @@ function assertPage(route, html) {
   if (!html.includes("https://www.mygadgetswhitton.co.uk"))
     throw new Error(`${route} canonical is not on www.mygadgetswhitton.co.uk`);
   if (
-    html.includes("https://www.mygadgets.uk") ||
-    html.includes("https://mygadgets.uk") ||
-    html.includes("http://www.mygadgets.uk") ||
-    html.includes("http://mygadgets.uk")
+    html.includes('rel="canonical" href="https://mygadgets.uk') ||
+    html.includes('rel="canonical" href="https://www.mygadgets.uk') ||
+    html.includes('rel="canonical" href="http://mygadgets.uk') ||
+    html.includes('rel="canonical" href="http://www.mygadgets.uk')
   ) {
-    throw new Error(`${route} still points at mygadgets.uk`);
+    throw new Error(`${route} canonical still points at mygadgets.uk`);
   }
   if (
     html.includes("https://www.mygadgetsuk.co.uk") ||

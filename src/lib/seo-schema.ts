@@ -121,6 +121,42 @@ export function breadcrumbSchema(items: { name: string; path?: string }[]) {
   };
 }
 
+const MACBOOK_COLLECTION = "https://mygadgets.uk/collections/all-macbooks";
+
+/** Catalogue markup for live MacBook stock. Prices stay on the Shopify store. */
+export function macStockSchema(path: string, familyLabel?: string) {
+  const name = familyLabel
+    ? `Refurbished ${familyLabel} from My Gadgets Whitton`
+    : "Refurbished MacBooks from My Gadgets Whitton";
+  return [
+    {
+      "@type": "OfferCatalog",
+      name,
+      url: canonical(path),
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Product",
+            name: familyLabel ? `Refurbished ${familyLabel}` : "Refurbished MacBooks",
+            url: MACBOOK_COLLECTION,
+            brand: { "@type": "Brand", name: "Apple" },
+          },
+          seller: { "@id": `${SITE.domain}/#business` },
+          availability: "https://schema.org/OnlineOnly",
+          url: MACBOOK_COLLECTION,
+        },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      name: familyLabel ? `Live ${familyLabel} stock` : "Live refurbished MacBook stock",
+      url: MACBOOK_COLLECTION,
+      itemListOrder: "https://schema.org/ItemListUnordered",
+    },
+  ];
+}
+
 export function faqSchema(faqs: { q: string; a: string }[]) {
   return {
     "@type": "FAQPage",

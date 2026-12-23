@@ -21,7 +21,7 @@ export default function DeviceDirectory() {
               src={`/images/devices/${slug}-200.webp`}
               srcSet={`/images/devices/${slug}-200.webp 200w, /images/devices/${slug}.webp 400w`}
               sizes="(max-width: 690px) 42vw, (max-width: 980px) 27vw, 180px"
-              alt=""
+              alt={slug === "console" ? "Game console repair" : `${label} repair`}
               width="400"
               height="400"
             />

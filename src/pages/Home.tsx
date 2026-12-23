@@ -9,6 +9,7 @@ import {
   Star,
 } from "lucide-react";
 import DeviceDirectory from "@/components/DeviceDirectory";
+import MacStock from "@/components/MacStock";
 import ShopHero from "@/components/home/ShopHero";
 import SmoothScroll from "@/components/SmoothScroll";
 import Seo from "@/components/Seo";
@@ -299,11 +300,11 @@ export default function Home() {
               <h2>Meet your next MacBook.</h2>
               <p>
                 Refurbished, tested and ready for a fresh start.
-                <br />
-                {SITE.refurbWarranty} warranty included.
+                Live stock, GBP prices and checkout are on this page.
+                Collect from Whitton or buy online. {SITE.refurbWarranty} warranty included.
               </p>
               <Link to="/shop/" className="lg-button lg-button-glass">
-                Explore refurbished tech <ArrowUpRight size={18} />
+                Buy MacBooks <ArrowUpRight size={18} />
               </Link>
             </div>
             <div className="lg-refurb-product">
@@ -320,6 +321,9 @@ export default function Home() {
                 MacBooks, iMacs &amp; more <ArrowUpRight size={17} />
               </span>
             </div>
+          </div>
+          <div className="lg-refurb-stock">
+            <MacStock compact heading="Live MacBook stock" />
           </div>
         </section>
         <section className="container-12 lg-section lg-faq-section">

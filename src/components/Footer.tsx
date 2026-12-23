@@ -39,7 +39,7 @@ export default function Footer() {
           <div>
             <h2>A little more</h2>
             {[
-              ["/shop/", "Refurbished tech"],
+              ["/shop/", "Buy MacBooks"],
               ["/sell-your-device/", "Sell your device"],
               ["/warranty/", "Our warranty"],
               ["/privacy-policy/", "Privacy policy"],
