@@ -16,7 +16,7 @@ export default function ShopHero() {
         <source media="(max-width: 690px)" srcSet="/images/workshop-portrait.webp" />
         <img
           src="/images/workshop-flatlay.webp"
-          alt=""
+          alt="Repair bench with phones, laptops and tools at My Gadgets Whitton"
           width={1536}
           height={1024}
           fetchPriority="high"

@@ -102,7 +102,7 @@ export default function Terms() {
 
             <Block title="Refurbished devices">
               <p>
-                Refurbished devices include a written {SITE.refurbWarranty} warranty. It covers hardware failure in normal use, including the battery holding within 10% of its listed health. It does not cover drops, spills or software you install. You can inspect a machine in the shop before you buy. This website does not list individual machines or live stock. Prices are given in the shop.
+                Refurbished devices include a written {SITE.refurbWarranty} warranty. It covers hardware failure in normal use, including the battery holding within 10% of its listed health. It does not cover drops, spills or software you install. You can inspect a machine in the shop before you buy. Live MacBook stock and GBP prices on this website come from our online store at mygadgets.uk. Checkout for those machines is completed on mygadgets.uk. You can also buy or collect in the Whitton shop.
               </p>
               <p>
                 Under the Consumer Rights Act 2015, goods must be of satisfactory quality, fit for purpose and as described. Those rights sit alongside the warranty and are not replaced by it.

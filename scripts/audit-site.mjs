@@ -126,12 +126,16 @@ for (const file of files) {
     ),
     `${route}: self-serving business review schema`,
   );
+  if (route === "/" || route.startsWith("/shop/")) {
+    assert.ok(
+      html.includes("https://mygadgets.uk/collections/all-macbooks"),
+      `${route}: missing live MacBook stock link`,
+    );
+  }
   if (route.startsWith("/shop/")) {
     assert.ok(
-      !graph.some(
-        (item) => item["@type"] === "Product" || item["@type"] === "ItemList",
-      ),
-      `${route}: showroom must not advertise individual inventory`,
+      graph.some((item) => item["@type"] === "OfferCatalog" || item["@type"] === "ItemList"),
+      `${route}: shop pages need OfferCatalog or ItemList markup`,
     );
   }
   if (relative !== "404.html") {
@@ -179,8 +183,13 @@ for (const [route, { html }] of pages) {
         `${route}: missing fragment ${ref}`,
       );
     }
-    if (name === "img")
+    if (name === "img") {
       assert.ok(/\balt="/.test(tag), `${route}: image needs alt text`);
+      if (route === "/" || route.startsWith("/shop/")) {
+        const alt = decode(tag.match(/\balt="([^"]*)"/)?.[1] ?? "");
+        assert.ok(alt.trim(), `${route}: image alt text is empty`);
+      }
+    }
     links++;
   }
 }

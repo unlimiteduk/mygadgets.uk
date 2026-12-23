@@ -23,7 +23,7 @@ The build renders 142 routes into HTML before deployment, including lazy-loaded 
 - `src/data/site.ts`: business identity, public phone numbers, Google profile/review links and opening hours. Verified against the connected Google Business Profile on 27 November 2026.
 - `src/data/reviews.ts`: selected Google review quotes, plus the last-known summary (5.0 from 108 reviews, checked 27 November 2026). The quotes are not a live feed. The summary is replaced when the Places API responds; see below.
 - `src/data/services.ts`, `extra-repairs.ts`, `console-faults.ts`, `models.ts`: repair information. Prices are provided in store after inspection and are not published in pages, booking summaries or structured data. Confirm parts, warranty terms and turnaround claims before publication.
-- `src/data/listings.ts`: legacy stock data, not displayed on the website. Shop pages invite customers to the Whitton showroom without listing individual items or prices.
+- `src/data/listings.ts`: legacy stock data. Live MacBook cards on the homepage and shop pages come from `/api/macbooks`, which reads `https://mygadgets.uk/products.json`.
 - `src/data/areas.ts`: information for customers visiting one Whitton shop. Do not invent branches, customer jobs, travel times, rankings or testimonials.
 
 ## Google rating
@@ -34,6 +34,10 @@ Place Details (Places API New) supplies `rating` and `userRatingCount`. Set both
 - `GOOGLE_PLACE_ID` — the shop's Google place id.
 
 The production build writes that response into every page. `/api/google-rating` caches a successful response for 24 hours, and the daily cron in `vercel.json` requests it so the cache stays warm. After the page hydrates, the same route can replace the baked number. If either variable is missing, the request fails, or the payload is not a rating from 1 to 5 with an integer count, the site keeps 5.0 and 108 from 27 November 2026. It does not estimate a figure. Those pages and the fallback share one snapshot. The LocalBusiness JSON-LD does not include `aggregateRating`.
+
+## Live MacBook stock
+
+`/api/macbooks` fetches `https://mygadgets.uk/products.json?limit=250` on the server, normalises title, handle, GBP price, Shopify image URL, availability, variant id, product type and tags, and caches a good response for 10 minutes. If Shopify or Cloudflare returns a challenge page, the route serves the last good payload or a fallback with a link to `https://mygadgets.uk/collections/all-macbooks`. Shop pages and the homepage hydrate those cards in the browser. The prerendered HTML keeps the collection link so visitors without JavaScript can still reach live stock. Checkout stays on mygadgets.uk (`/cart/<variantId>:1` or the product page). Local customers can still visit or collect from 23 High Street, Whitton.
 
 ## Customer enquiries
 
