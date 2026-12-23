@@ -41,16 +41,16 @@ export function filterMacbooks(
   products: MacbookProduct[],
   family?: string,
 ): MacbookProduct[] {
-  const scoped =
-    family === "macbook-air" || family === "macbook-pro" || family === "imac"
-      ? products.filter((product) => product.family === family)
-      : products.filter(
-          (product) =>
-            product.family === "macbook-air" ||
-            product.family === "macbook-pro" ||
-            product.family === "macbook",
-        );
-  return [...scoped].sort((a, b) => Number(b.available) - Number(a.available));
+  const inStock = products.filter((product) => product.available === true);
+  if (family === "macbook-air" || family === "macbook-pro" || family === "imac") {
+    return inStock.filter((product) => product.family === family);
+  }
+  return inStock.filter(
+    (product) =>
+      product.family === "macbook-air" ||
+      product.family === "macbook-pro" ||
+      product.family === "macbook",
+  );
 }
 
 function isFamily(value: unknown): value is MacbookFamily {

@@ -136,11 +136,9 @@ export function normalizeProduct(product) {
 /** @param {unknown} payload */
 export function normalizeCatalog(payload) {
   if (!isRecord(payload) || !Array.isArray(payload.products)) return null;
-  const products = payload.products
+  return payload.products
     .map((product) => normalizeProduct(product))
-    .filter((product) => product !== null);
-  products.sort((a, b) => Number(b.available) - Number(a.available));
-  return products;
+    .filter((product) => product !== null && product.available === true);
 }
 
 /**
@@ -153,7 +151,7 @@ function livePayload(products, source, fetchedAt) {
     source,
     fetchedAt,
     collectionUrl: COLLECTION_URL,
-    products,
+    products: products.filter((product) => product.available === true),
   };
 }
 
